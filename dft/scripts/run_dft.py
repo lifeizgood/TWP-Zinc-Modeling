@@ -108,7 +108,7 @@ def run_sp(row, src, dst):
     print(f"{name:24s} E={e:.6f} conv={conv} nbf={nao} {sec:.0f}s", flush=True)
 
 
-def run_opt(row):
+def run_opt(row, start="xtb", max_steps=80):
     from ase.optimize import BFGS
     name, q = row["name"], int(row["charge"])
     xyz_dir, out_dir = DFT / "structures" / "dft_svp", DFT / "outputs" / "dft_svp"
@@ -118,14 +118,17 @@ def run_opt(row):
     if out.exists():
         print(f"{name:24s} done earlier", flush=True)
         return
-    atoms = read(DFT / "structures" / "xtb" / f"{name}.xyz")
+    src = DFT / "structures" / start / f"{name}.xyz"
+    if not src.exists():
+        src = DFT / "structures" / "xtb" / f"{name}.xyz"
+    atoms = read(src)
     t = time.time()
     if len(atoms) > 1:
         wrap = PySCFCalc(q, "def2-svp")
         atoms.calc = wrap.calc
         opt = BFGS(atoms, logfile=str(out_dir / f"{name}.opt.log"),
                    trajectory=str(out_dir / f"{name}.traj"))
-        ok = opt.run(fmax=0.05, steps=80)  # ~1e-3 Hartree/bohr; capped to fit this machine
+        ok = opt.run(fmax=0.05, steps=max_steps)  # ~1e-3 Hartree/bohr; capped to fit this machine
         steps = opt.nsteps
     else:
         ok, steps = True, 0
@@ -134,7 +137,8 @@ def run_opt(row):
           comment=f"{name} PBE0-D3(BJ)/def2-SVP + PCM optimised  charge={q:+d}  multiplicity=1")
     e, conv, sec, nao = single_point(atoms, q)
     res = {"name": name, "charge": q, "multiplicity": 1,
-           "geometry_method": "PBE0-D3(BJ)/def2-SVP, IEF-PCM(water), fmax 0.05 eV/A, max 80 steps",
+           "geometry_method": f"PBE0-D3(BJ)/def2-SVP, IEF-PCM(water), fmax 0.05 eV/A, max {max_steps} steps",
+           "start_geometry": str(src.relative_to(DFT.parent)),
            "method": "PBE0-D3(BJ)/def2-TZVP, IEF-PCM(water), PySCF",
            "opt_converged": bool(ok), "opt_steps": steps,
            "E_hartree": e, "scf_converged": conv, "basis_functions": nao,
@@ -150,6 +154,9 @@ def main():
     ap.add_argument("--opt", action="store_true", help="shape check: DFT/def2-SVP optimisation")
     ap.add_argument("--smd", action="store_true",
                     help="SMD water instead of IEF-PCM (single points -> outputs/dft_smd)")
+    ap.add_argument("--start", default="xtb", choices=["xtb", "xtb_fixed"],
+                    help="starting geometry for --opt")
+    ap.add_argument("--max-steps", type=int, default=80)
     ap.add_argument("--geom", default="xtb", choices=["xtb", "xtb_fixed"],
                     help="geometry set for single points (xtb_fixed -> outputs/dft_fixed)")
     ap.add_argument("--threads", type=int, default=4)
@@ -162,7 +169,7 @@ def main():
         if a.names:  # keep the order given on the command line
             rows.sort(key=lambda r: a.names.index(r["name"]))
         for r in rows:
-            run_opt(r)
+            run_opt(r, start=a.start, max_steps=a.max_steps)
     else:
         if a.smd:
             SOLVENT["model"] = "smd"
