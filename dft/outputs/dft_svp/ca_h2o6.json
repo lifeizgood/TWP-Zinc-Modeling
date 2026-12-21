@@ -1,0 +1,13 @@
+{
+ "name": "ca_h2o6",
+ "charge": 2,
+ "multiplicity": 1,
+ "geometry_method": "PBE0-D3(BJ)/def2-SVP, IEF-PCM(water), fmax 0.05 eV/A, max 80 steps",
+ "method": "PBE0-D3(BJ)/def2-TZVP, IEF-PCM(water), PySCF",
+ "opt_converged": true,
+ "opt_steps": 8,
+ "E_hartree": -1135.6922921973096,
+ "scf_converged": true,
+ "basis_functions": 294,
+ "seconds": 534.8
+}

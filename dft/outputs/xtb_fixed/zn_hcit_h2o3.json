@@ -1,0 +1,16 @@
+{
+ "name": "zn_hcit_h2o3",
+ "offset_A": 0.0844,
+ "held_bonds": 6,
+ "metal_O": [
+  2.017,
+  2.06,
+  2.066,
+  2.114,
+  2.124,
+  2.208
+ ],
+ "converged": true,
+ "steps": 44,
+ "E_hartree": -60.38986464526747
+}

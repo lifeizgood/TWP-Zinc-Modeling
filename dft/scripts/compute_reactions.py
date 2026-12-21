@@ -17,7 +17,7 @@ R1 is checked against the Zn-citrate stability constant, log K ~ 5 (Visual
 MINTEQ database value), i.e. dG = -RT ln(10) * 5 = -6.82 kcal/mol.
 
 Writes dft/results/dG_all.csv, dft/results/dG_ranked.md and dft/results/summary.json.
-Run from the repo root:  python dft/scripts/compute_reactions.py [--source dft|dft_smd|dft_svp]
+Run from the repo root:  python dft/scripts/compute_reactions.py [--source dft|dft_fixed|dft_smd|dft_svp]
 """
 
 import argparse
@@ -59,6 +59,9 @@ def load(source):
     # dft: main run. dft_smd / dft_svp: the checks, which cover only the R1
     # species, so only reactions made entirely of those species get a value.
     dft = {p.stem: json.loads(p.read_text()) for p in (DFT / "outputs" / source).glob("*.json")}
+    if source == "dft_fixed":  # metal structures re-shaped; ligands and water unchanged
+        base = {p.stem: json.loads(p.read_text()) for p in (DFT / "outputs" / "dft").glob("*.json")}
+        dft = {**{k: v for k, v in base.items() if not k.startswith(("zn_", "ca_"))}, **dft}
     G = {}
     for name, d in dft.items():
         g = d["E_hartree"] * HARTREE_KCAL + xtb[name]["G_corr_kcal"] + STD_STATE
@@ -123,7 +126,7 @@ def reactions():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--source", default="dft", choices=["dft", "dft_smd", "dft_svp"])
+    ap.add_argument("--source", default="dft", choices=["dft", "dft_fixed", "dft_smd", "dft_svp"])
     a = ap.parse_args()
     RES.mkdir(exist_ok=True)
     G = load(a.source)

@@ -1,0 +1,17 @@
+{
+ "name": "ca_phth2m_h2o4",
+ "offset_A": 0.2358,
+ "held_bonds": 6,
+ "metal_O": [
+  2.159,
+  2.287,
+  2.313,
+  2.374,
+  2.384,
+  2.422,
+  2.454
+ ],
+ "converged": true,
+ "steps": 157,
+ "E_hartree": -56.47592728488569
+}

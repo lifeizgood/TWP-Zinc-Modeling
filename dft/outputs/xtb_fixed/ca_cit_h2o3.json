@@ -1,0 +1,16 @@
+{
+ "name": "ca_cit_h2o3",
+ "offset_A": 0.2358,
+ "held_bonds": 6,
+ "metal_O": [
+  2.247,
+  2.285,
+  2.291,
+  2.351,
+  2.36,
+  2.377
+ ],
+ "converged": true,
+ "steps": 173,
+ "E_hartree": -60.18058181900152
+}

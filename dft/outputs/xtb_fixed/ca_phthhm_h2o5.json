@@ -1,0 +1,17 @@
+{
+ "name": "ca_phthhm_h2o5",
+ "offset_A": 0.2358,
+ "held_bonds": 7,
+ "metal_O": [
+  2.389,
+  2.409,
+  2.423,
+  2.445,
+  2.448,
+  2.456,
+  2.496
+ ],
+ "converged": true,
+ "steps": 114,
+ "E_hartree": -61.75407597110155
+}

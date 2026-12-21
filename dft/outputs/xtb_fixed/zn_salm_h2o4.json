@@ -1,0 +1,16 @@
+{
+ "name": "zn_salm_h2o4",
+ "offset_A": 0.0844,
+ "held_bonds": 6,
+ "metal_O": [
+  1.949,
+  2.072,
+  2.08,
+  2.142,
+  2.147,
+  2.189
+ ],
+ "converged": true,
+ "steps": 96,
+ "E_hartree": -50.44899095621988
+}

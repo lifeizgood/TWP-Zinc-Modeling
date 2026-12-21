@@ -1,0 +1,16 @@
+{
+ "name": "ca_salm_h2o4",
+ "offset_A": 0.2358,
+ "held_bonds": 6,
+ "metal_O": [
+  2.232,
+  2.307,
+  2.331,
+  2.364,
+  2.365,
+  2.377
+ ],
+ "converged": true,
+ "steps": 236,
+ "E_hartree": -50.419728084926874
+}

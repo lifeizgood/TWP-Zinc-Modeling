@@ -1,0 +1,16 @@
+{
+ "name": "ca_phenolate_h2o5",
+ "offset_A": 0.2358,
+ "held_bonds": 6,
+ "metal_O": [
+  2.297,
+  2.365,
+  2.368,
+  2.379,
+  2.388,
+  2.4
+ ],
+ "converged": true,
+ "steps": 122,
+ "E_hartree": -45.195763184226564
+}

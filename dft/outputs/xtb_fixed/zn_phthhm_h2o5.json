@@ -1,0 +1,16 @@
+{
+ "name": "zn_phthhm_h2o5",
+ "offset_A": 0.0844,
+ "held_bonds": 6,
+ "metal_O": [
+  2.063,
+  2.099,
+  2.105,
+  2.116,
+  2.131,
+  2.138
+ ],
+ "converged": true,
+ "steps": 70,
+ "E_hartree": -61.78168110384986
+}

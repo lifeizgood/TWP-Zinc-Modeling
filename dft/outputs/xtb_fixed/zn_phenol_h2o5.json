@@ -1,0 +1,16 @@
+{
+ "name": "zn_phenol_h2o5",
+ "offset_A": 0.0844,
+ "held_bonds": 6,
+ "metal_O": [
+  2.058,
+  2.061,
+  2.064,
+  2.07,
+  2.078,
+  2.188
+ ],
+ "converged": true,
+ "steps": 92,
+ "E_hartree": -45.41927090777345
+}

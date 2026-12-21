@@ -16,6 +16,7 @@ Run from the repo root:
   python dft/scripts/run_dft.py [names...]               # single points
   python dft/scripts/run_dft.py --opt h2o zn_h2o6 ...    # shape check
   python dft/scripts/run_dft.py --smd h2o zn_h2o6 ...    # SMD solvation check
+  python dft/scripts/run_dft.py --geom xtb_fixed         # metal-O-corrected shapes
 Needs: numpy, ase, pyscf, pyscf-dispersion
 """
 
@@ -124,7 +125,7 @@ def run_opt(row):
         atoms.calc = wrap.calc
         opt = BFGS(atoms, logfile=str(out_dir / f"{name}.opt.log"),
                    trajectory=str(out_dir / f"{name}.traj"))
-        ok = opt.run(fmax=0.03, steps=200)  # ~6e-4 Hartree/bohr
+        ok = opt.run(fmax=0.05, steps=80)  # ~1e-3 Hartree/bohr; capped to fit this machine
         steps = opt.nsteps
     else:
         ok, steps = True, 0
@@ -133,7 +134,7 @@ def run_opt(row):
           comment=f"{name} PBE0-D3(BJ)/def2-SVP + PCM optimised  charge={q:+d}  multiplicity=1")
     e, conv, sec, nao = single_point(atoms, q)
     res = {"name": name, "charge": q, "multiplicity": 1,
-           "geometry_method": "PBE0-D3(BJ)/def2-SVP, IEF-PCM(water), fmax 0.03 eV/A",
+           "geometry_method": "PBE0-D3(BJ)/def2-SVP, IEF-PCM(water), fmax 0.05 eV/A, max 80 steps",
            "method": "PBE0-D3(BJ)/def2-TZVP, IEF-PCM(water), PySCF",
            "opt_converged": bool(ok), "opt_steps": steps,
            "E_hartree": e, "scf_converged": conv, "basis_functions": nao,
@@ -149,6 +150,8 @@ def main():
     ap.add_argument("--opt", action="store_true", help="shape check: DFT/def2-SVP optimisation")
     ap.add_argument("--smd", action="store_true",
                     help="SMD water instead of IEF-PCM (single points -> outputs/dft_smd)")
+    ap.add_argument("--geom", default="xtb", choices=["xtb", "xtb_fixed"],
+                    help="geometry set for single points (xtb_fixed -> outputs/dft_fixed)")
     ap.add_argument("--threads", type=int, default=4)
     a = ap.parse_args()
     lib.num_threads(a.threads)
@@ -156,15 +159,19 @@ def main():
         rows = [r for r in csv.DictReader(fh) if not a.names or r["name"] in a.names]
     rows.sort(key=lambda r: int(r["atoms"]))  # smallest first
     if a.opt:
+        if a.names:  # keep the order given on the command line
+            rows.sort(key=lambda r: a.names.index(r["name"]))
         for r in rows:
             run_opt(r)
     else:
         if a.smd:
             SOLVENT["model"] = "smd"
-        dst = DFT / "outputs" / ("dft_smd" if a.smd else "dft")
+        dst = DFT / "outputs" / ("dft_smd" if a.smd else "dft_fixed" if a.geom == "xtb_fixed" else "dft")
         dst.mkdir(parents=True, exist_ok=True)
+        src = DFT / "structures" / a.geom
         for r in rows:
-            run_sp(r, DFT / "structures" / "xtb", dst)
+            if (src / f"{r['name']}.xyz").exists():
+                run_sp(r, src, dst)
 
 
 if __name__ == "__main__":

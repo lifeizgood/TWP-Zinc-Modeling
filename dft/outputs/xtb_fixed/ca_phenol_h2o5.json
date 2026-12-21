@@ -1,0 +1,16 @@
+{
+ "name": "ca_phenol_h2o5",
+ "offset_A": 0.2358,
+ "held_bonds": 6,
+ "metal_O": [
+  2.345,
+  2.345,
+  2.352,
+  2.361,
+  2.361,
+  2.369
+ ],
+ "converged": true,
+ "steps": 127,
+ "E_hartree": -45.39826729415234
+}
