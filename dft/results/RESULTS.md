@@ -30,7 +30,7 @@ full ranked list in `dG_ranked_fixed.md`.
 | This model (main run, corrected shapes, PCM) | −38.4 → **error −31.6** |
 | Same, plain xtb shapes | −39.8 (error −32.9) |
 | Same, SMD water instead of PCM (plain xtb shapes) | −30.7 (error −23.9) |
-| DFT-optimised shapes (20 steps, def2-SVP) | shifts R1 by only about −1.5 |
+| DFT-relaxed shapes for all four R1 species (20 steps, def2-SVP) | −39.8 (error −33.0) |
 
 The error comes from the solvent model, not from the shapes. A continuum
 alone cannot hold the charge of citrate³⁻ and Zn²⁺ well enough, so pairing
@@ -84,7 +84,7 @@ These are written per reaction, for the wet-lab comparison each one maps to.
 
 - **R2, R4 and R5 definitions** were inferred; only R1 (validation) and R3 (Hypothesis 2) were spelled out in the plan.
 - **ORCA → PySCF**, at the same level of theory, because ORCA needs a registered download.
-- **No DFT optimisations or DFT frequencies on every structure.** They would take about 100 h and 300 h on this 4-core machine. Instead the structures use xtb shapes with DFT-length metal–O bonds and xtb frequencies. A DFT shape check on the R1 species shows the shapes change R1 by only about 1.5 kcal/mol for Zn.
+- **No DFT optimisations or DFT frequencies on every structure.** They would take about 100 h and 300 h on this 4-core machine. Instead the structures use xtb shapes with DFT-length metal–O bonds and xtb frequencies. A DFT shape check on all four R1 species changes Zn R1 by only 1.4 kcal/mol (−38.4 → −39.8).
 - **Calcium is unreliable.** Even after the bond fix, DFT relaxation lowers the Ca–citrate energy by a further ~19 kcal/mol (def2-SVP, 20 steps, not fully converged). Treat every Ca number as qualitative.
 - **"Best group" on the 4-ring fragment:** –COO⁻ was used. It is the most common acid group on biochar at pH 6 and gives a clean size sweep. The phthalate-type pair binds Zn more strongly but is a specific two-group geometry.
 - **Ca hydration:** 6 waters, to match Zn. Ca²⁺ usually has 7–8.
