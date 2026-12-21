@@ -1,0 +1,11 @@
+{
+ "name": "pyrcoo",
+ "charge": -1,
+ "multiplicity": 1,
+ "method": "PBE0-D3(BJ)/def2-TZVP, IEF-PCM(water), RI-J/K def2-universal-jkfit, PySCF",
+ "geometry": "dft/structures/xtb/pyrcoo.xyz",
+ "E_hartree": -803.2949750155321,
+ "scf_converged": true,
+ "basis_functions": 643,
+ "seconds": 599.2
+}

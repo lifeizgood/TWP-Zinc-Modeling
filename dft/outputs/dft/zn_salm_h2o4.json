@@ -1,0 +1,11 @@
+{
+ "name": "zn_salm_h2o4",
+ "charge": 1,
+ "multiplicity": 1,
+ "method": "PBE0-D3(BJ)/def2-TZVP, IEF-PCM(water), RI-J/K def2-universal-jkfit, PySCF",
+ "geometry": "dft/structures/xtb/zn_salm_h2o4.xyz",
+ "E_hartree": -2579.7757432597587,
+ "scf_converged": true,
+ "basis_functions": 560,
+ "seconds": 403.1
+}

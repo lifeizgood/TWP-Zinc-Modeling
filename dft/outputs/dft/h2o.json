@@ -1,0 +1,11 @@
+{
+ "name": "h2o",
+ "charge": 0,
+ "multiplicity": 1,
+ "method": "PBE0-D3(BJ)/def2-TZVP, IEF-PCM(water), RI-J/K def2-universal-jkfit, PySCF",
+ "geometry": "dft/structures/xtb/h2o.xyz",
+ "E_hartree": -76.38809462238048,
+ "scf_converged": true,
+ "basis_functions": 43,
+ "seconds": 2.1
+}

@@ -1,0 +1,11 @@
+{
+ "name": "hcit2m",
+ "charge": -2,
+ "multiplicity": 1,
+ "method": "PBE0-D3(BJ)/def2-TZVP, IEF-PCM(water), RI-J/K def2-universal-jkfit, PySCF",
+ "geometry": "dft/structures/xtb/hcit2m.xyz",
+ "E_hartree": -758.6850049984644,
+ "scf_converged": true,
+ "basis_functions": 439,
+ "seconds": 190.2
+}
