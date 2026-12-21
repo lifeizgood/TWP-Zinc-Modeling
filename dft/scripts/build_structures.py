@@ -1,51 +1,85 @@
-"""Build the step-2 starting structures for the DFT competition ladder.
+"""Build the starting structures for the DFT competition ladder.
 
-Writes plain .xyz files to dft/structures/start/. Each file's comment line
-states its charge and spin multiplicity. These are rough starting shapes;
-xtb (step 3) does the real optimisation.
+Writes plain .xyz files to dft/structures/start/ and the molecule table
+dft/inputs/molecules.csv (name, charge, multiplicity, formula, atoms, what it is).
+Each .xyz comment line also states its charge and multiplicity. These are
+rough starting shapes; xtb (run_xtb.py) does the real optimisation.
 
-How each kind of structure is made:
-  * Metal aqua ions: metal at the origin, six waters on the +/-x, y, z axes.
-  * Free ligands: SMILES -> RDKit 3D embedding -> MMFF94 clean-up.
-  * Monodentate complexes (biochar -COO- / -COOH): one water removed from the
-    aqua ion; the ligand's binding oxygen is put in its place, with the C-O
-    bond pointing away from the metal, then the ligand is spun about that
-    axis to stay clear of the other waters.
-  * Tridentate citrate complexes: the three waters on +x, +y, +z (one face)
-    are removed. Many citrate conformers are generated, and the one whose
-    three donor oxygens (OH, central COO-, one terminal COO-) best fit those
-    three sites without bumping into the remaining waters is used.
+Existing .xyz files are kept as they are (zn_h2o6.xyz was written by hand), so
+re-running only adds what is missing.
+
+How structures are made:
+  * Metal aqua ions: metal at the origin, six waters on the +/-x, y, z axes,
+    Zn-O 2.09 A and Ca-O 2.40 A.
+  * Free ligands: SMILES -> RDKit 3D embedding -> MMFF94 (dielectric 80, a
+    crude stand-in for water) -> lowest-energy conformer with no internal
+    contact under 1.8 A.
+  * Complexes: the donor oxygens are marked in the SMILES with atom-map
+    numbers (:1, :2, :3). The waters on those octahedral sites are removed.
+    - One donor: the ligand's donor O is put on the empty site with its C-O
+      bond tilted ~130 degrees from the metal, spun for best clearance.
+    - Two or three donors (chelates): many conformers are generated; the one
+      whose donors best fit the empty sites without bumping into the waters is
+      kept.
+    In both cases the ligand is then relaxed: MMFF + springs holding each
+    donor at the M-O distance + soft walls keeping other atoms clear of the
+    metal and the waters.
+  * Ternary biochar-Zn-citrate: citrate on one face (+x, +y, +z), benzoate on
+    -x, waters on -y and -z.
 
 Run from the repo root:  python dft/scripts/build_structures.py
 Needs: numpy, scipy, rdkit
 """
 
+import csv
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
 from rdkit import Chem
 from rdkit.Chem import AllChem
 
-OUT = Path(__file__).resolve().parents[1] / "structures" / "start"
+DFT = Path(__file__).resolve().parents[1]
+OUT = DFT / "structures" / "start"
+TABLE = DFT / "inputs" / "molecules.csv"
 
-# Metal-oxygen starting distances (angstrom): typical values in water.
-M_O = {"Zn": 2.09, "Ca": 2.40}
+M_O = {"Zn": 2.09, "Ca": 2.40}  # starting metal-oxygen distances (A)
 O_H = 0.97
 HOH_HALF = np.radians(104.5 / 2)
 
-SMILES = {
-    "h2o": ("O", "water"),
-    "cit3m": ("[O-]C(=O)CC(O)(CC(=O)[O-])C(=O)[O-]", "citrate 3-"),
-    # Extra proton on a terminal carboxylate (the central one is most acidic).
-    "hcit2m": ("[O-]C(=O)CC(O)(CC(=O)O)C(=O)[O-]", "hydrogen citrate 2-"),
-    "bc_coo": ("[O-]C(=O)c1ccc2ccccc2c1", "naphthalene-2-carboxylate (biochar -COO-)"),
-    "bc_cooh": ("OC(=O)c1ccc2ccccc2c1", "naphthalene-2-carboxylic acid (biochar -COOH)"),
+# Six octahedral sites, in this order: +x, -x, +y, -y, +z, -z.
+# (axis the O sits on, axis the two H's spread along, sign)
+AXES = [(0, 1, 1), (0, 1, -1), (1, 2, 1), (1, 2, -1), (2, 0, 1), (2, 0, -1)]
+SITES_FOR = {1: [0], 2: [0, 2], 3: [0, 2, 4]}  # sites a ligand with n donors takes (all cis)
+
+# key: (SMILES with donor O's atom-mapped, charge, description)
+LIGANDS = {
+    "h2o": ("O", 0, "water"),
+    # Citrate: donors = OH oxygen, central carboxylate O, one terminal carboxylate O.
+    "cit3m": ("[O-]C(=O)CC([OH:1])(CC(=O)[O-:3])C(=O)[O-:2]", -3, "citrate 3-"),
+    # Extra proton on a terminal carboxylate (the central one is the most acidic).
+    "hcit2m": ("[O-:3]C(=O)CC([OH:1])(CC(=O)O)C(=O)[O-:2]", -2, "hydrogen citrate 2-"),
+    # Biochar surface-site models.
+    "benzcoo": ("[O-:1]C(=O)c1ccccc1", -1, "benzoate (biochar -COO-, 1 ring)"),
+    "benzcooh": ("OC(=[O:1])c1ccccc1", 0, "benzoic acid (biochar -COOH, binds via C=O)"),
+    "phenolate": ("[O-:1]c1ccccc1", -1, "phenolate (biochar -O-)"),
+    "phenol": ("[OH:1]c1ccccc1", 0, "phenol (biochar -OH)"),
+    "salm": ("[O-:1]C(=O)c1ccccc1[OH:2]", -1, "salicylate 1- (COO- + phenol OH chelate)"),
+    "sal2m": ("[O-:1]C(=O)c1ccccc1[O-:2]", -2, "salicylate 2- (COO- + phenolate chelate)"),
+    "phth2m": ("[O-:1]C(=O)c1ccccc1C(=O)[O-:2]", -2, "phthalate 2- (two COO- chelate)"),
+    "phthhm": ("[O-:1]C(=O)c1ccccc1C(=O)O", -1, "hydrogen phthalate 1- (one COO-)"),
+    "bccoo": ("[O-:1]C(=O)c1ccc2ccccc2c1", -1, "naphthalene-2-carboxylate (biochar -COO-, 2 rings)"),
+    "bccooh": ("OC(=[O:1])c1ccc2ccccc2c1", 0, "naphthalene-2-carboxylic acid (biochar -COOH, 2 rings)"),
+    "pyrcoo": ("[O-:1]C(=O)c1ccc2ccc3cccc4ccc1c2c34", -1, "pyrene-1-carboxylate (biochar -COO-, 4 rings)"),
 }
 
-AXES = [(0, 1, 1), (0, 1, -1), (1, 2, 1), (1, 2, -1), (2, 0, 1), (2, 0, -1)]
-# Each tuple: (axis the O sits on, axis the H's spread along, sign). Order of
-# the six waters: +x, -x, +y, -y, +z, -z.
+FREE_NAME = {"bccoo": "bc_coo", "bccooh": "bc_cooh"}  # step-2 file names
+COMPLEX_LIGANDS = ["cit3m", "hcit2m", "benzcoo", "benzcooh", "phenolate", "phenol",
+                   "salm", "sal2m", "phth2m", "phthhm", "bccoo", "bccooh", "pyrcoo"]
+COMPLEX_NAME = {"cit3m": "cit", "hcit2m": "hcit"}  # step-2 file names
 
+
+# ---------------------------------------------------------------- geometry helpers
 
 def aqua(metal, skip=()):
     """Metal at origin plus six (minus skipped) waters. Returns symbols, coords."""
@@ -67,12 +101,19 @@ def aqua(metal, skip=()):
     return syms, np.array(pos)
 
 
-def mmff(mol, cid=-1):
-    """MMFF94 force field with dielectric 80, a crude stand-in for water.
+def site_vec(metal, i):
+    a, _, s = AXES[i]
+    v = np.zeros(3)
+    v[a] = s * M_O[metal]
+    return v
 
-    In vacuum (dielectric 1) the three negative carboxylates of citrate push
-    each other apart, stretching C-C bonds to ~1.59 A and forcing internal
-    O-H...O contacts; screening them gives normal bond lengths.
+
+def mmff(mol, cid=-1):
+    """MMFF94 with dielectric 80, a crude stand-in for water.
+
+    In vacuum (dielectric 1) citrate's three carboxylates push apart,
+    stretching C-C bonds to ~1.59 A and forcing tight internal O-H...O
+    contacts; screening them gives normal bond lengths.
     """
     props = AllChem.MMFFGetMoleculeProperties(mol)
     props.SetMMFFDielectricConstant(80.0)
@@ -89,27 +130,6 @@ def ligand_confs(smiles, n=1, seed=7):
     return mol, cids
 
 
-def far_pairs(mol):
-    """Atom pairs that are neither bonded nor share a neighbour (1-4 and beyond)."""
-    dm = Chem.GetDistanceMatrix(mol)
-    return np.argwhere(np.triu(dm >= 3))
-
-
-def clearance(mol, x):
-    pairs = far_pairs(mol)
-    return np.min(np.linalg.norm(x[pairs[:, 0]] - x[pairs[:, 1]], axis=1)) if len(pairs) else 9.9
-
-
-def best_free_conf(smiles):
-    """Lowest-energy conformer without internal contacts under 1.8 A."""
-    mol, cids = ligand_confs(smiles, n=50)
-    scored = []
-    for cid in cids:
-        x = coords(mol, cid)
-        scored.append((clearance(mol, x) < 1.8, mmff(mol, cid).CalcEnergy(), cid))
-    return mol, min(scored)[2]
-
-
 def coords(mol, cid):
     return np.array(mol.GetConformer(cid).GetPositions())
 
@@ -118,8 +138,29 @@ def symbols(mol):
     return [a.GetSymbol() for a in mol.GetAtoms()]
 
 
+def donors(mol):
+    """Donor atom indices, ordered by their atom-map number."""
+    found = [(a.GetAtomMapNum(), a.GetIdx()) for a in mol.GetAtoms() if a.GetAtomMapNum()]
+    return [i for _, i in sorted(found)]
+
+
+def clearance(mol, x):
+    """Closest approach of atoms three or more bonds apart."""
+    pairs = np.argwhere(np.triu(Chem.GetDistanceMatrix(mol) >= 3))
+    if not len(pairs):
+        return 9.9
+    return np.min(np.linalg.norm(x[pairs[:, 0]] - x[pairs[:, 1]], axis=1))
+
+
+def best_free_conf(smiles):
+    """Lowest-energy conformer without internal contacts under 1.8 A."""
+    mol, cids = ligand_confs(smiles, n=50)
+    scored = [(clearance(mol, coords(mol, c)) < 1.8, mmff(mol, c).CalcEnergy(), c) for c in cids]
+    return mol, min(scored)[2]
+
+
 def rot_to(u, v):
-    """Rotation matrix taking unit vector u onto unit vector v."""
+    """Rotation matrix taking direction u onto direction v."""
     u, v = u / np.linalg.norm(u), v / np.linalg.norm(v)
     c = np.dot(u, v)
     if c > 1 - 1e-9:
@@ -142,6 +183,8 @@ def rot_axis(axis, ang):
 
 
 def min_dist(a, b):
+    if len(a) == 0 or len(b) == 0:
+        return 9.9
     return np.min(np.linalg.norm(a[:, None, :] - b[None, :, :], axis=-1))
 
 
@@ -155,166 +198,171 @@ def kabsch(p, q):
     return r, qc - r @ pc
 
 
-def write_xyz(name, syms, pos, comment):
-    lines = [str(len(syms)), comment]
-    lines += [f"{s:<2} {x:10.5f} {y:10.5f} {z:10.5f}" for s, (x, y, z) in zip(syms, pos)]
-    (OUT / f"{name}.xyz").write_text("\n".join(lines) + "\n")
-    print(f"wrote {name}.xyz ({len(syms)} atoms)")
+def refine(mol, cid, y, don, d0, obstacles):
+    """Relax a placed ligand; metal (at origin) and obstacle atoms stay fixed.
 
-
-def carboxyl_atoms(mol, want):
-    """Find carboxyl C and the binding O.
-
-    want='anion': an O- of a -COO- group.
-    want='carbonyl': the C=O oxygen of a -COOH group.
-    Returns (c_idx, o_idx).
-    """
-    patt = {"anion": "[CX3](=O)[O-]", "carbonyl": "[CX3](=O)[OX2H1]"}[want]
-    c, o_dbl, o_other = mol.GetSubstructMatch(Chem.MolFromSmarts(patt))
-    return c, (o_other if want == "anion" else o_dbl)
-
-
-def monodentate(metal, lig_key, want, name, charge, label):
-    msyms, mpos = aqua(metal, skip=(0,))  # drop the +x water
-    site = np.array([M_O[metal], 0, 0])
-    mol, cid = best_free_conf(SMILES[lig_key][0])
-    lpos = coords(mol, cid)
-    c, o = carboxyl_atoms(mol, want)
-    # Point the C->O bond at the metal (O lands on the empty site).
-    r = rot_to(lpos[o] - lpos[c], -site)
-    lpos = (lpos - lpos[o]) @ r.T + site
-    # Tilt so M-O-C is ~130 deg instead of linear, then spin for best clearance.
-    best = None
-    for tilt_dir in range(12):
-        perp = rot_axis(np.array([1.0, 0, 0]), tilt_dir * np.pi / 6) @ np.array([0, 1.0, 0])
-        r_t = rot_axis(np.cross(site, perp), np.radians(50))
-        trial = (lpos - site) @ r_t.T + site
-        for k in range(36):
-            r_s = rot_axis(trial[o] - np.zeros(3), k * np.pi / 18)
-            cand = (trial - trial[o]) @ r_s.T + trial[o]
-            others = np.delete(cand, o, axis=0)
-            clear = min_dist(others, mpos)
-            if best is None or clear > best[0]:
-                best = (clear, cand)
-    write_xyz(name, msyms + symbols(mol), np.vstack([mpos, best[1]]),
-              f"{label}  charge={charge:+d}  multiplicity=1  built by build_structures.py")
-
-
-def citrate_donors(mol):
-    """Return (OH oxygen, one central carboxylate O, terminal carboxylate O choices)."""
-    oh = mol.GetSubstructMatch(Chem.MolFromSmarts("[CX4]([OX2H1])(C(=O)[O-,OH])"))
-    c_quat, o_h = oh[0], oh[1]
-    central, terminal = [], []
-    for match in mol.GetSubstructMatches(Chem.MolFromSmarts("[CX3](~[OX1,OX2])~[OX1,OX2]")):
-        cc = mol.GetAtomWithIdx(match[0])
-        neigh_c = [n.GetIdx() for n in cc.GetNeighbors() if n.GetSymbol() == "C"][0]
-        os_ = [match[1], match[2]]
-        deprot = [i for i in os_ if mol.GetAtomWithIdx(i).GetTotalNumHs() == 0]
-        if neigh_c == c_quat:
-            central = sorted(set(central) | set(deprot))
-        elif len(deprot) == 2:  # only a fully deprotonated end carboxylate binds
-            terminal.extend(i for i in deprot if i not in terminal)
-    return o_h, central, terminal
-
-
-def refine(mol, cid, y, donors, d0, fixed):
-    """Relax the placed ligand with the metal and remaining waters held fixed.
-
-    Energy = MMFF94 (ligand only) + springs pulling each donor O to d0 from the
-    metal (at the origin) + soft walls keeping every other ligand atom at
-    least 2.9 A from the metal and 2.4 A (heavy) / 2.0 A (H) from the waters.
+    Energy = MMFF94 (ligand only) + springs holding each donor O at d0 from
+    the metal + soft walls keeping other ligand atoms >= max(2.9, d0+0.8) A from
+    the metal (Zn 2.9 A, Ca 3.2 A)
+    and >= 2.4 A (heavy) / 2.0 A (H) from obstacle atoms.
     """
     from scipy.optimize import minimize
 
     ff = mmff(mol, cid)
     n = len(y)
-    others = [i for i in range(n) if i not in donors]
+    others = [i for i in range(n) if i not in don]
     heavy = np.array([mol.GetAtomWithIdx(i).GetSymbol() != "H" for i in range(n)])
-    waters = fixed[1:]
     k_spring, k_wall = 200.0, 200.0
 
     def energy(flat):
         x = flat.reshape(n, 3)
         e = ff.CalcEnergy(flat.tolist())
         g = np.array(ff.CalcGrad(flat.tolist())).reshape(n, 3)
-        r = np.linalg.norm(x[donors], axis=1)
+        r = np.linalg.norm(x[don], axis=1)
         e += k_spring * np.sum((r - d0) ** 2)
-        g[donors] += (2 * k_spring * (r - d0) / r)[:, None] * x[donors]
+        g[don] += (2 * k_spring * (r - d0) / r)[:, None] * x[don]
         r = np.linalg.norm(x[others], axis=1)
-        v = np.clip(2.9 - r, 0, None)
+        v = np.clip(max(2.9, d0 + 0.8) - r, 0, None)
         e += k_wall * np.sum(v ** 2)
         g[others] += (-2 * k_wall * v / r)[:, None] * x[others]
-        diff = x[:, None, :] - waters[None, :, :]
-        r = np.linalg.norm(diff, axis=-1)
-        lim = np.where(heavy, 2.4, 2.0)[:, None]
-        v = np.clip(lim - r, 0, None)
-        e += k_wall * np.sum(v ** 2)
-        g += np.sum((-2 * k_wall * v / r)[:, :, None] * diff, axis=1)
+        if len(obstacles):
+            diff = x[:, None, :] - obstacles[None, :, :]
+            r = np.linalg.norm(diff, axis=-1)
+            lim = np.where(heavy, 2.4, 2.0)[:, None]
+            v = np.clip(lim - r, 0, None)
+            e += k_wall * np.sum(v ** 2)
+            g += np.sum((-2 * k_wall * v / r)[:, :, None] * diff, axis=1)
         return e, g.ravel()
 
     res = minimize(energy, y.ravel(), jac=True, method="L-BFGS-B", options={"maxiter": 5000})
     return res.x.reshape(n, 3)
 
 
-def tridentate(metal, lig_key, name, charge, label):
-    skip = (0, 2, 4)  # +x, +y, +z: one face of the octahedron
-    msyms, mpos = aqua(metal, skip=skip)
-    d = M_O[metal]
-    sites = np.array([[d, 0, 0], [0, d, 0], [0, 0, d]])
-    mol, cids = ligand_confs(SMILES[lig_key][0], n=300)
-    o_h, central, terminal = citrate_donors(mol)
+def place_one(metal, smiles, site, obstacles):
+    """Monodentate: donor O on the site, M-O-C ~130 deg, spun for clearance."""
+    mol, cid = best_free_conf(smiles)
+    x = coords(mol, cid)
+    (o,) = donors(mol)
+    c = [n.GetIdx() for n in mol.GetAtomWithIdx(o).GetNeighbors() if n.GetSymbol() == "C"][0]
+    sv = site_vec(metal, site)
+    x = (x - x[o]) @ rot_to(x[o] - x[c], -sv).T + sv
+    ref = np.array([0, 0, 1.0]) if abs(sv[2]) < 1e-6 else np.array([1.0, 0, 0])
+    best = None
+    for tilt_dir in range(12):
+        perp = rot_axis(sv, tilt_dir * np.pi / 6) @ np.cross(sv, ref)
+        trial = (x - sv) @ rot_axis(perp, np.radians(50)).T + sv
+        for k in range(36):
+            cand = (trial - sv) @ rot_axis(sv, k * np.pi / 18).T + sv
+            others = np.delete(cand, o, axis=0)
+            clear = min(min_dist(others, obstacles), min_dist(others, np.zeros((1, 3))) - 0.6)
+            if best is None or clear > best[0]:
+                best = (clear, cand)
+    return mol, refine(mol, cid, best[1], [o], M_O[metal], obstacles)
+
+
+def place_multi(metal, smiles, sites, obstacles, n_conf=300):
+    """Chelate: fit the donors to the empty sites, then relax."""
+    mol, cids = ligand_confs(smiles, n=n_conf)
+    don = donors(mol)
+    tgt0 = np.array([site_vec(metal, s) for s in sites])
+    perms = [(0, 1), (1, 0)] if len(don) == 2 else \
+        [(0, 1, 2), (0, 2, 1), (1, 0, 2), (1, 2, 0), (2, 0, 1), (2, 1, 0)]
     best = None
     for cid in cids:
         x = coords(mol, cid)
-        for oc in central:
-            for ot in terminal:
-                donors = [o_h, oc, ot]
-                for perm in ((0, 1, 2), (0, 2, 1), (1, 0, 2), (1, 2, 0), (2, 0, 1), (2, 1, 0)):
-                    tgt = sites[list(perm)]
-                    r, t = kabsch(x[donors], tgt)
-                    y = x @ r.T + t
-                    rmsd = np.sqrt(np.mean(np.sum((y[donors] - tgt) ** 2, axis=1)))
-                    rest = np.delete(y, donors, axis=0)
-                    clear = min(min_dist(rest, mpos), min_dist(rest, np.zeros((1, 3))))
-                    score = rmsd + max(0.0, 2.2 - clear) * 2
-                    if best is None or score < best[0]:
-                        best = (score, rmsd, clear, y, cid, donors)
-    _, rmsd, clear, y, cid, donors = best
-    print(f"  {name}: donor fit RMSD {rmsd:.2f} A, closest other atom {clear:.2f} A")
-    y = refine(mol, cid, y, donors, d, mpos)
-    dist = np.linalg.norm(y[donors], axis=1)
-    print(f"  {name}: after refinement M-O(donor) = " + ", ".join(f"{v:.2f}" for v in dist))
-    write_xyz(name, msyms + symbols(mol), np.vstack([mpos, y]),
-              f"{label}  charge={charge:+d}  multiplicity=1  built by build_structures.py")
+        for perm in perms:
+            tgt = tgt0[list(perm)]
+            r, t = kabsch(x[don], tgt)
+            y0 = x @ r.T + t
+            # Two points leave a free spin about the O-O line: scan it.
+            spins = range(36) if len(don) == 2 else [0]
+            axis = tgt[1] - tgt[0]
+            for k in spins:
+                y = (y0 - tgt[0]) @ rot_axis(axis, k * np.pi / 18).T + tgt[0]
+                rmsd = np.sqrt(np.mean(np.sum((y[don] - tgt) ** 2, axis=1)))
+                rest = np.delete(y, don, axis=0)
+                clear = min(min_dist(rest, obstacles), min_dist(rest, np.zeros((1, 3))))
+                score = rmsd + max(0.0, 2.2 - clear) * 2
+                if best is None or score < best[0]:
+                    best = (score, y, cid)
+    _, y, cid = best
+    return mol, refine(mol, cid, y, don, M_O[metal], obstacles)
+
+
+# ---------------------------------------------------------------- output
+
+def formula(syms):
+    c = Counter(syms)
+    order = [m for m in ("Zn", "Ca") if m in c] + [e for e in ("C", "H", "O") if e in c]
+    return "".join(f"{e}{c[e] if c[e] > 1 else ''}" for e in order)
+
+
+def write_xyz(name, syms, pos, comment):
+    lines = [str(len(syms)), comment]
+    lines += [f"{s:<2} {x:10.5f} {y:10.5f} {z:10.5f}" for s, (x, y, z) in zip(syms, pos)]
+    (OUT / f"{name}.xyz").write_text("\n".join(lines) + "\n")
+    print(f"wrote {name}.xyz ({len(syms)} atoms)", flush=True)
+
+
+def expected_formula(metal, ligs, n_water):
+    syms = [metal] if metal else []
+    for key in ligs:
+        syms += symbols(Chem.AddHs(Chem.MolFromSmiles(LIGANDS[key][0])))
+    syms += ["O", "H", "H"] * n_water
+    return formula(syms), len(syms)
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    TABLE.parent.mkdir(parents=True, exist_ok=True)
+    rows = []
 
-    # Metal aqua ions. zn_h2o6.xyz was hand-built in the walkthrough; keep it.
-    for metal in ("Zn", "Ca"):
-        name = f"{metal.lower()}_h2o6"
+    def entry(name, metal, ligs, n_water, charge, what, build):
+        f, n = expected_formula(metal, ligs, n_water)
+        rows.append({"name": name, "charge": charge, "multiplicity": 1, "formula": f,
+                     "atoms": n, "metal": metal or "", "ligands": "+".join(ligs),
+                     "waters": n_water, "description": what})
         if (OUT / f"{name}.xyz").exists():
             print(f"kept existing {name}.xyz")
-            continue
-        s, p = aqua(metal)
-        write_xyz(name, s, p, f"{metal}(H2O)6 2+  charge=+2  multiplicity=1  built by build_structures.py")
+            return
+        syms, pos = build()
+        write_xyz(name, syms, pos, f"{what}  charge={charge:+d}  multiplicity=1  built by build_structures.py")
 
-    # Free ligands and water.
-    charges = {"h2o": 0, "cit3m": -3, "hcit2m": -2, "bc_coo": -1, "bc_cooh": 0}
-    for key, (smi, label) in SMILES.items():
-        mol, cid = best_free_conf(smi)
-        write_xyz(key, symbols(mol), coords(mol, cid),
-                  f"{label}  charge={charges[key]:+d}  multiplicity=1  built by build_structures.py")
+    for key, (smi, q, what) in LIGANDS.items():
+        def build(smi=smi):
+            mol, cid = best_free_conf(smi)
+            return symbols(mol), coords(mol, cid)
+        entry(FREE_NAME.get(key, key), None, [key], 0, q, what, build)
 
     for metal in ("Zn", "Ca"):
         m = metal.lower()
-        tridentate(metal, "cit3m", f"{m}_cit_h2o3", -1, f"[{metal}(cit)(H2O)3]-")
-        tridentate(metal, "hcit2m", f"{m}_hcit_h2o3", 0, f"[{metal}(Hcit)(H2O)3]")
-        monodentate(metal, "bc_coo", "anion", f"{m}_bccoo_h2o5", +1,
-                    f"[{metal}(H2O)5(naphthalene-2-carboxylate)]+")
-        monodentate(metal, "bc_cooh", "carbonyl", f"{m}_bccooh_h2o5", +2,
-                    f"[{metal}(H2O)5(naphthalene-2-carboxylic acid)]2+ (bound via C=O)")
+        entry(f"{m}_h2o6", metal, [], 6, 2, f"{metal}(H2O)6 2+", lambda metal=metal: aqua(metal))
+        for key in COMPLEX_LIGANDS:
+            smi, q, what = LIGANDS[key]
+            nd = len(donors(Chem.MolFromSmiles(smi)))
+            sites, n_w = SITES_FOR[nd], 6 - nd
+            name = f"{m}_{COMPLEX_NAME.get(key, key)}_h2o{n_w}"
+
+            def build(metal=metal, smi=smi, sites=sites, nd=nd):
+                ms, mp = aqua(metal, skip=sites)
+                place = place_one if nd == 1 else place_multi
+                mol, y = place(metal, smi, sites[0] if nd == 1 else sites, mp[1:])
+                return ms + symbols(mol), np.vstack([mp, y])
+            entry(name, metal, [key], n_w, 2 + q, f"[{metal}({key})(H2O){n_w}], {what}", build)
+
+    def build_ternary():
+        ms, mp = aqua("Zn", skip=(0, 1, 2, 4))
+        cmol, cy = place_multi("Zn", LIGANDS["cit3m"][0], [0, 2, 4], mp[1:])
+        bmol, by = place_one("Zn", LIGANDS["benzcoo"][0], 1, np.vstack([mp[1:], cy]))
+        return ms + symbols(cmol) + symbols(bmol), np.vstack([mp, cy, by])
+    entry("zn_cit_benzcoo_h2o2", "Zn", ["cit3m", "benzcoo"], 2, -2,
+          "[Zn(cit)(benzoate)(H2O)2]2- ternary biochar-Zn-citrate", build_ternary)
+
+    with TABLE.open("w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    print(f"wrote dft/inputs/molecules.csv ({len(rows)} molecules)")
 
 
 if __name__ == "__main__":

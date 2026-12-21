@@ -1,0 +1,44 @@
+name,charge,multiplicity,formula,atoms,metal,ligands,waters,description
+h2o,0,1,H2O,3,,h2o,0,water
+cit3m,-3,1,C6H5O7,18,,cit3m,0,citrate 3-
+hcit2m,-2,1,C6H6O7,19,,hcit2m,0,hydrogen citrate 2-
+benzcoo,-1,1,C7H5O2,14,,benzcoo,0,"benzoate (biochar -COO-, 1 ring)"
+benzcooh,0,1,C7H6O2,15,,benzcooh,0,"benzoic acid (biochar -COOH, binds via C=O)"
+phenolate,-1,1,C6H5O,12,,phenolate,0,phenolate (biochar -O-)
+phenol,0,1,C6H6O,13,,phenol,0,phenol (biochar -OH)
+salm,-1,1,C7H5O3,15,,salm,0,salicylate 1- (COO- + phenol OH chelate)
+sal2m,-2,1,C7H4O3,14,,sal2m,0,salicylate 2- (COO- + phenolate chelate)
+phth2m,-2,1,C8H4O4,16,,phth2m,0,phthalate 2- (two COO- chelate)
+phthhm,-1,1,C8H5O4,17,,phthhm,0,hydrogen phthalate 1- (one COO-)
+bc_coo,-1,1,C11H7O2,20,,bccoo,0,"naphthalene-2-carboxylate (biochar -COO-, 2 rings)"
+bc_cooh,0,1,C11H8O2,21,,bccooh,0,"naphthalene-2-carboxylic acid (biochar -COOH, 2 rings)"
+pyrcoo,-1,1,C17H9O2,28,,pyrcoo,0,"pyrene-1-carboxylate (biochar -COO-, 4 rings)"
+zn_h2o6,2,1,ZnH12O6,19,Zn,,6,Zn(H2O)6 2+
+zn_cit_h2o3,-1,1,ZnC6H11O10,28,Zn,cit3m,3,"[Zn(cit3m)(H2O)3], citrate 3-"
+zn_hcit_h2o3,0,1,ZnC6H12O10,29,Zn,hcit2m,3,"[Zn(hcit2m)(H2O)3], hydrogen citrate 2-"
+zn_benzcoo_h2o5,1,1,ZnC7H15O7,30,Zn,benzcoo,5,"[Zn(benzcoo)(H2O)5], benzoate (biochar -COO-, 1 ring)"
+zn_benzcooh_h2o5,2,1,ZnC7H16O7,31,Zn,benzcooh,5,"[Zn(benzcooh)(H2O)5], benzoic acid (biochar -COOH, binds via C=O)"
+zn_phenolate_h2o5,1,1,ZnC6H15O6,28,Zn,phenolate,5,"[Zn(phenolate)(H2O)5], phenolate (biochar -O-)"
+zn_phenol_h2o5,2,1,ZnC6H16O6,29,Zn,phenol,5,"[Zn(phenol)(H2O)5], phenol (biochar -OH)"
+zn_salm_h2o4,1,1,ZnC7H13O7,28,Zn,salm,4,"[Zn(salm)(H2O)4], salicylate 1- (COO- + phenol OH chelate)"
+zn_sal2m_h2o4,0,1,ZnC7H12O7,27,Zn,sal2m,4,"[Zn(sal2m)(H2O)4], salicylate 2- (COO- + phenolate chelate)"
+zn_phth2m_h2o4,0,1,ZnC8H12O8,29,Zn,phth2m,4,"[Zn(phth2m)(H2O)4], phthalate 2- (two COO- chelate)"
+zn_phthhm_h2o5,1,1,ZnC8H15O9,33,Zn,phthhm,5,"[Zn(phthhm)(H2O)5], hydrogen phthalate 1- (one COO-)"
+zn_bccoo_h2o5,1,1,ZnC11H17O7,36,Zn,bccoo,5,"[Zn(bccoo)(H2O)5], naphthalene-2-carboxylate (biochar -COO-, 2 rings)"
+zn_bccooh_h2o5,2,1,ZnC11H18O7,37,Zn,bccooh,5,"[Zn(bccooh)(H2O)5], naphthalene-2-carboxylic acid (biochar -COOH, 2 rings)"
+zn_pyrcoo_h2o5,1,1,ZnC17H19O7,44,Zn,pyrcoo,5,"[Zn(pyrcoo)(H2O)5], pyrene-1-carboxylate (biochar -COO-, 4 rings)"
+ca_h2o6,2,1,CaH12O6,19,Ca,,6,Ca(H2O)6 2+
+ca_cit_h2o3,-1,1,CaC6H11O10,28,Ca,cit3m,3,"[Ca(cit3m)(H2O)3], citrate 3-"
+ca_hcit_h2o3,0,1,CaC6H12O10,29,Ca,hcit2m,3,"[Ca(hcit2m)(H2O)3], hydrogen citrate 2-"
+ca_benzcoo_h2o5,1,1,CaC7H15O7,30,Ca,benzcoo,5,"[Ca(benzcoo)(H2O)5], benzoate (biochar -COO-, 1 ring)"
+ca_benzcooh_h2o5,2,1,CaC7H16O7,31,Ca,benzcooh,5,"[Ca(benzcooh)(H2O)5], benzoic acid (biochar -COOH, binds via C=O)"
+ca_phenolate_h2o5,1,1,CaC6H15O6,28,Ca,phenolate,5,"[Ca(phenolate)(H2O)5], phenolate (biochar -O-)"
+ca_phenol_h2o5,2,1,CaC6H16O6,29,Ca,phenol,5,"[Ca(phenol)(H2O)5], phenol (biochar -OH)"
+ca_salm_h2o4,1,1,CaC7H13O7,28,Ca,salm,4,"[Ca(salm)(H2O)4], salicylate 1- (COO- + phenol OH chelate)"
+ca_sal2m_h2o4,0,1,CaC7H12O7,27,Ca,sal2m,4,"[Ca(sal2m)(H2O)4], salicylate 2- (COO- + phenolate chelate)"
+ca_phth2m_h2o4,0,1,CaC8H12O8,29,Ca,phth2m,4,"[Ca(phth2m)(H2O)4], phthalate 2- (two COO- chelate)"
+ca_phthhm_h2o5,1,1,CaC8H15O9,33,Ca,phthhm,5,"[Ca(phthhm)(H2O)5], hydrogen phthalate 1- (one COO-)"
+ca_bccoo_h2o5,1,1,CaC11H17O7,36,Ca,bccoo,5,"[Ca(bccoo)(H2O)5], naphthalene-2-carboxylate (biochar -COO-, 2 rings)"
+ca_bccooh_h2o5,2,1,CaC11H18O7,37,Ca,bccooh,5,"[Ca(bccooh)(H2O)5], naphthalene-2-carboxylic acid (biochar -COOH, 2 rings)"
+ca_pyrcoo_h2o5,1,1,CaC17H19O7,44,Ca,pyrcoo,5,"[Ca(pyrcoo)(H2O)5], pyrene-1-carboxylate (biochar -COO-, 4 rings)"
+zn_cit_benzcoo_h2o2,-2,1,ZnC13H14O11,39,Zn,cit3m+benzcoo,2,[Zn(cit)(benzoate)(H2O)2]2- ternary biochar-Zn-citrate

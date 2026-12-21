@@ -24,24 +24,22 @@ import numpy as np
 
 START = Path(__file__).resolve().parents[1] / "structures" / "start"
 
-# file: (expected formula, charge, multiplicity)
-EXPECTED = {
-    "h2o": ("H2O", 0, 1),
-    "zn_h2o6": ("ZnH12O6", 2, 1),
-    "ca_h2o6": ("CaH12O6", 2, 1),
-    "cit3m": ("C6H5O7", -3, 1),
-    "hcit2m": ("C6H6O7", -2, 1),
-    "bc_coo": ("C11H7O2", -1, 1),
-    "bc_cooh": ("C11H8O2", 0, 1),
-    "zn_cit_h2o3": ("ZnC6H11O10", -1, 1),
-    "zn_hcit_h2o3": ("ZnC6H12O10", 0, 1),
-    "zn_bccoo_h2o5": ("ZnC11H17O7", 1, 1),
-    "zn_bccooh_h2o5": ("ZnC11H18O7", 2, 1),
-    "ca_cit_h2o3": ("CaC6H11O10", -1, 1),
-    "ca_hcit_h2o3": ("CaC6H12O10", 0, 1),
-    "ca_bccoo_h2o5": ("CaC11H17O7", 1, 1),
-    "ca_bccooh_h2o5": ("CaC11H18O7", 2, 1),
-}
+TABLE = Path(__file__).resolve().parents[1] / "inputs" / "molecules.csv"
+
+
+def load_expected():
+    """name -> (formula, charge, multiplicity), from dft/inputs/molecules.csv.
+
+    The formula there is worked out from each SMILES plus the metal and the
+    waters, independently of the .xyz geometry, so it is a real check.
+    """
+    import csv
+    with TABLE.open() as fh:
+        return {r["name"]: (r["formula"], int(r["charge"]), int(r["multiplicity"]))
+                for r in csv.DictReader(fh)}
+
+
+EXPECTED = load_expected()
 
 Z = {"H": 1, "C": 6, "O": 8, "Ca": 20, "Zn": 30}
 COV = {"H": 0.31, "C": 0.76, "O": 0.66}  # covalent radii, metals handled apart
@@ -58,6 +56,8 @@ RANGES = {
     "C=O in -COOH": (1.20, 1.22),
     "C-OH in -COOH": (1.33, 1.36),
     "C-OH alcohol": (1.40, 1.45),
+    "C-OH phenol": (1.35, 1.38),
+    "C-O phenolate": (1.28, 1.34),
 }
 
 
@@ -105,6 +105,8 @@ def classify(i, j, syms, nbr, ring_c):
         o_has_h = any(syms[k] == "H" for k in nbr[o])
         if len(nbr[c]) == 4:
             return "C-OH alcohol"
+        if c in ring_c:
+            return "C-OH phenol" if o_has_h else "C-O phenolate"
         other_o = [k for k in nbr[c] if syms[k] == "O" and k != o]
         other_has_h = any(syms[k] == "H" for oo in other_o for k in nbr[oo])
         if o_has_h:
