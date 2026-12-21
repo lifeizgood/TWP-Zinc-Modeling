@@ -1,0 +1,11 @@
+{
+ "name": "zn_h2o6",
+ "charge": 2,
+ "multiplicity": 1,
+ "method": "PBE0-D3(BJ)/def2-TZVP, IEF-PCM(water), RI-J/K def2-universal-jkfit, PySCF",
+ "geometry": "dft/structures/xtb_fixed/zn_h2o6.xyz",
+ "E_hartree": -2237.293445752927,
+ "scf_converged": true,
+ "basis_functions": 306,
+ "seconds": 84.6
+}
