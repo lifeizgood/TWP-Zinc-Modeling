@@ -1,0 +1,11 @@
+{
+ "name": "ca_h2o6",
+ "charge": 2,
+ "multiplicity": 1,
+ "method": "PBE0-D3(BJ)/def2-TZVP, SMD(water), RI-J/K def2-universal-jkfit, PySCF",
+ "geometry": "dft/structures/xtb/ca_h2o6.xyz",
+ "E_hartree": -1135.6502104317606,
+ "scf_converged": true,
+ "basis_functions": 294,
+ "seconds": 165.6
+}

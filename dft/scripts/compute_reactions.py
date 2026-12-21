@@ -17,7 +17,7 @@ R1 is checked against the Zn-citrate stability constant, log K ~ 5 (Visual
 MINTEQ database value), i.e. dG = -RT ln(10) * 5 = -6.82 kcal/mol.
 
 Writes dft/results/dG_all.csv, dft/results/dG_ranked.md and dft/results/summary.json.
-Run from the repo root:  python dft/scripts/compute_reactions.py [--source dft|dft_svp]
+Run from the repo root:  python dft/scripts/compute_reactions.py [--source dft|dft_smd|dft_svp]
 """
 
 import argparse
@@ -56,10 +56,9 @@ CIT = {"cit3m": ("cit", "citrate 3-"), "hcit2m": ("hcit", "citrate 2- (HCit)")}
 
 def load(source):
     xtb = {p.stem: json.loads(p.read_text()) for p in (DFT / "outputs" / "xtb").glob("*.json")}
-    dft = {p.stem: json.loads(p.read_text()) for p in (DFT / "outputs" / "dft").glob("*.json")}
-    if source == "dft_svp":  # shape check: swap in DFT-optimised energies where present
-        for p in (DFT / "outputs" / "dft_svp").glob("*.json"):
-            dft[p.stem] = json.loads(p.read_text())
+    # dft: main run. dft_smd / dft_svp: the checks, which cover only the R1
+    # species, so only reactions made entirely of those species get a value.
+    dft = {p.stem: json.loads(p.read_text()) for p in (DFT / "outputs" / source).glob("*.json")}
     G = {}
     for name, d in dft.items():
         g = d["E_hartree"] * HARTREE_KCAL + xtb[name]["G_corr_kcal"] + STD_STATE
@@ -124,7 +123,7 @@ def reactions():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--source", default="dft", choices=["dft", "dft_svp"])
+    ap.add_argument("--source", default="dft", choices=["dft", "dft_smd", "dft_svp"])
     a = ap.parse_args()
     RES.mkdir(exist_ok=True)
     G = load(a.source)
@@ -141,7 +140,7 @@ def main():
                "std_state_kcal": round(STD_STATE, 2), "water_conc_kcal": round(WATER_CONC, 2),
                "missing": sorted({s for r in rows if r["dG_kcal"] is None
                                   for _, s in r["reactants"] + r["products"] if s not in G})}
-    tag = "" if a.source == "dft" else "_svp"
+    tag = "" if a.source == "dft" else "_" + a.source.split("_")[1]
     with (RES / f"dG_all{tag}.csv").open("w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["id", "metal", "sweep", "label", "dG_kcal_per_mol", "main_form_at_pH6-6.5", "equation"])
