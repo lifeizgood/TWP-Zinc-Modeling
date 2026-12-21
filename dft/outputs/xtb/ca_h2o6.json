@@ -1,0 +1,57 @@
+{
+ "name": "ca_h2o6",
+ "charge": 2,
+ "multiplicity": 1,
+ "method": "GFN2-xTB, ALPB(water), tblite",
+ "E_hartree": -30.5363503997621,
+ "G_corr_hartree": 0.08865499805624728,
+ "G_corr_kcal": 55.63173581553691,
+ "temperature_K": 298.15,
+ "pressure": "1 atm",
+ "quasi_harmonic_floor_cm": 100.0,
+ "attempts": [
+  {
+   "steps": 10,
+   "converged": true,
+   "imaginary_cm": []
+  }
+ ],
+ "imaginary_cm_final": [],
+ "lowest_freqs_cm": [
+  66.5,
+  66.5,
+  66.5,
+  67.2,
+  67.2,
+  67.2
+ ],
+ "metal_O": [
+  [
+   2.104,
+   2
+  ],
+  [
+   2.104,
+   5
+  ],
+  [
+   2.104,
+   8
+  ],
+  [
+   2.104,
+   11
+  ],
+  [
+   2.104,
+   14
+  ],
+  [
+   2.104,
+   17
+  ]
+ ],
+ "coordination": 6,
+ "proton_moved": false,
+ "seconds": 0.8
+}

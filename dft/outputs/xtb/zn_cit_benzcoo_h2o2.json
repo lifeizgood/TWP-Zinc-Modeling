@@ -1,0 +1,57 @@
+{
+ "name": "zn_cit_benzcoo_h2o2",
+ "charge": -2,
+ "multiplicity": 1,
+ "method": "GFN2-xTB, ALPB(water), tblite",
+ "E_hartree": -81.13909483818615,
+ "G_corr_hartree": 0.20333417958479003,
+ "G_corr_kcal": 127.59385944324502,
+ "temperature_K": 298.15,
+ "pressure": "1 atm",
+ "quasi_harmonic_floor_cm": 100.0,
+ "attempts": [
+  {
+   "steps": 583,
+   "converged": true,
+   "imaginary_cm": []
+  }
+ ],
+ "imaginary_cm_final": [],
+ "lowest_freqs_cm": [
+  19.0,
+  28.1,
+  38.2,
+  51.9,
+  53.1,
+  59.0
+ ],
+ "metal_O": [
+  [
+   1.963,
+   26
+  ],
+  [
+   1.988,
+   17
+  ],
+  [
+   2.004,
+   20
+  ],
+  [
+   2.062,
+   2
+  ],
+  [
+   2.078,
+   5
+  ],
+  [
+   2.096,
+   13
+  ]
+ ],
+ "coordination": 6,
+ "proton_moved": false,
+ "seconds": 45.0
+}

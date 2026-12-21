@@ -1,0 +1,79 @@
+{
+ "name": "zn_benzcooh_h2o5",
+ "charge": 2,
+ "multiplicity": 1,
+ "method": "GFN2-xTB, ALPB(water), tblite",
+ "E_hartree": -51.65123605083036,
+ "G_corr_hartree": 0.17424456760878718,
+ "G_corr_kcal": 109.33989019270449,
+ "temperature_K": 298.15,
+ "pressure": "1 atm",
+ "quasi_harmonic_floor_cm": 100.0,
+ "attempts": [
+  {
+   "steps": 270,
+   "converged": true,
+   "imaginary_cm": [
+    -123.6
+   ]
+  },
+  {
+   "steps": 5,
+   "converged": true,
+   "imaginary_cm": [
+    -146.2,
+    -36.1
+   ]
+  },
+  {
+   "steps": 39,
+   "converged": true,
+   "imaginary_cm": [
+    -177.7
+   ]
+  },
+  {
+   "steps": 23,
+   "converged": true,
+   "imaginary_cm": []
+  }
+ ],
+ "imaginary_cm_final": [],
+ "lowest_freqs_cm": [
+  23.6,
+  27.4,
+  49.9,
+  62.5,
+  79.2,
+  92.7
+ ],
+ "metal_O": [
+  [
+   1.984,
+   2
+  ],
+  [
+   1.989,
+   8
+  ],
+  [
+   1.994,
+   11
+  ],
+  [
+   2.001,
+   14
+  ],
+  [
+   2.021,
+   19
+  ],
+  [
+   2.107,
+   5
+  ]
+ ],
+ "coordination": 6,
+ "proton_moved": false,
+ "seconds": 20.9
+}

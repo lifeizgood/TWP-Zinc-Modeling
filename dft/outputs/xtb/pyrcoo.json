@@ -1,0 +1,30 @@
+{
+ "name": "pyrcoo",
+ "charge": -1,
+ "multiplicity": 1,
+ "method": "GFN2-xTB, ALPB(water), tblite",
+ "E_hartree": -49.48746255342786,
+ "G_corr_hartree": 0.1625280661389738,
+ "G_corr_kcal": 101.98768976698831,
+ "temperature_K": 298.15,
+ "pressure": "1 atm",
+ "quasi_harmonic_floor_cm": 100.0,
+ "attempts": [
+  {
+   "steps": 53,
+   "converged": true,
+   "imaginary_cm": []
+  }
+ ],
+ "imaginary_cm_final": [],
+ "lowest_freqs_cm": [
+  32.5,
+  52.1,
+  92.7,
+  143.6,
+  150.8,
+  201.9
+ ],
+ "proton_moved": false,
+ "seconds": 6.0
+}

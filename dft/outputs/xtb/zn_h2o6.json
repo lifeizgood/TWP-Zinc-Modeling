@@ -1,0 +1,57 @@
+{
+ "name": "zn_h2o6",
+ "charge": 2,
+ "multiplicity": 1,
+ "method": "GFN2-xTB, ALPB(water), tblite",
+ "E_hartree": -30.557576654766084,
+ "G_corr_hartree": 0.09508679626359746,
+ "G_corr_kcal": 59.6677417546847,
+ "temperature_K": 298.15,
+ "pressure": "1 atm",
+ "quasi_harmonic_floor_cm": 100.0,
+ "attempts": [
+  {
+   "steps": 10,
+   "converged": true,
+   "imaginary_cm": []
+  }
+ ],
+ "imaginary_cm_final": [],
+ "lowest_freqs_cm": [
+  139.2,
+  139.3,
+  139.3,
+  149.9,
+  150.0,
+  150.1
+ ],
+ "metal_O": [
+  [
+   1.988,
+   2
+  ],
+  [
+   1.988,
+   5
+  ],
+  [
+   1.988,
+   8
+  ],
+  [
+   1.988,
+   11
+  ],
+  [
+   1.988,
+   14
+  ],
+  [
+   1.988,
+   17
+  ]
+ ],
+ "coordination": 6,
+ "proton_moved": false,
+ "seconds": 0.9
+}

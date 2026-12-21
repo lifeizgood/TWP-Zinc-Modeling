@@ -1,0 +1,30 @@
+{
+ "name": "phenol",
+ "charge": 0,
+ "multiplicity": 1,
+ "method": "GFN2-xTB, ALPB(water), tblite",
+ "E_hartree": -19.96101031548865,
+ "G_corr_hartree": 0.07192081175121208,
+ "G_corr_kcal": 45.13089714856124,
+ "temperature_K": 298.15,
+ "pressure": "1 atm",
+ "quasi_harmonic_floor_cm": 100.0,
+ "attempts": [
+  {
+   "steps": 16,
+   "converged": true,
+   "imaginary_cm": []
+  }
+ ],
+ "imaginary_cm_final": [],
+ "lowest_freqs_cm": [
+  218.7,
+  372.3,
+  383.9,
+  423.8,
+  483.4,
+  500.4
+ ],
+ "proton_moved": false,
+ "seconds": 0.4
+}

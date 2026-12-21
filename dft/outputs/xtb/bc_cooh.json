@@ -1,0 +1,30 @@
+{
+ "name": "bc_cooh",
+ "charge": 0,
+ "multiplicity": 1,
+ "method": "GFN2-xTB, ALPB(water), tblite",
+ "E_hartree": -35.78185097193652,
+ "G_corr_hartree": 0.12003801428985497,
+ "G_corr_kcal": 75.3248349806295,
+ "temperature_K": 298.15,
+ "pressure": "1 atm",
+ "quasi_harmonic_floor_cm": 100.0,
+ "attempts": [
+  {
+   "steps": 17,
+   "converged": true,
+   "imaginary_cm": []
+  }
+ ],
+ "imaginary_cm_final": [],
+ "lowest_freqs_cm": [
+  30.5,
+  78.2,
+  152.4,
+  162.8,
+  218.6,
+  319.8
+ ],
+ "proton_moved": false,
+ "seconds": 1.9
+}

@@ -1,0 +1,61 @@
+{
+ "name": "ca_bccoo_h2o5",
+ "charge": 1,
+ "multiplicity": 1,
+ "method": "GFN2-xTB, ALPB(water), tblite",
+ "E_hartree": -61.05619397473534,
+ "G_corr_hartree": 0.20425596856002218,
+ "G_corr_kcal": 128.17228955854722,
+ "temperature_K": 298.15,
+ "pressure": "1 atm",
+ "quasi_harmonic_floor_cm": 100.0,
+ "attempts": [
+  {
+   "steps": 308,
+   "converged": true,
+   "imaginary_cm": []
+  }
+ ],
+ "imaginary_cm_final": [],
+ "lowest_freqs_cm": [
+  21.7,
+  31.7,
+  43.5,
+  52.6,
+  65.3,
+  78.2
+ ],
+ "metal_O": [
+  [
+   2.159,
+   14
+  ],
+  [
+   2.168,
+   2
+  ],
+  [
+   2.172,
+   5
+  ],
+  [
+   2.188,
+   11
+  ],
+  [
+   2.215,
+   17
+  ],
+  [
+   2.218,
+   8
+  ],
+  [
+   2.262,
+   19
+  ]
+ ],
+ "coordination": 7,
+ "proton_moved": false,
+ "seconds": 21.3
+}

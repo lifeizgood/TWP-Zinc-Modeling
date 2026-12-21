@@ -1,0 +1,30 @@
+{
+ "name": "phenolate",
+ "charge": -1,
+ "multiplicity": 1,
+ "method": "GFN2-xTB, ALPB(water), tblite",
+ "E_hartree": -19.737182132452393,
+ "G_corr_hartree": 0.05974018335054584,
+ "G_corr_kcal": 37.487453280645674,
+ "temperature_K": 298.15,
+ "pressure": "1 atm",
+ "quasi_harmonic_floor_cm": 100.0,
+ "attempts": [
+  {
+   "steps": 10,
+   "converged": true,
+   "imaginary_cm": []
+  }
+ ],
+ "imaginary_cm_final": [],
+ "lowest_freqs_cm": [
+  199.3,
+  373.9,
+  431.2,
+  476.0,
+  502.1,
+  590.0
+ ],
+ "proton_moved": false,
+ "seconds": 0.4
+}

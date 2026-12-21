@@ -1,0 +1,64 @@
+{
+ "name": "zn_phenol_h2o5",
+ "charge": 2,
+ "multiplicity": 1,
+ "method": "GFN2-xTB, ALPB(water), tblite",
+ "E_hartree": -45.42258800912643,
+ "G_corr_hartree": 0.16830170644640552,
+ "G_corr_kcal": 105.61069624512497,
+ "temperature_K": 298.15,
+ "pressure": "1 atm",
+ "quasi_harmonic_floor_cm": 100.0,
+ "attempts": [
+  {
+   "steps": 178,
+   "converged": true,
+   "imaginary_cm": [
+    -33.6
+   ]
+  },
+  {
+   "steps": 30,
+   "converged": true,
+   "imaginary_cm": []
+  }
+ ],
+ "imaginary_cm_final": [],
+ "lowest_freqs_cm": [
+  39.0,
+  43.3,
+  66.2,
+  92.2,
+  95.1,
+  112.5
+ ],
+ "metal_O": [
+  [
+   1.974,
+   2
+  ],
+  [
+   1.977,
+   11
+  ],
+  [
+   1.979,
+   8
+  ],
+  [
+   1.986,
+   5
+  ],
+  [
+   1.994,
+   14
+  ],
+  [
+   2.104,
+   17
+  ]
+ ],
+ "coordination": 6,
+ "proton_moved": false,
+ "seconds": 9.4
+}

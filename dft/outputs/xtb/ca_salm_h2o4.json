@@ -1,0 +1,64 @@
+{
+ "name": "ca_salm_h2o4",
+ "charge": 1,
+ "multiplicity": 1,
+ "method": "GFN2-xTB, ALPB(water), tblite",
+ "E_hartree": -50.43258178805761,
+ "G_corr_hartree": 0.14636937152673166,
+ "G_corr_kcal": 91.84797684046089,
+ "temperature_K": 298.15,
+ "pressure": "1 atm",
+ "quasi_harmonic_floor_cm": 100.0,
+ "attempts": [
+  {
+   "steps": 127,
+   "converged": true,
+   "imaginary_cm": [
+    -31.6
+   ]
+  },
+  {
+   "steps": 15,
+   "converged": true,
+   "imaginary_cm": []
+  }
+ ],
+ "imaginary_cm_final": [],
+ "lowest_freqs_cm": [
+  28.2,
+  35.8,
+  53.9,
+  65.7,
+  88.4,
+  98.4
+ ],
+ "metal_O": [
+  [
+   1.997,
+   14
+  ],
+  [
+   2.071,
+   23
+  ],
+  [
+   2.095,
+   2
+  ],
+  [
+   2.129,
+   5
+  ],
+  [
+   2.129,
+   11
+  ],
+  [
+   2.141,
+   8
+  ]
+ ],
+ "coordination": 6,
+ "proton_moved": false,
+ "seconds": 10.2
+}

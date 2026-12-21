@@ -1,0 +1,65 @@
+{
+ "name": "ca_phenolate_h2o5",
+ "charge": 1,
+ "multiplicity": 1,
+ "method": "GFN2-xTB, ALPB(water), tblite",
+ "E_hartree": -45.20560278430672,
+ "G_corr_hartree": 0.15414560933815988,
+ "G_corr_kcal": 96.72762961863472,
+ "temperature_K": 298.15,
+ "pressure": "1 atm",
+ "quasi_harmonic_floor_cm": 100.0,
+ "attempts": [
+  {
+   "steps": 270,
+   "converged": true,
+   "imaginary_cm": [
+    -74.2,
+    -30.3
+   ]
+  },
+  {
+   "steps": 99,
+   "converged": true,
+   "imaginary_cm": []
+  }
+ ],
+ "imaginary_cm_final": [],
+ "lowest_freqs_cm": [
+  36.8,
+  50.3,
+  53.2,
+  59.6,
+  82.1,
+  83.8
+ ],
+ "metal_O": [
+  [
+   2.061,
+   17
+  ],
+  [
+   2.129,
+   11
+  ],
+  [
+   2.132,
+   5
+  ],
+  [
+   2.144,
+   2
+  ],
+  [
+   2.152,
+   8
+  ],
+  [
+   2.164,
+   14
+  ]
+ ],
+ "coordination": 6,
+ "proton_moved": false,
+ "seconds": 13.8
+}

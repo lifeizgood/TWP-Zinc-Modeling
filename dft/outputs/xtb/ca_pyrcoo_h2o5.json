@@ -1,0 +1,75 @@
+{
+ "name": "ca_pyrcoo_h2o5",
+ "charge": 1,
+ "multiplicity": 1,
+ "method": "GFN2-xTB, ALPB(water), tblite",
+ "E_hartree": -74.95809948710092,
+ "G_corr_hartree": 0.2583281553729613,
+ "G_corr_kcal": 162.1030286899978,
+ "temperature_K": 298.15,
+ "pressure": "1 atm",
+ "quasi_harmonic_floor_cm": 100.0,
+ "attempts": [
+  {
+   "steps": 175,
+   "converged": true,
+   "imaginary_cm": [
+    -159.0
+   ]
+  },
+  {
+   "steps": 31,
+   "converged": true,
+   "imaginary_cm": [
+    -78.1
+   ]
+  },
+  {
+   "steps": 23,
+   "converged": true,
+   "imaginary_cm": []
+  }
+ ],
+ "imaginary_cm_final": [],
+ "lowest_freqs_cm": [
+  -11.8,
+  19.3,
+  28.6,
+  45.4,
+  51.3,
+  71.0
+ ],
+ "metal_O": [
+  [
+   2.172,
+   14
+  ],
+  [
+   2.176,
+   8
+  ],
+  [
+   2.178,
+   19
+  ],
+  [
+   2.181,
+   2
+  ],
+  [
+   2.19,
+   11
+  ],
+  [
+   2.223,
+   5
+  ],
+  [
+   2.263,
+   17
+  ]
+ ],
+ "coordination": 7,
+ "proton_moved": false,
+ "seconds": 60.6
+}

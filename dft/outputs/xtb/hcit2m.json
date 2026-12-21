@@ -1,0 +1,30 @@
+{
+ "name": "hcit2m",
+ "charge": -2,
+ "multiplicity": 1,
+ "method": "GFN2-xTB, ALPB(water), tblite",
+ "E_hartree": -45.08932850900676,
+ "G_corr_hartree": 0.0837234353219641,
+ "G_corr_kcal": 52.537139896451485,
+ "temperature_K": 298.15,
+ "pressure": "1 atm",
+ "quasi_harmonic_floor_cm": 100.0,
+ "attempts": [
+  {
+   "steps": 256,
+   "converged": true,
+   "imaginary_cm": []
+  }
+ ],
+ "imaginary_cm_final": [],
+ "lowest_freqs_cm": [
+  43.1,
+  47.4,
+  60.6,
+  101.7,
+  120.7,
+  142.7
+ ],
+ "proton_moved": false,
+ "seconds": 4.0
+}

@@ -1,0 +1,30 @@
+{
+ "name": "phthhm",
+ "charge": -1,
+ "multiplicity": 1,
+ "method": "GFN2-xTB, ALPB(water), tblite",
+ "E_hartree": -36.29804171990862,
+ "G_corr_hartree": 0.07650681721939324,
+ "G_corr_kcal": 48.00865305909204,
+ "temperature_K": 298.15,
+ "pressure": "1 atm",
+ "quasi_harmonic_floor_cm": 100.0,
+ "attempts": [
+  {
+   "steps": 98,
+   "converged": true,
+   "imaginary_cm": []
+  }
+ ],
+ "imaginary_cm_final": [],
+ "lowest_freqs_cm": [
+  64.7,
+  99.6,
+  115.1,
+  136.5,
+  236.9,
+  281.2
+ ],
+ "proton_moved": false,
+ "seconds": 2.2
+}
