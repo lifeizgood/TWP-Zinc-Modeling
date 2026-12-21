@@ -1,0 +1,11 @@
+{
+ "name": "zn_hcit_h2o3",
+ "charge": 0,
+ "multiplicity": 1,
+ "method": "PBE0-D3(BJ)/def2-TZVP, IEF-PCM(water), RI-J/K def2-universal-jkfit, PySCF",
+ "geometry": "dft/structures/xtb_fixed/zn_hcit_h2o3.xyz",
+ "E_hartree": -2766.847085050279,
+ "scf_converged": true,
+ "basis_functions": 616,
+ "seconds": 602.0
+}

@@ -1,0 +1,11 @@
+{
+ "name": "ca_cit_h2o3",
+ "charge": -1,
+ "multiplicity": 1,
+ "method": "PBE0-D3(BJ)/def2-TZVP, IEF-PCM(water), RI-J/K def2-universal-jkfit, PySCF",
+ "geometry": "dft/structures/xtb_fixed/ca_cit_h2o3.xyz",
+ "E_hartree": -1664.7368580105776,
+ "scf_converged": true,
+ "basis_functions": 598,
+ "seconds": 477.1
+}
