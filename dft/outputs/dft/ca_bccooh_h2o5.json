@@ -1,0 +1,11 @@
+{
+ "name": "ca_bccooh_h2o5",
+ "charge": 2,
+ "multiplicity": 1,
+ "method": "PBE0-D3(BJ)/def2-TZVP, IEF-PCM(water), RI-J/K def2-universal-jkfit, PySCF",
+ "geometry": "dft/structures/xtb/ca_bccooh_h2o5.xyz",
+ "E_hartree": -1633.3000432096437,
+ "scf_converged": true,
+ "basis_functions": 702,
+ "seconds": 805.1
+}
