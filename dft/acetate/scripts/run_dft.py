@@ -39,13 +39,13 @@ def make_mf(atoms, charge, mult, basis, memory, solvent='IEF-PCM', quick=False):
     if solvent == 'SMD':
         mf = mf.SMD()
         mf.with_solvent.solvent = 'water'
-    elif solvent:
+    elif solvent != 'gas':
         mf = mf.PCM()
         mf.with_solvent.method = solvent
         mf.with_solvent.eps = 78.3553
     mf.grids.level = 1 if quick else 3
     mf.conv_tol = 1e-8 if quick else 1e-9
-    if quick and solvent:
+    if quick and solvent != 'gas':
         mf.with_solvent.lebedev_order = 17
     return mf
 
@@ -297,7 +297,7 @@ def main():
     p.add_argument('--jobs', type=int, default=4, help='species run at the same time')
     p.add_argument('--threads', type=int, default=1, help='cores per species')
     p.add_argument('--memory', type=int, default=3300, help='MB per species')
-    p.add_argument('--solvent', default='IEF-PCM', choices=['IEF-PCM', 'SMD'])
+    p.add_argument('--solvent', default='IEF-PCM', choices=['IEF-PCM', 'SMD', 'gas'])
     p.add_argument('--scratch', type=Path, default=None, help='restart files')
     p.add_argument('--worker', default='', help=__import__('argparse').SUPPRESS)
     args = p.parse_args()

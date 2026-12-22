@@ -1,0 +1,11 @@
+{
+ "name": "zn_ac2_w2",
+ "conformer": "c1",
+ "sp": {
+  "energy": -2160.2054931839816,
+  "geometry": "def2-SVP",
+  "solvent": "IEF-PCM",
+  "method": "PBE0-D3(BJ)/def2-TZVP IEF-PCM, density fitting, grid level 3",
+  "seconds": 39.82280158996582
+ }
+}
