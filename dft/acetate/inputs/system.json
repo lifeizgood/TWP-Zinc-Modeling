@@ -9,6 +9,10 @@
     {"name": "acetate", "smiles": "CC(=O)[O-]", "charge": -1},
     {"name": "acetic_acid", "smiles": "CC(=O)O", "charge": 0}
   ],
+  "clusters": [
+    {"name": "acetate_aq2", "solute": "acetate", "waters": 2},
+    {"name": "acetate_aq4", "solute": "acetate", "waters": 4}
+  ],
   "complexes": [
     {"ligands": [], "waters": 6},
     {"ligands": ["ac:1"], "waters": 3},

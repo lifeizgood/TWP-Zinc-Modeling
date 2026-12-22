@@ -89,14 +89,20 @@ def same_shape(a, b):
 def main():
     p = parser(__doc__)
     p.add_argument('--keep', type=int, default=2)
+    p.add_argument('--only', default='', help='comma-separated species names')
     args = p.parse_args()
     system = load_system(args.root)
     metal, cut = system['metal']['symbol'], system['metal']['bond_cutoff']
     out = args.root / 'structures/xtb'
     out.mkdir(parents=True, exist_ok=True)
-    summary = {}
+    path = args.root / 'outputs/xtb/summary.json'
+    summary = json.loads(path.read_text()) if path.exists() else {}
+    only = set(filter(None, args.only.split(',')))
     with mp.Pool(4) as pool:
         for s in load_species(args.root):
+            if only and s['name'] not in only:
+                continue
+            limit = args.keep if s['kind'] == 'complex' else 1
             starts = read(args.root / f"structures/start/{s['name']}.xyz", index=':')
             target = {'cn': s['target_cn'], 'waters': s['waters'], 'modes': [int(m) for m in s['modes'].split()]}
             jobs = []
@@ -122,7 +128,7 @@ def main():
             for f in found:
                 if f['hit'] and f['done'] and not any(same_shape(f['atoms'], k['atoms']) for k in keep):
                     keep.append(f)
-                if len(keep) == args.keep:
+                if len(keep) == limit:
                     break
             flag = 'free'
             if not keep:
@@ -147,8 +153,8 @@ def main():
                 if s['kind'] == 'complex' else None}
             print(s['name'], flag, f'{hits}/{len(starts)}', summary[s['name']]['energies_kcal'],
                   summary[s['name']]['metal_O'], flush=True)
-    (args.root / 'outputs/xtb').mkdir(parents=True, exist_ok=True)
-    (args.root / 'outputs/xtb/summary.json').write_text(json.dumps(summary, indent=1))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(summary, indent=1))
 
 
 if __name__ == '__main__':

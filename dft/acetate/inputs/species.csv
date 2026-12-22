@@ -2,6 +2,8 @@ name,kind,charge,multiplicity,formula,atoms,target_cn,waters,modes,n_ligands
 h2o,free,0,1,H2O,3,0,0,,0
 acetate,free,-1,1,C2H3O2,7,0,0,,0
 acetic_acid,free,0,1,C2H4O2,8,0,0,,0
+acetate_aq2,cluster,-1,1,C2H7O4,13,0,2,,0
+acetate_aq4,cluster,-1,1,C2H11O6,19,0,4,,0
 zn_w6,complex,2,1,H12O6Zn,19,6,6,,0
 zn_ac1_w3,complex,1,1,C2H9O5Zn,17,4,3,1,1
 zn_ac1_w4,complex,1,1,C2H11O6Zn,20,5,4,1,1

@@ -91,6 +91,24 @@ def build(system, spec, frags, rng):
     return best
 
 
+def build_cluster(solute, waters, rng):
+    """Free ion with explicit waters near its oxygens (used to test the water model)."""
+    out = solute.copy()
+    oxygens = [k for k in range(len(solute)) if solute.symbols[k] == 'O']
+    centre = solute.positions.mean(0)
+    while waters:
+        anchor = solute.positions[rng.choice(oxygens)]
+        u = rng.normal(size=3)
+        u = u / np.linalg.norm(u) + .7 * (anchor - centre) / np.linalg.norm(anchor - centre)
+        w = WATER.copy()
+        w.rotate(rng.uniform(0, 360), rng.normal(size=3))
+        w.positions += anchor + 2.8 * u / np.linalg.norm(u)
+        if np.linalg.norm(w.positions[:, None] - out.positions[None], axis=2).min() > 1.6:
+            out += w
+            waters -= 1
+    return out
+
+
 def main():
     p = parser(__doc__)
     p.add_argument('--starts', type=int, default=40, help='random starts per complex')
@@ -107,6 +125,13 @@ def main():
         assert q == f['charge'], f['name']
         write(start / f"{f['name']}.xyz", atoms, comment=f"{f['name']} charge={q} multiplicity=1")
         rows.append([f['name'], 'free', q, 1, atoms.get_chemical_formula(), len(atoms), 0, 0, '', 0])
+    free = {f['name']: f for f in system['free']}
+    for n, c in enumerate(system.get('clusters', [])):
+        solute, _, q = from_smiles(free[c['solute']]['smiles'])
+        rng = np.random.default_rng(5000 + n)
+        shapes = [build_cluster(solute, c['waters'], rng) for _ in range(args.starts)]
+        write(start / f"{c['name']}.xyz", shapes, format='extxyz', columns=['symbols', 'positions'])
+        rows.append([c['name'], 'cluster', q, 1, shapes[0].get_chemical_formula(), len(shapes[0]), 0, c['waters'], '', 0])
     for n, spec in enumerate(system['complexes']):
         name = complex_name(system, spec)
         q = system['metal']['charge'] + sum(system['ligands'][x.split(':')[0]]['charge'] for x in spec['ligands'])
