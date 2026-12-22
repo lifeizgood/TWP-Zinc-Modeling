@@ -39,3 +39,34 @@ opt started Tue Dec 22 12:07:13 2026, 1 threads
   step 18 E=-2235.82715041 fmax=0.0300 70s
   step 19 E=-2235.82715904 fmax=0.0130 75s
 opt finished 2019s
+freq started Tue Dec 22 15:15:37 2026, 2 threads
+  Hessian 0: lowest [-53.5  24.9  53.   62.4] 1030s
+  step 0 E=-2235.82692701 fmax=0.5917 58s
+  step 1 E=-2235.82716639 fmax=0.1370 46s
+  step 2 E=-2235.82717702 fmax=0.0646 47s
+  step 3 E=-2235.82719157 fmax=0.0556 44s
+  step 4 E=-2235.82717868 fmax=0.0421 49s
+  step 5 E=-2235.82721269 fmax=0.0232 43s
+  step 6 E=-2235.82719956 fmax=0.1049 47s
+  step 7 E=-2235.82721542 fmax=0.0412 45s
+  step 8 E=-2235.82722590 fmax=0.0607 50s
+  step 9 E=-2235.82723121 fmax=0.0452 44s
+  step 10 E=-2235.82725257 fmax=0.0505 49s
+  step 11 E=-2235.82708554 fmax=0.1609 51s
+  step 12 E=-2235.82726395 fmax=0.0087 48s
+  step 13 E=-2235.82726464 fmax=0.0039 42s
+  Hessian 1: lowest [-34.7  30.4  51.3  57.9] 2681s
+  step 0 E=-2235.82355400 fmax=2.0214 48s
+  step 1 E=-2235.82715698 fmax=0.3970 41s
+  step 2 E=-2235.82725044 fmax=0.0916 41s
+  step 3 E=-2235.82722479 fmax=0.0546 39s
+  step 4 E=-2235.82702261 fmax=0.1634 40s
+  step 5 E=-2235.82726168 fmax=0.0478 43s
+  step 6 E=-2235.82727641 fmax=0.0385 43s
+  step 7 E=-2235.82726899 fmax=0.0609 41s
+  step 8 E=-2235.82725831 fmax=0.0874 43s
+  step 9 E=-2235.82728756 fmax=0.0247 38s
+  step 10 E=-2235.82728900 fmax=0.0308 39s
+  step 11 E=-2235.82726839 fmax=0.0363 40s
+  step 12 E=-2235.82729322 fmax=0.0068 41s
+  step 13 E=-2235.82729334 fmax=0.0029 38s

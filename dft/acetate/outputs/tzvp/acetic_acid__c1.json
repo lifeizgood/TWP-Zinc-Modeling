@@ -8,5 +8,21 @@
   "method": "PBE0-D3(BJ)/def2-TZVP IEF-PCM, density fitting, grid level 3",
   "seconds": 10.081059694290161,
   "svp_energy": -228.67932506963794
+ },
+ "sp_gas": {
+  "energy": -228.9341563984676,
+  "geometry": "def2-SVP",
+  "solvent": "gas",
+  "method": "PBE0-D3(BJ)/def2-TZVP gas, density fitting, grid level 3",
+  "svp_energy": -228.67932506963794,
+  "seconds": 15.524044275283813
+ },
+ "sp_smd": {
+  "energy": -228.94407503915662,
+  "geometry": "def2-SVP",
+  "solvent": "SMD",
+  "method": "PBE0-D3(BJ)/def2-TZVP SMD, density fitting, grid level 3",
+  "svp_energy": -228.67932506963794,
+  "seconds": 14.650427341461182
  }
 }

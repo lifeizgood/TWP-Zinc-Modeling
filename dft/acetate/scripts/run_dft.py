@@ -229,7 +229,11 @@ def job(args, sp):
         a.info.clear()
         fixes = data.get('imaginary_fixes', [])
         for attempt in range(6):
-            h = dft_hessian(a, q, mult, args.memory)
+            saved = np.load(hess_file) if hess_file.exists() else None
+            if saved is not None and np.allclose(saved['positions'], a.positions, atol=1e-6):
+                h = saved['hess']       # resuming after a stop
+            else:
+                h = dft_hessian(a, q, mult, args.memory)
             freq, modes = normal_modes(a, h)
             imag = [float(f) for f in freq if f < 0]
             print(f'  Hessian {attempt}: lowest {np.round(freq[:4], 1)} {time.time() - t0:.0f}s', file=log, flush=True)
@@ -241,13 +245,14 @@ def job(args, sp):
                 break
             # step down each imaginary mode, then re-optimise
             b = a.copy()
+            push = .15 * (len(fixes) + 1) * (-1)**len(fixes)
             for k in range(len(imag)):
                 d = modes[:, k].reshape(-1, 3)
-                b.positions += d / np.linalg.norm(d, axis=1).max() * .15 * (1 if attempt % 2 == 0 else -1)
+                b.positions += d / np.linalg.norm(d, axis=1).max() * push
             fixes = fixes + [imag]
             ck2 = args.scratch / f'{tag}.fix{len(fixes)}.npz'
             dft = DFT(q, mult, BASIS['svp'], args.memory)
-            r, _ = optimise(b, dft, q, ck2, log, fmax=.01, trust=.05)
+            r, _ = optimise(b, dft, q, ck2, log, fmax=.005, trust=.05)
             a = b
             save_shape(a, svp_xyz, r['energy'])
             data.update(opt=r, coordination=describe(a, system, sp['kind']), imaginary_fixes=fixes)

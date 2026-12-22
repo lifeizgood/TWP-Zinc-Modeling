@@ -7,3 +7,6 @@ opt started Tue Dec 22 12:40:56 2026, 1 threads
   finish with full grids
   step 0 E=-228.67932507 fmax=0.0083 11s
 opt finished 26s
+freq started Tue Dec 22 15:45:48 2026, 2 threads
+  Hessian 0: lowest [ 72.4 436.3 547.1 599.7] 60s
+freq finished 60s

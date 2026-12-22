@@ -8,5 +8,13 @@
   "method": "PBE0-D3(BJ)/def2-TZVP IEF-PCM, density fitting, grid level 3",
   "seconds": 54.293805837631226,
   "svp_energy": -2235.832551642488
+ },
+ "sp_gas": {
+  "energy": -2236.4910846996427,
+  "geometry": "def2-SVP",
+  "solvent": "gas",
+  "method": "PBE0-D3(BJ)/def2-TZVP gas, density fitting, grid level 3",
+  "svp_energy": -2235.832551642488,
+  "seconds": 116.24648094177246
  }
 }
