@@ -70,3 +70,5 @@ freq started Tue Dec 22 15:15:37 2026, 2 threads
   step 11 E=-2235.82726839 fmax=0.0363 40s
   step 12 E=-2235.82729322 fmax=0.0068 41s
   step 13 E=-2235.82729334 fmax=0.0029 38s
+  Hessian 2: lowest [19.2 35.3 60.5 73.6] 4337s
+freq finished 4337s

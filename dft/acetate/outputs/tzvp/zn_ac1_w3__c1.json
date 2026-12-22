@@ -16,5 +16,13 @@
   "method": "PBE0-D3(BJ)/def2-TZVP gas, density fitting, grid level 3",
   "svp_energy": -2235.832551642488,
   "seconds": 116.24648094177246
+ },
+ "sp_smd": {
+  "energy": -2236.65564199422,
+  "geometry": "def2-SVP",
+  "solvent": "SMD",
+  "method": "PBE0-D3(BJ)/def2-TZVP SMD, density fitting, grid level 3",
+  "svp_energy": -2235.832551642488,
+  "seconds": 128.0351722240448
  }
 }
