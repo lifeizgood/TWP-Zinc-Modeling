@@ -1,0 +1,29 @@
+{
+ "name": "zn_ac1_w4",
+ "conformer": "c1",
+ "charge": 1,
+ "multiplicity": 1,
+ "method": "PBE0-D3(BJ)/def2-SVP IEF-PCM(eps=78.3553), density fitting, grid level 3",
+ "opt": {
+  "energy": -2312.1428840637204,
+  "fmax": 0.014263010589770255,
+  "steps": 7,
+  "converged": true,
+  "coarse_steps": 67
+ },
+ "coordination": {
+  "cn": 5,
+  "waters": 4,
+  "modes": [
+   1
+  ],
+  "distances": [
+   1.97,
+   2.052,
+   2.058,
+   2.064,
+   2.12
+  ]
+ },
+ "seconds_opt": 3496.311228990555
+}

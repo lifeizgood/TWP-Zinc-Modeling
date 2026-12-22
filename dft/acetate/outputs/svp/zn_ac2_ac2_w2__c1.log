@@ -62,3 +62,9 @@ opt started Tue Dec 22 10:22:33 2026, 1 threads
   step 9 E=-2387.77036014 fmax=0.0421 114s
   step 10 E=-2387.77038233 fmax=0.0407 124s
   step 11 E=-2387.77044779 fmax=0.0320 134s
+  step 12 E=-2387.77049265 fmax=0.0483 130s
+  step 13 E=-2387.77052048 fmax=0.0561 112s
+  step 14 E=-2387.77054496 fmax=0.0763 110s
+  step 15 E=-2387.77058353 fmax=0.0260 118s
+  step 16 E=-2387.77061218 fmax=0.0126 113s
+opt finished 4925s

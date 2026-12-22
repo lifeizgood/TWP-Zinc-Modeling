@@ -28,3 +28,16 @@ opt started Tue Dec 22 11:14:21 2026, 1 threads
   step 25 E=-2312.14180455 fmax=0.0473 49s
   step 26 E=-2312.14181031 fmax=0.0825 43s
   step 27 E=-2312.14181830 fmax=0.0679 44s
+  step 28 E=-2312.14181980 fmax=0.0356 50s
+  step 29 E=-2312.14181625 fmax=0.0210 41s
+  step 30 E=-2312.14182475 fmax=0.0167 41s
+  finish with full grids
+  step 0 E=-2312.14220514 fmax=0.0411 111s
+  step 1 E=-2312.14226084 fmax=0.0535 89s
+  step 2 E=-2312.14229398 fmax=0.0547 96s
+  step 3 E=-2312.14233945 fmax=0.0432 95s
+  step 4 E=-2312.14235654 fmax=0.0511 90s
+  step 5 E=-2312.14238112 fmax=0.0273 88s
+  step 6 E=-2312.14240320 fmax=0.0244 88s
+  step 7 E=-2312.14242519 fmax=0.0170 89s
+opt finished 2173s
