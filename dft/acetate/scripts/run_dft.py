@@ -262,6 +262,7 @@ def job(args, sp):
         data = json.loads(path.read_text()) if path.exists() else {'name': name, 'conformer': conf}
         data[key] = {'energy': mf.e_tot, 'geometry': 'def2-SVP', 'solvent': args.solvent,
                      'method': METHOD.format('def2-TZVP').replace('IEF-PCM(eps=78.3553)', args.solvent),
+                     'svp_energy': json.loads(svp_json.read_text())['opt']['energy'],
                      'seconds': time.time() - t0}
         write_json(path, data)
     elif args.stage == 'tzopt':
@@ -286,7 +287,12 @@ def done(root, tag, stage, solvent):
         return d.get('opt', {}).get('converged', False)
     if stage == 'freq':
         return 'imaginary' in d and not d['imaginary']
-    return (('sp' if solvent == 'IEF-PCM' else f'sp_{solvent.lower()}') if stage == 'sp' else 'tzopt') in d
+    if stage == 'sp':
+        # out of date if the def2-SVP shape changed afterwards (imaginary-mode fix)
+        rec = d.get('sp' if solvent == 'IEF-PCM' else f'sp_{solvent.lower()}', {})
+        now = json.loads((root / f'outputs/svp/{tag}.json').read_text())['opt']['energy']
+        return rec.get('svp_energy') == now
+    return 'tzopt' in d
 
 
 def main():

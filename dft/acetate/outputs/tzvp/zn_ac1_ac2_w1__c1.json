@@ -6,6 +6,7 @@
   "geometry": "def2-SVP",
   "solvent": "IEF-PCM",
   "method": "PBE0-D3(BJ)/def2-TZVP IEF-PCM, density fitting, grid level 3",
-  "seconds": 66.96375584602356
+  "seconds": 66.96375584602356,
+  "svp_energy": -2311.4629370862785
  }
 }
