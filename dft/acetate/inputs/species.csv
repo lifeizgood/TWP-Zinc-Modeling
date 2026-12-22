@@ -1,0 +1,20 @@
+name,kind,charge,multiplicity,formula,atoms,target_cn,waters,modes,n_ligands
+h2o,free,0,1,H2O,3,0,0,,0
+acetate,free,-1,1,C2H3O2,7,0,0,,0
+acetic_acid,free,0,1,C2H4O2,8,0,0,,0
+zn_w6,complex,2,1,H12O6Zn,19,6,6,,0
+zn_ac1_w3,complex,1,1,C2H9O5Zn,17,4,3,1,1
+zn_ac1_w4,complex,1,1,C2H11O6Zn,20,5,4,1,1
+zn_ac1_w5,complex,1,1,C2H13O7Zn,23,6,5,1,1
+zn_ac2_w2,complex,1,1,C2H7O4Zn,14,4,2,2,1
+zn_ac2_w3,complex,1,1,C2H9O5Zn,17,5,3,2,1
+zn_ac2_w4,complex,1,1,C2H11O6Zn,20,6,4,2,1
+zn_ac1_ac1_w2,complex,0,1,C4H10O6Zn,21,4,2,1 1,2
+zn_ac1_ac1_w3,complex,0,1,C4H12O7Zn,24,5,3,1 1,2
+zn_ac1_ac1_w4,complex,0,1,C4H14O8Zn,27,6,4,1 1,2
+zn_ac1_ac2_w1,complex,0,1,C4H8O5Zn,18,4,1,1 2,2
+zn_ac1_ac2_w2,complex,0,1,C4H10O6Zn,21,5,2,1 2,2
+zn_ac1_ac2_w3,complex,0,1,C4H12O7Zn,24,6,3,1 2,2
+zn_ac2_ac2_w0,complex,0,1,C4H6O4Zn,15,4,0,2 2,2
+zn_ac2_ac2_w1,complex,0,1,C4H8O5Zn,18,5,1,2 2,2
+zn_ac2_ac2_w2,complex,0,1,C4H10O6Zn,21,6,2,2 2,2

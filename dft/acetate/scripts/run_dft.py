@@ -1,0 +1,310 @@
+"""PBE0-D3(BJ) with IEF-PCM water in PySCF: optimise, frequencies, energies.
+
+Stages (run in this order; finished work is skipped, stopped work resumes):
+  opt    optimise the xtb shapes with def2-SVP
+  freq   def2-SVP Hessian at that shape; any imaginary mode is followed downhill,
+         the shape re-optimised and the Hessian repeated
+  sp     def2-TZVP energy at the def2-SVP shape
+  tzopt  def2-TZVP re-optimisation starting from the def2-SVP shape and Hessian
+"""
+import json
+import os
+import subprocess
+import sys
+import time
+
+if '--threads' in sys.argv:
+    n = sys.argv[sys.argv.index('--threads') + 1]
+    for var in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'):
+        os.environ[var] = n
+
+import numpy as np
+from ase.io import read, write
+
+from common import coordination, load_species, load_system, parser
+
+EV, ANG = 27.211386245988, 0.529177210544
+BASIS = {'svp': 'def2-svp', 'tzvp': 'def2-tzvp'}
+METHOD = 'PBE0-D3(BJ)/{} IEF-PCM(eps=78.3553), density fitting, grid level 3'
+
+
+def make_mf(atoms, charge, mult, basis, memory, solvent='IEF-PCM'):
+    import fast_pcm  # noqa: F401
+    from pyscf import gto
+    mol = gto.M(atom=list(zip(atoms.get_chemical_symbols(), atoms.positions)), basis=basis,
+                charge=charge, spin=mult - 1, verbose=0, max_memory=memory)
+    mf = (mol.RKS if mult == 1 else mol.UKS)(xc='pbe0', disp='d3bj')
+    mf = mf.density_fit(auxbasis='def2-universal-jkfit')
+    if solvent == 'SMD':
+        mf = mf.SMD()
+        mf.with_solvent.solvent = 'water'
+    elif solvent:
+        mf = mf.PCM()
+        mf.with_solvent.method = solvent
+        mf.with_solvent.eps = 78.3553
+    mf.grids.level = 3
+    mf.conv_tol = 1e-9
+    return mf
+
+
+class DFT:
+    """Energy and forces with the previous density as the next guess."""
+    def __init__(self, charge, mult, basis, memory):
+        self.args = charge, mult, basis, memory
+        self.dm = None
+
+    def __call__(self, atoms):
+        mf = make_mf(atoms, *self.args)
+        mf.kernel(dm0=self.dm)
+        if not mf.converged:
+            mf = mf.newton()
+            mf.kernel()
+        assert mf.converged, 'SCF did not converge'
+        self.dm = mf.make_rdm1()
+        self.mf = mf
+        g = mf.nuc_grad_method().kernel()
+        return mf.e_tot, -g * EV / ANG      # hartree, eV/angstrom
+
+
+def xtb_hessian(atoms, charge):
+    """Finite-difference GFN2-xTB Hessian, eV/angstrom^2 (optimiser guess only)."""
+    from tblite.ase import TBLite
+    a = atoms.copy()
+    a.calc = TBLite(method='GFN2-xTB', charge=charge, verbosity=0, solvation=('alpb', 'water'))
+    n, h, x0 = 3 * len(a), .005, a.positions.copy()
+    hess = np.empty((n, n))
+    for k in range(n):
+        f = []
+        for sgn in (1, -1):
+            x = x0.copy()
+            x.flat[k] += sgn * h
+            a.positions = x
+            f.append(a.get_forces().ravel())
+        hess[k] = (f[1] - f[0]) / (2 * h)
+    return (hess + hess.T) / 2
+
+
+def positive(hess, floor=.4):
+    w, v = np.linalg.eigh(hess)
+    return (v * np.maximum(abs(w), floor)) @ v.T
+
+
+def optimise(atoms, dft, hess, ckpt, log, fmax=.01, max_steps=120, maxstep=.12):
+    """Quasi-Newton (BFGS) with a trust limit; state is saved after every step."""
+    x = atoms.positions.copy()
+    step0, energies = 0, []
+    if ckpt.exists():
+        c = np.load(ckpt)
+        x, hess, step0, energies = c['x'], c['hess'], int(c['step']), list(c['energies'])
+    last = None
+    for step in range(step0, max_steps):
+        a = atoms.copy()
+        a.positions = x
+        t = time.time()
+        e, f = dft(a)
+        energies.append(e)
+        if last is not None:
+            dx, df = (x - last[0]).ravel(), (last[1] - f).ravel()
+            hdx = hess @ dx
+            if dx @ df > 1e-6:
+                hess = hess + np.outer(df, df) / (dx @ df) - np.outer(hdx, hdx) / (dx @ hdx)
+        force = np.linalg.norm(f, axis=1).max()
+        print(f'  step {step} E={e:.8f} fmax={force:.4f} {time.time() - t:.0f}s', file=log, flush=True)
+        if force < fmax:
+            atoms.positions = x
+            return {'energy': e, 'fmax': float(force), 'steps': step + 1, 'converged': True}
+        w, v = np.linalg.eigh(hess)
+        move = (v @ ((v.T @ f.ravel()) / np.maximum(abs(w), .05))).reshape(-1, 3)
+        longest = np.linalg.norm(move, axis=1).max()
+        last = x, f
+        x = x + move * min(1., maxstep / longest)
+        np.savez(ckpt, x=x, hess=hess, step=step + 1, energies=energies)
+    raise RuntimeError(f'not converged in {max_steps} steps (fmax {force:.4f})')
+
+
+def normal_modes(atoms, hess_au):
+    """Wavenumbers (imaginary as negative) and Cartesian modes, rotations removed.
+
+    hess_au: (3N, 3N) in hartree/bohr^2.
+    """
+    from ase.data import atomic_masses
+    m = atomic_masses[atoms.numbers] * 1822.888486
+    x = atoms.positions / ANG
+    x = x - np.average(x, axis=0, weights=m)
+    s = np.repeat(np.sqrt(m), 3)
+    tr = [np.kron(np.sqrt(m), e) for e in np.eye(3)]
+    tr += [(np.cross(e, x) * np.sqrt(m)[:, None]).ravel() for e in np.eye(3)]
+    u, sv, _ = np.linalg.svd(np.array(tr).T, full_matrices=True)
+    vib = u[:, int((sv > 1e-6 * sv[0]).sum()):]
+    w, v = np.linalg.eigh(vib.T @ (hess_au / np.outer(s, s)) @ vib)
+    freq = np.sign(w) * np.sqrt(abs(w)) * 219474.6313632
+    return freq, (vib @ v) / s[:, None]
+
+
+def dft_hessian(atoms, charge, mult, memory):
+    mf = make_mf(atoms, charge, mult, BASIS['svp'], memory)
+    mf.conv_tol = 1e-10
+    mf.kernel()
+    n = 3 * len(atoms)
+    h = mf.Hessian().kernel().transpose(0, 2, 1, 3).reshape(n, n)
+    return (h + h.T) / 2
+
+
+def write_json(path, data):
+    tmp = path.with_suffix('.tmp')
+    tmp.write_text(json.dumps(data, indent=1))
+    tmp.replace(path)
+
+
+def describe(atoms, system, kind):
+    if kind != 'complex':
+        return None
+    c = coordination(atoms, system['metal']['symbol'], system['metal']['bond_cutoff'])
+    c.pop('fragments')
+    return c
+
+
+def job(args, sp):
+    """One species, one stage."""
+    root, name, conf = args.root, sp['name'], args.worker.split('__')[1]
+    tag = f'{name}__{conf}'
+    system = load_system(root)
+    q, mult = sp['charge'], sp['multiplicity']
+    svp_xyz = root / f'structures/dft_svp/{tag}.xyz'
+    svp_json, hess_file = root / f'outputs/svp/{tag}.json', root / f'outputs/svp/{tag}.hess.npz'
+    log = open(root / f"outputs/{'svp' if args.stage in ('opt', 'freq') else 'tzvp'}/{tag}.log", 'a')
+    ck = args.scratch / f'{tag}.{args.stage}.npz'
+    t0 = time.time()
+    print(f'{args.stage} started {time.ctime()}, {args.threads} threads', file=log, flush=True)
+
+    def save_shape(atoms, path, energy):
+        write(path, atoms, format='extxyz', columns=['symbols', 'positions'],
+              comment=f'{tag} charge={q} multiplicity={mult} E={energy:.8f} Ha')
+
+    if args.stage == 'opt':
+        a = read(root / f'structures/xtb/{name}.xyz', index=int(conf[1:]) - 1)
+        a.info.clear()
+        dft = DFT(q, mult, BASIS['svp'], args.memory)
+        r = optimise(a, dft, positive(xtb_hessian(a, q)), ck, log)
+        save_shape(a, svp_xyz, r['energy'])
+        write_json(svp_json, {'name': name, 'conformer': conf, 'charge': q, 'multiplicity': mult,
+                              'method': METHOD.format('def2-SVP'), 'opt': r,
+                              'coordination': describe(a, system, sp['kind']), 'seconds_opt': time.time() - t0})
+    elif args.stage == 'freq':
+        data = json.loads(svp_json.read_text())
+        a = read(svp_xyz)
+        a.info.clear()
+        fixes = data.get('imaginary_fixes', [])
+        for attempt in range(6):
+            h = dft_hessian(a, q, mult, args.memory)
+            freq, modes = normal_modes(a, h)
+            imag = [float(f) for f in freq if f < 0]
+            print(f'  Hessian {attempt}: lowest {np.round(freq[:4], 1)} {time.time() - t0:.0f}s', file=log, flush=True)
+            data.update(frequencies_cm=[round(float(f), 2) for f in freq], imaginary=imag,
+                        imaginary_fixes=fixes, seconds_freq=time.time() - t0)
+            np.savez_compressed(hess_file, hess=h, positions=a.positions)
+            write_json(svp_json, data)
+            if not imag:
+                break
+            # step down each imaginary mode, then re-optimise with this Hessian as guide
+            b = a.copy()
+            for k in range(len(imag)):
+                d = modes[:, k].reshape(-1, 3)
+                b.positions += d / np.linalg.norm(d, axis=1).max() * .15 * (1 if attempt % 2 == 0 else -1)
+            fixes = fixes + [imag]
+            ck2 = args.scratch / f'{tag}.fix{len(fixes)}.npz'
+            dft = DFT(q, mult, BASIS['svp'], args.memory)
+            r = optimise(b, dft, positive(h * EV / ANG**2, .05), ck2, log, fmax=.005)
+            a = b
+            save_shape(a, svp_xyz, r['energy'])
+            data.update(opt=r, coordination=describe(a, system, sp['kind']), imaginary_fixes=fixes)
+            write_json(svp_json, data)
+    elif args.stage == 'sp':
+        a = read(svp_xyz)
+        mf = make_mf(a, q, mult, BASIS['tzvp'], args.memory, args.solvent)
+        mf.kernel()
+        assert mf.converged
+        key = 'sp' if args.solvent == 'IEF-PCM' else f'sp_{args.solvent.lower()}'
+        path = root / f'outputs/tzvp/{tag}.json'
+        data = json.loads(path.read_text()) if path.exists() else {'name': name, 'conformer': conf}
+        data[key] = {'energy': mf.e_tot, 'geometry': 'def2-SVP', 'solvent': args.solvent,
+                     'method': METHOD.format('def2-TZVP').replace('IEF-PCM(eps=78.3553)', args.solvent),
+                     'seconds': time.time() - t0}
+        write_json(path, data)
+    elif args.stage == 'tzopt':
+        a = read(svp_xyz)
+        a.info.clear()
+        h = np.load(hess_file)['hess'] * EV / ANG**2
+        r = optimise(a, DFT(q, mult, BASIS['tzvp'], args.memory), positive(h, .05), ck, log)
+        save_shape(a, root / f'structures/dft_tzvp/{tag}.xyz', r['energy'])
+        path = root / f'outputs/tzvp/{tag}.json'
+        data = json.loads(path.read_text()) if path.exists() else {'name': name, 'conformer': conf}
+        data['tzopt'] = {**r, 'geometry': 'def2-TZVP', 'method': METHOD.format('def2-TZVP'),
+                         'coordination': describe(a, system, sp['kind']), 'seconds': time.time() - t0}
+        write_json(path, data)
+    print(f'{args.stage} finished {time.time() - t0:.0f}s', file=log, flush=True)
+
+
+def done(root, tag, stage, solvent):
+    f = root / f"outputs/{'svp' if stage in ('opt', 'freq') else 'tzvp'}/{tag}.json"
+    if not f.exists():
+        return False
+    d = json.loads(f.read_text())
+    if stage == 'opt':
+        return d.get('opt', {}).get('converged', False)
+    if stage == 'freq':
+        return 'imaginary' in d and not d['imaginary']
+    return (('sp' if solvent == 'IEF-PCM' else f'sp_{solvent.lower()}') if stage == 'sp' else 'tzopt') in d
+
+
+def main():
+    from pathlib import Path
+    p = parser(__doc__)
+    p.add_argument('--stage', required=True, choices=['opt', 'freq', 'sp', 'tzopt'])
+    p.add_argument('--only', default='', help='comma-separated names or name__c1 tags')
+    p.add_argument('--jobs', type=int, default=4, help='species run at the same time')
+    p.add_argument('--threads', type=int, default=1, help='cores per species')
+    p.add_argument('--memory', type=int, default=3300, help='MB per species')
+    p.add_argument('--solvent', default='IEF-PCM', choices=['IEF-PCM', 'SMD'])
+    p.add_argument('--scratch', type=Path, default=None, help='restart files')
+    p.add_argument('--worker', default='', help=__import__('argparse').SUPPRESS)
+    args = p.parse_args()
+    args.scratch = args.scratch or args.root / 'scratch'
+    for d in ('structures/dft_svp', 'structures/dft_tzvp', 'outputs/svp', 'outputs/tzvp'):
+        (args.root / d).mkdir(parents=True, exist_ok=True)
+    args.scratch.mkdir(exist_ok=True)
+    species = {s['name']: s for s in load_species(args.root)}
+    if args.worker:
+        return job(args, species[args.worker.split('__')[0]])
+    tags = []
+    for name, s in species.items():
+        n = len(read(args.root / f'structures/xtb/{name}.xyz', index=':'))
+        tags += [(s['atoms'], f'{name}__c{k + 1}') for k in range(n)]
+    only = set(filter(None, args.only.split(',')))
+    dup = args.root / 'outputs/svp/duplicates.json'
+    skip = json.loads(dup.read_text()) if dup.exists() and args.stage != 'opt' else {}
+    todo = [t for _, t in sorted(tags, reverse=True)
+            if (not only or t in only or t.split('__')[0] in only) and t not in skip
+            and not done(args.root, t, args.stage, args.solvent)]
+    print(len(todo), 'to do:', ' '.join(todo), flush=True)
+    running, failed = {}, []
+    while todo or running:
+        while todo and len(running) < args.jobs:
+            tag = todo.pop(0)
+            cmd = [sys.executable, __file__, '--root', str(args.root), '--stage', args.stage, '--worker', tag,
+                   '--threads', str(args.threads), '--memory', str(args.memory), '--solvent', args.solvent,
+                   '--scratch', str(args.scratch)]
+            err = open(args.scratch / f'{tag}.{args.stage}.err', 'w')
+            running[tag] = subprocess.Popen(cmd, stderr=err, stdout=err), time.time()
+        for tag, (proc, t) in list(running.items()):
+            if proc.poll() is not None:
+                del running[tag]
+                ok = proc.returncode == 0
+                failed += [] if ok else [tag]
+                print(time.strftime('%H:%M'), tag, args.stage, 'done' if ok else 'FAILED', f'{time.time() - t:.0f}s', flush=True)
+        time.sleep(2)
+    print('finished; failed:', failed or 'none', flush=True)
+
+
+if __name__ == '__main__':
+    main()

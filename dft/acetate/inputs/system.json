@@ -1,0 +1,30 @@
+{
+  "title": "Zinc-acetate ladder",
+  "metal": {"symbol": "Zn", "charge": 2, "multiplicity": 1, "donor_distance": 2.05, "bond_cutoff": 2.6},
+  "ligands": {
+    "ac": {"label": "acetate", "smiles": "CC(=[O:1])[O-:2]", "charge": -1}
+  },
+  "free": [
+    {"name": "h2o", "smiles": "O", "charge": 0},
+    {"name": "acetate", "smiles": "CC(=O)[O-]", "charge": -1},
+    {"name": "acetic_acid", "smiles": "CC(=O)O", "charge": 0}
+  ],
+  "complexes": [
+    {"ligands": [], "waters": 6},
+    {"ligands": ["ac:1"], "waters": 3},
+    {"ligands": ["ac:1"], "waters": 4},
+    {"ligands": ["ac:1"], "waters": 5},
+    {"ligands": ["ac:2"], "waters": 2},
+    {"ligands": ["ac:2"], "waters": 3},
+    {"ligands": ["ac:2"], "waters": 4},
+    {"ligands": ["ac:1", "ac:1"], "waters": 2},
+    {"ligands": ["ac:1", "ac:1"], "waters": 3},
+    {"ligands": ["ac:1", "ac:1"], "waters": 4},
+    {"ligands": ["ac:1", "ac:2"], "waters": 1},
+    {"ligands": ["ac:1", "ac:2"], "waters": 2},
+    {"ligands": ["ac:1", "ac:2"], "waters": 3},
+    {"ligands": ["ac:2", "ac:2"], "waters": 0},
+    {"ligands": ["ac:2", "ac:2"], "waters": 1},
+    {"ligands": ["ac:2", "ac:2"], "waters": 2}
+  ]
+}
