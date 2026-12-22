@@ -1,0 +1,11 @@
+{
+  "ac": {
+    "acid": "acetic_acid",
+    "free_ligand": "acetate",
+    "pKa": 4.757,
+    "logK_steps": [1.58, 1.0634],
+    "conditions": "25 C, zero ionic strength, water activity 1",
+    "source": "Visual MINTEQ / MINTEQA2 v4 thermodynamic database as distributed with USGS PHREEQC (minteq.v4.dat): Zn(Acetate)+ log K 1.58 (Id 9509921), Zn(Acetate)2 cumulative log beta2 2.6434 (Id 9509922), H(Acetate) log K 4.757; each entry lists NIST46.4 (NIST Critically Selected Stability Constants, SRD 46) as its source",
+    "url": "https://raw.githubusercontent.com/usgs-coupled/phreeqc3/master/database/minteq.v4.dat"
+  }
+}

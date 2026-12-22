@@ -5,7 +5,7 @@ Stages (run in this order; finished work is skipped, stopped work resumes):
   freq   def2-SVP Hessian at that shape; any imaginary mode is followed downhill,
          the shape re-optimised and the Hessian repeated
   sp     def2-TZVP energy at the def2-SVP shape
-  tzopt  def2-TZVP re-optimisation starting from the def2-SVP shape and Hessian
+  tzopt  def2-TZVP re-optimisation starting from the def2-SVP shape
 """
 import json
 import os
@@ -28,7 +28,8 @@ BASIS = {'svp': 'def2-svp', 'tzvp': 'def2-tzvp'}
 METHOD = 'PBE0-D3(BJ)/{} IEF-PCM(eps=78.3553), density fitting, grid level 3'
 
 
-def make_mf(atoms, charge, mult, basis, memory, solvent='IEF-PCM'):
+def make_mf(atoms, charge, mult, basis, memory, solvent='IEF-PCM', quick=False):
+    """quick: coarser grids, used only to approach a minimum before the full settings."""
     import fast_pcm  # noqa: F401
     from pyscf import gto
     mol = gto.M(atom=list(zip(atoms.get_chemical_symbols(), atoms.positions)), basis=basis,
@@ -42,19 +43,22 @@ def make_mf(atoms, charge, mult, basis, memory, solvent='IEF-PCM'):
         mf = mf.PCM()
         mf.with_solvent.method = solvent
         mf.with_solvent.eps = 78.3553
-    mf.grids.level = 3
-    mf.conv_tol = 1e-9
+    mf.grids.level = 1 if quick else 3
+    mf.conv_tol = 1e-8 if quick else 1e-9
+    if quick and solvent:
+        mf.with_solvent.lebedev_order = 17
     return mf
 
 
 class DFT:
     """Energy and forces with the previous density as the next guess."""
-    def __init__(self, charge, mult, basis, memory):
+    def __init__(self, charge, mult, basis, memory, quick=False):
         self.args = charge, mult, basis, memory
+        self.quick = quick
         self.dm = None
 
     def __call__(self, atoms):
-        mf = make_mf(atoms, *self.args)
+        mf = make_mf(atoms, *self.args, quick=self.quick)
         mf.kernel(dm0=self.dm)
         if not mf.converged:
             mf = mf.newton()
@@ -66,59 +70,59 @@ class DFT:
         return mf.e_tot, -g * EV / ANG      # hartree, eV/angstrom
 
 
-def xtb_hessian(atoms, charge):
-    """Finite-difference GFN2-xTB Hessian, eV/angstrom^2 (optimiser guess only)."""
+def optimise(atoms, dft, charge, ckpt, log, fmax=.015, max_steps=100, trust=.15, prior=None):
+    """Optimise with delta_opt; every DFT point is saved, so a stopped run resumes.
+
+    prior: a DeltaGP from a coarser run, used as the starting correction.
+    Returns the result and the fitted DeltaGP.
+    """
     from tblite.ase import TBLite
-    a = atoms.copy()
-    a.calc = TBLite(method='GFN2-xTB', charge=charge, verbosity=0, solvation=('alpb', 'water'))
-    n, h, x0 = 3 * len(a), .005, a.positions.copy()
-    hess = np.empty((n, n))
-    for k in range(n):
-        f = []
-        for sgn in (1, -1):
-            x = x0.copy()
-            x.flat[k] += sgn * h
-            a.positions = x
-            f.append(a.get_forces().ravel())
-        hess[k] = (f[1] - f[0]) / (2 * h)
-    return (hess + hess.T) / 2
 
+    from delta_opt import DeltaGP, minimise
+    base = atoms.copy()
+    base.calc = TBLite(method='GFN2-xTB', charge=charge, accuracy=.1, verbosity=0, solvation=('alpb', 'water'))
 
-def positive(hess, floor=.4):
-    w, v = np.linalg.eigh(hess)
-    return (v * np.maximum(abs(w), floor)) @ v.T
-
-
-def optimise(atoms, dft, hess, ckpt, log, fmax=.01, max_steps=120, maxstep=.12):
-    """Quasi-Newton (BFGS) with a trust limit; state is saved after every step."""
-    x = atoms.positions.copy()
-    step0, energies = 0, []
+    def xtb(x):
+        base.positions = x
+        e, f = base.get_potential_energy(), base.get_forces()
+        if prior is not None:
+            ep, fp = prior(x)
+            e, f = e + ep, f + fp
+        return e, f
+    x, seen = atoms.positions.copy(), []
     if ckpt.exists():
         c = np.load(ckpt)
-        x, hess, step0, energies = c['x'], c['hess'], int(c['step']), list(c['energies'])
-    last = None
-    for step in range(step0, max_steps):
+        x, seen = c['next'], list(zip(c['x'], c['e'], c['f']))
+    gp = DeltaGP()
+
+    def learn(point):
+        ex, fx = xtb(point[0])
+        gp.add(point[0], point[1] * EV - ex, point[2] - fx)
+    for pt in seen:
+        learn(pt)
+
+    def model(y):
+        (ex, fx), (ed, fd) = xtb(y), gp(y)
+        return ex + ed, fx + fd
+    for step in range(len(seen), max_steps):
         a = atoms.copy()
         a.positions = x
         t = time.time()
         e, f = dft(a)
-        energies.append(e)
-        if last is not None:
-            dx, df = (x - last[0]).ravel(), (last[1] - f).ravel()
-            hdx = hess @ dx
-            if dx @ df > 1e-6:
-                hess = hess + np.outer(df, df) / (dx @ df) - np.outer(hdx, hdx) / (dx @ hdx)
         force = np.linalg.norm(f, axis=1).max()
         print(f'  step {step} E={e:.8f} fmax={force:.4f} {time.time() - t:.0f}s', file=log, flush=True)
         if force < fmax:
             atoms.positions = x
-            return {'energy': e, 'fmax': float(force), 'steps': step + 1, 'converged': True}
-        w, v = np.linalg.eigh(hess)
-        move = (v @ ((v.T @ f.ravel()) / np.maximum(abs(w), .05))).reshape(-1, 3)
-        longest = np.linalg.norm(move, axis=1).max()
-        last = x, f
-        x = x + move * min(1., maxstep / longest)
-        np.savez(ckpt, x=x, hess=hess, step=step + 1, energies=energies)
+            seen.append((x, e, f))
+            learn(seen[-1])
+            np.savez(ckpt, x=[p[0] for p in seen], e=[p[1] for p in seen], f=[p[2] for p in seen], next=x)
+            return {'energy': float(e), 'fmax': float(force), 'steps': step + 1, 'converged': True}, gp
+        if seen and e > min(p[1] for p in seen) + 2e-4:
+            trust = max(trust / 2, .05)
+        seen.append((x, e, f))
+        learn(seen[-1])
+        x = minimise(min(seen, key=lambda p: p[1])[0], model, trust)
+        np.savez(ckpt, x=[p[0] for p in seen], e=[p[1] for p in seen], f=[p[2] for p in seen], next=x)
     raise RuntimeError(f'not converged in {max_steps} steps (fmax {force:.4f})')
 
 
@@ -141,12 +145,32 @@ def normal_modes(atoms, hess_au):
     return freq, (vib @ v) / s[:, None]
 
 
-def dft_hessian(atoms, charge, mult, memory):
+def dft_hessian(atoms, charge, mult, memory, coarse_response=True):
+    """Analytic Hessian, hartree/bohr^2.
+
+    coarse_response: the orbital-response equations (only) use a level-1 grid and
+    a 1e-6 tolerance, the usual practice for DFT frequencies.
+    """
+    from pyscf import dft
     mf = make_mf(atoms, charge, mult, BASIS['svp'], memory)
     mf.conv_tol = 1e-10
     mf.kernel()
     n = 3 * len(atoms)
-    h = mf.Hessian().kernel().transpose(0, 2, 1, 3).reshape(n, n)
+    hobj = mf.Hessian()
+    if coarse_response:
+        mf.conv_tol_cpscf = 1e-6
+        fine, coarse = mf.grids, dft.gen_grid.Grids(mf.mol)
+        coarse.level = 1
+        solve = hobj.solve_mo1
+
+        def solve_coarse(*args, **kwargs):
+            hobj.base.grids = coarse
+            try:
+                return solve(*args, **kwargs)
+            finally:
+                hobj.base.grids = fine
+        hobj.solve_mo1 = solve_coarse
+    h = hobj.kernel().transpose(0, 2, 1, 3).reshape(n, n)
     return (h + h.T) / 2
 
 
@@ -184,8 +208,12 @@ def job(args, sp):
     if args.stage == 'opt':
         a = read(root / f'structures/xtb/{name}.xyz', index=int(conf[1:]) - 1)
         a.info.clear()
-        dft = DFT(q, mult, BASIS['svp'], args.memory)
-        r = optimise(a, dft, positive(xtb_hessian(a, q)), ck, log)
+        print('  approach with coarse grids', file=log, flush=True)
+        r0, gp = optimise(a, DFT(q, mult, BASIS['svp'], args.memory, quick=True), q,
+                      args.scratch / f'{tag}.quick.npz', log, fmax=.02)
+        print('  finish with full grids', file=log, flush=True)
+        r, _ = optimise(a, DFT(q, mult, BASIS['svp'], args.memory), q, ck, log, prior=gp)
+        r['coarse_steps'] = r0['steps']
         save_shape(a, svp_xyz, r['energy'])
         write_json(svp_json, {'name': name, 'conformer': conf, 'charge': q, 'multiplicity': mult,
                               'method': METHOD.format('def2-SVP'), 'opt': r,
@@ -206,7 +234,7 @@ def job(args, sp):
             write_json(svp_json, data)
             if not imag:
                 break
-            # step down each imaginary mode, then re-optimise with this Hessian as guide
+            # step down each imaginary mode, then re-optimise
             b = a.copy()
             for k in range(len(imag)):
                 d = modes[:, k].reshape(-1, 3)
@@ -214,7 +242,7 @@ def job(args, sp):
             fixes = fixes + [imag]
             ck2 = args.scratch / f'{tag}.fix{len(fixes)}.npz'
             dft = DFT(q, mult, BASIS['svp'], args.memory)
-            r = optimise(b, dft, positive(h * EV / ANG**2, .05), ck2, log, fmax=.005)
+            r, _ = optimise(b, dft, q, ck2, log, fmax=.01)
             a = b
             save_shape(a, svp_xyz, r['energy'])
             data.update(opt=r, coordination=describe(a, system, sp['kind']), imaginary_fixes=fixes)
@@ -234,8 +262,7 @@ def job(args, sp):
     elif args.stage == 'tzopt':
         a = read(svp_xyz)
         a.info.clear()
-        h = np.load(hess_file)['hess'] * EV / ANG**2
-        r = optimise(a, DFT(q, mult, BASIS['tzvp'], args.memory), positive(h, .05), ck, log)
+        r, _ = optimise(a, DFT(q, mult, BASIS['tzvp'], args.memory), q, ck, log)
         save_shape(a, root / f'structures/dft_tzvp/{tag}.xyz', r['energy'])
         path = root / f'outputs/tzvp/{tag}.json'
         data = json.loads(path.read_text()) if path.exists() else {'name': name, 'conformer': conf}

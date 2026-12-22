@@ -1,0 +1,24 @@
+{
+ "name": "h2o",
+ "conformer": "c1",
+ "charge": 0,
+ "multiplicity": 1,
+ "method": "PBE0-D3(BJ)/def2-SVP IEF-PCM(eps=78.3553), density fitting, grid level 3",
+ "opt": {
+  "energy": -76.2861509816721,
+  "fmax": 0.005798073553811966,
+  "steps": 1,
+  "converged": true,
+  "coarse_steps": 3
+ },
+ "coordination": null,
+ "seconds_opt": 1.5047621726989746,
+ "frequencies_cm": [
+  1625.22,
+  3844.33,
+  3925.13
+ ],
+ "imaginary": [],
+ "imaginary_fixes": [],
+ "seconds_freq": 10.85676121711731
+}

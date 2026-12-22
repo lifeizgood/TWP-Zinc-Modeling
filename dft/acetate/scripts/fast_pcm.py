@@ -94,7 +94,8 @@ def grad_qv(pcmobj, dm, q_sym=None):
     for g0, g1 in _blocks(pcmobj, 3):
         t = np.einsum('xijk,ij->xik', _ints(pcmobj, 'int3c2e_ip1', g0, g1), dm, optimize=True)
         dvj += np.einsum('xik,nk->nxi', t, q[:, g0:g1], optimize=True)
-        pot[:, g0:g1] = np.einsum('xijk,ij->xk', _ints(pcmobj, 'int3c2e_ip2', g0, g1), dm, optimize=True)
+        # translational invariance: d/dR(grid) = -2 d/dR(bra) for a symmetric density
+        pot[:, g0:g1] = -2 * t.sum(1)
     dq = pot[None] * q[:, None]
     de = np.stack([dq[:, :, a:b].sum(2) for a, b in pcmobj.surface['gslice_by_atom']], 1)
     de += 2 * np.stack([dvj[:, :, a:b].sum(2) for a, b in mol.aoslice_by_atom()[:, 2:]], 1)
