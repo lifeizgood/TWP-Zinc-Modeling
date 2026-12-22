@@ -228,6 +228,13 @@ def job(args, sp):
         a = read(svp_xyz)
         a.info.clear()
         fixes = data.get('imaginary_fixes', [])
+        if 'frequencies_cm' not in data and data['opt']['fmax'] > .005:
+            # settle floppy motions first; this avoids most spurious imaginary modes
+            r, _ = optimise(a, DFT(q, mult, BASIS['svp'], args.memory), q, args.scratch / f'{tag}.tight.npz', log,
+                            fmax=.005, trust=.05)
+            save_shape(a, svp_xyz, r['energy'])
+            data.update(opt=r, coordination=describe(a, system, sp['kind']))
+            write_json(svp_json, data)
         for attempt in range(6):
             saved = np.load(hess_file) if hess_file.exists() else None
             if saved is not None and np.allclose(saved['positions'], a.positions, atol=1e-6):
