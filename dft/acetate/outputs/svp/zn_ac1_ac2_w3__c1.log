@@ -47,3 +47,13 @@ opt started Tue Dec 22 10:06:58 2026, 1 threads
   step 5 E=-2464.08258736 fmax=0.0084 307s
 opt finished 930s
 freq started Tue Dec 22 13:16:46 2026, 1 threads
+freq started Tue Dec 22 20:43:42 2026, 4 threads
+  step 0 E=-2464.08258736 fmax=0.0084 96s
+  step 1 E=-2464.08258272 fmax=0.0228 69s
+  step 2 E=-2464.08258607 fmax=0.0282 73s
+  step 3 E=-2464.08258719 fmax=0.0303 75s
+  step 4 E=-2464.08257976 fmax=0.0477 74s
+  step 5 E=-2464.08258969 fmax=0.0096 71s
+  step 6 E=-2464.08259071 fmax=0.0050 67s
+  Hessian 0: lowest [25.9 35.7 45.8 61.2] 2809s
+freq finished 2809s
