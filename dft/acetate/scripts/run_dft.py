@@ -70,7 +70,7 @@ class DFT:
         return mf.e_tot, -g * EV / ANG      # hartree, eV/angstrom
 
 
-def optimise(atoms, dft, charge, ckpt, log, fmax=.015, max_steps=100, trust=.15, prior=None):
+def optimise(atoms, dft, charge, ckpt, log, fmax=.02, max_steps=100, trust=.15, prior=None):
     """Optimise with delta_opt; every DFT point is saved, so a stopped run resumes.
 
     prior: a DeltaGP from a coarser run, used as the starting correction.
@@ -104,6 +104,11 @@ def optimise(atoms, dft, charge, ckpt, log, fmax=.015, max_steps=100, trust=.15,
     def model(y):
         (ex, fx), (ed, fd) = xtb(y), gp(y)
         return ex + ed, fx + fd
+    for k, (xk, ek, fk) in enumerate(seen):
+        force = np.linalg.norm(fk, axis=1).max()
+        if force < fmax:
+            atoms.positions = xk
+            return {'energy': float(ek), 'fmax': float(force), 'steps': k + 1, 'converged': True}, gp
     for step in range(len(seen), max_steps):
         a = atoms.copy()
         a.positions = x
@@ -210,9 +215,9 @@ def job(args, sp):
         a.info.clear()
         print('  approach with coarse grids', file=log, flush=True)
         r0, gp = optimise(a, DFT(q, mult, BASIS['svp'], args.memory, quick=True), q,
-                      args.scratch / f'{tag}.quick.npz', log, fmax=.02)
+                      args.scratch / f'{tag}.quick.npz', log)
         print('  finish with full grids', file=log, flush=True)
-        r, _ = optimise(a, DFT(q, mult, BASIS['svp'], args.memory), q, ck, log, prior=gp)
+        r, _ = optimise(a, DFT(q, mult, BASIS['svp'], args.memory), q, ck, log, trust=.05, prior=gp)
         r['coarse_steps'] = r0['steps']
         save_shape(a, svp_xyz, r['energy'])
         write_json(svp_json, {'name': name, 'conformer': conf, 'charge': q, 'multiplicity': mult,
@@ -242,7 +247,7 @@ def job(args, sp):
             fixes = fixes + [imag]
             ck2 = args.scratch / f'{tag}.fix{len(fixes)}.npz'
             dft = DFT(q, mult, BASIS['svp'], args.memory)
-            r, _ = optimise(b, dft, q, ck2, log, fmax=.01)
+            r, _ = optimise(b, dft, q, ck2, log, fmax=.01, trust=.05)
             a = b
             save_shape(a, svp_xyz, r['energy'])
             data.update(opt=r, coordination=describe(a, system, sp['kind']), imaginary_fixes=fixes)
@@ -262,7 +267,7 @@ def job(args, sp):
     elif args.stage == 'tzopt':
         a = read(svp_xyz)
         a.info.clear()
-        r, _ = optimise(a, DFT(q, mult, BASIS['tzvp'], args.memory), q, ck, log)
+        r, _ = optimise(a, DFT(q, mult, BASIS['tzvp'], args.memory), q, ck, log, trust=.05)
         save_shape(a, root / f'structures/dft_tzvp/{tag}.xyz', r['energy'])
         path = root / f'outputs/tzvp/{tag}.json'
         data = json.loads(path.read_text()) if path.exists() else {'name': name, 'conformer': conf}
