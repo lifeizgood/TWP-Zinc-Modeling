@@ -39,6 +39,8 @@ def main():
     res = json.loads((args.root / f'results/reactions_{args.source}.json').read_text())
     label = next(iter(load_system(args.root)['ligands'].values()))['label']
     rows = res['complexes']
+    def num(v):
+        return f'{v:+.1f}'.replace('-', '−')
     plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 10})
     fig, ax = plt.subplots(figsize=(11, 7.5), facecolor=SURFACE)
     ax.set_facecolor(SURFACE)
@@ -53,16 +55,17 @@ def main():
         group = [r for r in rows if r['n_ligands'] == n]
         exp = group[0]['exp_cumulative']
         ax.plot([x - width / 2, x + width / 2], [exp, exp], color=MEASURED, lw=3, ls=(0, (2, 1)))
-        ax.text(x - width / 2 - .03, exp, f'measured {exp:+.1f}', ha='right', va='center', color=INK)
+        ax.text(x - width / 2 - .03, exp, f'measured {num(exp)}', ha='right', va='center', color=INK)
         for r, y in zip(group, spread_labels([r['dG'] for r in group], .036 * span)):
             ax.plot([x - width / 2, x + width / 2], [r['dG']] * 2, color=COMPUTED, lw=3, solid_capstyle='round')
             ax.plot([x + width / 2 + .02, x + width / 2 + .09], [r['dG'], y], color=MUTED, lw=.7)
             c = r['coordination']
-            ax.text(x + width / 2 + .11, y, f"{r['dG']:+.1f}  {' + '.join(names[m] for m in c['modes'])}, "
+            ax.text(x + width / 2 + .11, y, f"{num(r['dG'])}  {' + '.join(names[m] for m in c['modes'])}, "
                     f"{c['waters']} H₂O ({c['cn']} bound O)", va='center', color=INK, fontsize=9)
     ax.set_xticks([0] + [n * step for n in counts],
                   ['Zinc in water'] + [f"+ {n} {label}{'s' if n > 1 else ''}" for n in counts])
-    ax.set_xlim(-.45, max(counts) * step + 1.3)
+    ax.set_xlim(-.45, max(counts) * step + 1.5)
+    ax.set_ylim(top=.13 * span)
     ax.set_ylabel('Free energy relative to hydrated zinc (kcal/mol, 1 M, 25 °C)', color=MUTED)
     ax.grid(axis='y', color=GRID, lw=.8)
     ax.set_axisbelow(True)
@@ -74,7 +77,7 @@ def main():
               loc='upper right', frameon=False)
     err = res['steps'][0]['error']
     ax.set_title(f"How strongly {label} holds zinc: computed ladder and measured values\n", loc='left', color=INK, fontsize=13)
-    ax.text(0, 1.015, f'Lower is tighter binding. A1 differs from measurement by {err:+.1f} kcal/mol.',
+    ax.text(0, 1.015, f'Lower is tighter binding. A1 differs from measurement by {num(err)} kcal/mol.',
             transform=ax.transAxes, color=MUTED)
     fig.tight_layout()
     fig.savefig(args.root / f'results/ladder_{args.source}.png', dpi=200)

@@ -326,6 +326,42 @@
     "H": 9
    }
   },
+  "zn_ac1_ac1_w2__c1": {
+   "name": "zn_ac1_ac1_w2",
+   "kind": "complex",
+   "charge": 0,
+   "formula": "C4H10O6Zn",
+   "n_ligands": 2,
+   "waters": 2,
+   "E_hartree": -2388.7326997911136,
+   "G_corr": 69.37602615593657,
+   "ZPE": 96.19525534887588,
+   "H_corr": 107.00198552196912,
+   "S_cal": 126.19808608429499,
+   "sigma": 1,
+   "G": -1498881.1296179204,
+   "coordination": {
+    "cn": 5,
+    "waters": 2,
+    "modes": [
+     1,
+     2
+    ],
+    "distances": [
+     1.972,
+     2.038,
+     2.055,
+     2.096,
+     2.208
+    ]
+   },
+   "elements": {
+    "Zn": 1,
+    "C": 4,
+    "O": 6,
+    "H": 10
+   }
+  },
   "zn_ac1_ac1_w3__c1": {
    "name": "zn_ac1_ac1_w3",
    "kind": "complex",
@@ -436,6 +472,42 @@
     "H": 14
    }
   },
+  "zn_ac1_ac2_w2__c1": {
+   "name": "zn_ac1_ac2_w2",
+   "kind": "complex",
+   "charge": 0,
+   "formula": "C4H10O6Zn",
+   "n_ligands": 2,
+   "waters": 2,
+   "E_hartree": -2388.733603807896,
+   "G_corr": 69.85968631301874,
+   "ZPE": 96.34303018267495,
+   "H_corr": 107.02277657424503,
+   "S_cal": 124.64561549966892,
+   "sigma": 1,
+   "G": -1498881.213236859,
+   "coordination": {
+    "cn": 5,
+    "waters": 2,
+    "modes": [
+     1,
+     2
+    ],
+    "distances": [
+     1.964,
+     2.063,
+     2.065,
+     2.069,
+     2.191
+    ]
+   },
+   "elements": {
+    "Zn": 1,
+    "C": 4,
+    "O": 6,
+    "H": 10
+   }
+  },
   "zn_ac1_ac2_w3__c1": {
    "name": "zn_ac1_ac2_w3",
    "kind": "complex",
@@ -509,10 +581,116 @@
     "O": 7,
     "H": 12
    }
+  },
+  "zn_ac2_ac2_w1__c1": {
+   "name": "zn_ac2_ac2_w1",
+   "kind": "complex",
+   "charge": 0,
+   "formula": "C4H8O5Zn",
+   "n_ligands": 2,
+   "waters": 1,
+   "E_hartree": -2312.3273123980684,
+   "G_corr": 55.198243083897076,
+   "ZPE": 80.50729200477797,
+   "H_corr": 89.84607673529098,
+   "S_cal": 116.20940349285227,
+   "sigma": 1,
+   "G": -1450950.2029472163,
+   "coordination": {
+    "cn": 5,
+    "waters": 1,
+    "modes": [
+     2,
+     2
+    ],
+    "distances": [
+     2.043,
+     2.058,
+     2.068,
+     2.126,
+     2.14
+    ]
+   },
+   "elements": {
+    "Zn": 1,
+    "C": 4,
+    "O": 5,
+    "H": 8
+   }
   }
  },
  "aqua": "zn_w6__c1",
  "complexes": [
+  {
+   "tag": "zn_ac1_ac2_w2__c1",
+   "n_ligands": 2,
+   "coordination": {
+    "cn": 5,
+    "waters": 2,
+    "modes": [
+     1,
+     2
+    ],
+    "distances": [
+     1.964,
+     2.063,
+     2.065,
+     2.069,
+     2.191
+    ]
+   },
+   "left": {
+    "zn_w6__c1": 1,
+    "acetate__c1": 2
+   },
+   "right": {
+    "zn_ac1_ac2_w2__c1": 1,
+    "h2o__c1": 4
+   },
+   "waters_released": 4,
+   "dE": -26.940623527104794,
+   "dG_corr": -15.206280312298219,
+   "dG_standard_state": 3.7886568905039364,
+   "dG_water": 9.518585970047171,
+   "dG": -28.839660978851903,
+   "exp_cumulative": -3.606250554906505,
+   "error": -25.233410423945397
+  },
+  {
+   "tag": "zn_ac1_ac1_w2__c1",
+   "n_ligands": 2,
+   "coordination": {
+    "cn": 5,
+    "waters": 2,
+    "modes": [
+     1,
+     2
+    ],
+    "distances": [
+     1.972,
+     2.038,
+     2.055,
+     2.096,
+     2.208
+    ]
+   },
+   "left": {
+    "zn_w6__c1": 1,
+    "acetate__c1": 2
+   },
+   "right": {
+    "zn_ac1_ac1_w2__c1": 1,
+    "h2o__c1": 4
+   },
+   "waters_released": 4,
+   "dE": -26.373344431467228,
+   "dG_corr": -15.689940469380389,
+   "dG_standard_state": 3.7886568905039364,
+   "dG_water": 9.518585970047171,
+   "dG": -28.756042040296514,
+   "exp_cumulative": -3.606250554906505,
+   "error": -25.149791485390008
+  },
   {
    "tag": "zn_ac1_ac1_w3__c1",
    "n_ligands": 2,
@@ -691,6 +869,41 @@
    "dG": -26.69632146443459,
    "exp_cumulative": -3.606250554906505,
    "error": -23.090070909528084
+  },
+  {
+   "tag": "zn_ac2_ac2_w1__c1",
+   "n_ligands": 2,
+   "coordination": {
+    "cn": 5,
+    "waters": 1,
+    "modes": [
+     2,
+     2
+    ],
+    "distances": [
+     2.043,
+     2.058,
+     2.068,
+     2.126,
+     2.14
+    ]
+   },
+   "left": {
+    "zn_w6__c1": 1,
+    "acetate__c1": 2
+   },
+   "right": {
+    "zn_ac2_ac2_w1__c1": 1,
+    "h2o__c1": 5
+   },
+   "waters_released": 5,
+   "dE": -15.594930330049616,
+   "dG_corr": -27.520009570707714,
+   "dG_standard_state": 5.682985335755904,
+   "dG_water": 11.898232462558964,
+   "dG": -25.53372210244246,
+   "exp_cumulative": -3.606250554906505,
+   "error": -21.927471547535955
   },
   {
    "tag": "zn_ac1_w4__c2",
@@ -920,22 +1133,22 @@
   {
    "label": "A2",
    "exp": -1.450740273922818,
-   "error": -11.942094198817593,
-   "many_shape_correction": -0.15362170667240632,
+   "error": -12.110829269732722,
+   "many_shape_correction": -0.6198887729029267,
    "left": {
     "zn_ac1_w4__c2": 1,
     "acetate__c1": 1
    },
    "right": {
-    "zn_ac1_ac1_w3__c1": 1,
-    "h2o__c1": 1
+    "zn_ac1_ac2_w2__c1": 1,
+    "h2o__c1": 2
    },
-   "waters_released": 1,
-   "dE": -20.26102129332269,
-   "dG_corr": 4.488540328070485,
-   "dG_standard_state": 0.0,
-   "dG_water": 2.379646492511793,
-   "dG": -13.392834472740411
+   "waters_released": 2,
+   "dE": -12.166258486687715,
+   "dG_corr": -8.048932487243377,
+   "dG_standard_state": 1.8943284452519682,
+   "dG_water": 4.759292985023586,
+   "dG": -13.56156954365554
   }
  ],
  "A3": {
