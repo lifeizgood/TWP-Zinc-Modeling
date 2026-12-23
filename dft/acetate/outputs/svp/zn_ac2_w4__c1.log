@@ -71,3 +71,6 @@ freq started Tue Dec 22 13:24:48 2026, 2 threads
   step 6 E=-2312.13666185 fmax=0.0117 64s
   step 7 E=-2312.13662205 fmax=0.0832 66s
   step 8 E=-2312.13666414 fmax=0.0043 64s
+freq started Wed Dec 23 04:30:23 2026, 2 threads
+  Hessian 0: lowest [18.2 53.2 68.6 75.7] 1378s
+freq finished 1378s

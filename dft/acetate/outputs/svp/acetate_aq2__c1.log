@@ -130,3 +130,6 @@ freq started Wed Dec 23 00:47:29 2026, 2 threads
   step 97 E=-380.81137992 fmax=0.0319 15s
   step 98 E=-380.81138126 fmax=0.0175 15s
   step 99 E=-380.81138103 fmax=0.0141 14s
+freq started Wed Dec 23 04:30:23 2026, 2 threads
+  Hessian 0: lowest [20.5 46.7 66.4 93.8] 254s
+freq finished 254s

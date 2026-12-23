@@ -98,3 +98,19 @@ freq started Tue Dec 22 22:26:34 2026, 4 threads
   Hessian 2: lowest [-14.3  14.3  40.2  62.8] 5754s
   step 0 E=-2387.76112358 fmax=2.2718 65s
   step 1 E=-2387.76957964 fmax=1.2327 56s
+freq started Wed Dec 23 04:53:24 2026, 4 threads
+  Hessian 0: lowest [-14.3  14.3  40.2  62.8] 0s
+  step 2 E=-2387.77015337 fmax=0.5417 67s
+  step 3 E=-2387.77020086 fmax=0.3292 56s
+  step 4 E=-2387.77048957 fmax=0.1337 55s
+  step 5 E=-2387.77059260 fmax=0.0523 56s
+  step 6 E=-2387.77061995 fmax=0.0468 46s
+  step 7 E=-2387.77056723 fmax=0.0884 55s
+  step 8 E=-2387.77063470 fmax=0.0229 49s
+  step 9 E=-2387.77061912 fmax=0.0462 47s
+  step 10 E=-2387.77062865 fmax=0.0279 52s
+  step 11 E=-2387.77063150 fmax=0.0126 53s
+  step 12 E=-2387.77062699 fmax=0.0194 50s
+  step 13 E=-2387.77063715 fmax=0.0050 52s
+  Hessian 1: lowest [15.  17.5 35.  62.4] 1988s
+freq finished 1988s
