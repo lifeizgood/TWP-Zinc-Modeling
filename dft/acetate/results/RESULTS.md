@@ -49,7 +49,7 @@ with that number of acetates, so it is the same on each row.
 | Rank | Structure | Binding | Bound O | ΔG from [Zn(H₂O)₆]²⁺ | Measured | Error |
 |--|--|--|--|--|--|--|
 | 1 | `zn_ac1_ac2_w2__c1` | one O + both O, 2 waters | 5 | −28.8 | −3.6 | −25.2 |
-| 2 | `zn_ac1_ac1_w2__c1` | one O + both O, 2 waters | 5 | −28.8 | −3.6 | −25.1 |
+| 2 | `zn_ac1_ac1_w2__c1` | one O + both O, 2 waters | 5 | −28.8 | −3.6 | −25.2 |
 | 3 | `zn_ac1_ac1_w3__c1` | one O + one O, 3 waters | 5 | −28.7 | −3.6 | −25.1 |
 | 4 | `zn_ac1_ac1_w4__c1` | one O + one O, 4 waters | 6 | −27.7 | −3.6 | −24.1 |
 | 5 | `zn_ac1_ac2_w3__c1` | one O + both O, 3 waters | 6 | −26.8 | −3.6 | −23.2 |
@@ -58,7 +58,7 @@ with that number of acetates, so it is the same on each row.
 | 8 | `zn_ac1_ac1_w4__c2` | one O + one O, 4 waters | 6 | −26.7 | −3.6 | −23.1 |
 | 9 | `zn_ac1_ac2_w1__c1` | both O + both O, 1 water | 5 | −25.7 | −3.6 | −22.1 |
 | 10 | `zn_ac2_ac2_w1__c1` | both O + both O, 1 water | 5 | −25.5 | −3.6 | −21.9 |
-| 11 | `zn_ac2_ac2_w0__c1` | both O + both O, 0 waters | 4 | −21.2 | −3.6 | −17.5 |
+| 11 | `zn_ac2_ac2_w0__c1` | both O + both O, 0 waters | 4 | −21.2 | −3.6 | −17.6 |
 | 12 | `zn_ac1_w4__c2` | one O, 4 waters | 5 | −15.3 | −2.2 | −13.1 |
 | 13 | `zn_ac1_w4__c1` | one O, 4 waters | 5 | −14.9 | −2.2 | −12.7 |
 | 14 | `zn_ac1_w5__c1` | one O, 5 waters | 6 | −14.7 | −2.2 | −12.6 |
