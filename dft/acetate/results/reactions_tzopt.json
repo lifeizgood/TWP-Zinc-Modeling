@@ -166,10 +166,81 @@
     "O": 7,
     "H": 12
    }
+  },
+  "zn_ac1_ac2_w2__c1": {
+   "name": "zn_ac1_ac2_w2",
+   "kind": "complex",
+   "charge": 0,
+   "formula": "C4H10O6Zn",
+   "n_ligands": 2,
+   "waters": 2,
+   "E_hartree": -2388.7341997365907,
+   "G_corr": 69.85968631301874,
+   "ZPE": 96.34303018267495,
+   "H_corr": 107.02277657424503,
+   "S_cal": 124.64561549966892,
+   "sigma": 1,
+   "G": -1498881.5871877607,
+   "coordination": {
+    "cn": 5,
+    "waters": 2,
+    "modes": [
+     1,
+     2
+    ],
+    "distances": [
+     1.966,
+     2.058,
+     2.073,
+     2.084,
+     2.194
+    ]
+   },
+   "elements": {
+    "Zn": 1,
+    "C": 4,
+    "O": 6,
+    "H": 10
+   }
   }
  },
  "aqua": "zn_w6__c1",
  "complexes": [
+  {
+   "tag": "zn_ac1_ac2_w2__c1",
+   "n_ligands": 2,
+   "coordination": {
+    "cn": 5,
+    "waters": 2,
+    "modes": [
+     1,
+     2
+    ],
+    "distances": [
+     1.966,
+     2.058,
+     2.073,
+     2.084,
+     2.194
+    ]
+   },
+   "left": {
+    "zn_w6__c1": 1,
+    "acetate__c1": 2
+   },
+   "right": {
+    "zn_ac1_ac2_w2__c1": 1,
+    "h2o__c1": 4
+   },
+   "waters_released": 4,
+   "dE": -26.94035499070391,
+   "dG_corr": -15.206280312298219,
+   "dG_standard_state": 3.7886568905039364,
+   "dG_water": 9.518585970047171,
+   "dG": -28.83939244245102,
+   "exp_cumulative": -3.606250554906505,
+   "error": -25.233141887544516
+  },
   {
    "tag": "zn_ac1_ac1_w3__c1",
    "n_ligands": 2,
@@ -264,22 +335,22 @@
   {
    "label": "A2",
    "exp": -1.450740273922818,
-   "error": -12.074790238126539,
-   "many_shape_correction": -0.0,
+   "error": -12.089102548125954,
+   "many_shape_correction": -0.4035663331975593,
    "left": {
     "zn_ac1_w4__c2": 1,
     "acetate__c1": 1
    },
    "right": {
-    "zn_ac1_ac1_w3__c1": 1,
-    "h2o__c1": 1
+    "zn_ac1_ac2_w2__c1": 1,
+    "h2o__c1": 2
    },
-   "waters_released": 1,
-   "dE": -20.393717332631635,
-   "dG_corr": 4.488540328070485,
-   "dG_standard_state": 0.0,
-   "dG_water": 2.379646492511793,
-   "dG": -13.525530512049357
+   "waters_released": 2,
+   "dE": -12.144531765080949,
+   "dG_corr": -8.048932487243377,
+   "dG_standard_state": 1.8943284452519682,
+   "dG_water": 4.759292985023586,
+   "dG": -13.539842822048772
   }
  ],
  "A3": {

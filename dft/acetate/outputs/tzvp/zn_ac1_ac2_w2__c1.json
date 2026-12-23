@@ -8,5 +8,29 @@
   "method": "PBE0-D3(BJ)/def2-TZVP IEF-PCM, density fitting, grid level 3",
   "svp_energy": -2387.7788021424835,
   "seconds": 99.71106052398682
+ },
+ "tzopt": {
+  "energy": -2388.7341997365907,
+  "fmax": 0.014262546730251473,
+  "steps": 9,
+  "converged": true,
+  "geometry": "def2-TZVP",
+  "method": "PBE0-D3(BJ)/def2-TZVP IEF-PCM(eps=78.3553), density fitting, grid level 3",
+  "coordination": {
+   "cn": 5,
+   "waters": 2,
+   "modes": [
+    1,
+    2
+   ],
+   "distances": [
+    1.966,
+    2.058,
+    2.073,
+    2.084,
+    2.194
+   ]
+  },
+  "seconds": 1127.6687281131744
  }
 }

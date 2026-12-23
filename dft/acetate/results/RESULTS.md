@@ -105,7 +105,7 @@ the smooth-water model for overestimated binding. The method was not tuned to ma
 
 - **The groups are available.** With acetate's pKa, 95% of –COOH groups have lost their proton at pH 6 and 98% at pH 6.5.
 - **Each single –COO⁻ is a weak holder.** From the measured constants (not the DFT), 10 mM acetate would hold about 29% of dissolved zinc at pH 6 in dilute solution. One isolated group per zinc is easily lost.
-- **Zinc probably binds through one oxygen.** The best one-acetate shape uses one oxygen and is 1.4 kcal/mol below the best shape that uses both. The model is this far off on A1, so treat this as a hint.
+- **Zinc probably binds through one oxygen.** The best one-acetate shape uses one oxygen and is 1.4 kcal/mol below the best shape that uses both. That gap is far smaller than the error on A1, so treat it as a hint.
 - **A second group adds less than the first** in measurement (−1.45 after −2.16). The DFT shows the same order, but not the right size.
 
 ## What acetate cannot tell us about real biochar
