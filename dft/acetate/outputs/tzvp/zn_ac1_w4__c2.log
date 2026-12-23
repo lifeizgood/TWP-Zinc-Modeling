@@ -7,3 +7,12 @@ sp started Tue Dec 22 16:21:58 2026, 2 threads
 sp finished 553s
 sp started Wed Dec 23 01:29:53 2026, 4 threads
 sp finished 68s
+tzopt started Wed Dec 23 02:14:25 2026, 4 threads
+  step 0 E=-2313.01811952 fmax=0.3467 107s
+  step 1 E=-2313.01845674 fmax=0.1663 90s
+  step 2 E=-2313.01843042 fmax=0.1423 97s
+  step 3 E=-2313.01859331 fmax=0.0642 93s
+  step 4 E=-2313.01860104 fmax=0.0647 90s
+  step 5 E=-2313.01859516 fmax=0.0651 87s
+  step 6 E=-2313.01863410 fmax=0.0171 82s
+tzopt finished 648s

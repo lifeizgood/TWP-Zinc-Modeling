@@ -24,5 +24,28 @@
   "method": "PBE0-D3(BJ)/def2-TZVP SMD, density fitting, grid level 3",
   "svp_energy": -2312.142441629069,
   "seconds": 552.524439573288
+ },
+ "tzopt": {
+  "energy": -2313.0186341032463,
+  "fmax": 0.01712818309627264,
+  "steps": 7,
+  "converged": true,
+  "geometry": "def2-TZVP",
+  "method": "PBE0-D3(BJ)/def2-TZVP IEF-PCM(eps=78.3553), density fitting, grid level 3",
+  "coordination": {
+   "cn": 5,
+   "waters": 4,
+   "modes": [
+    1
+   ],
+   "distances": [
+    2.004,
+    2.032,
+    2.074,
+    2.075,
+    2.122
+   ]
+  },
+  "seconds": 647.5622642040253
  }
 }
