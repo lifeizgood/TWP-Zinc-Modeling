@@ -1,0 +1,16 @@
+{
+ "name": "acetate_aq2",
+ "conformer": "c1",
+ "charge": -1,
+ "multiplicity": 1,
+ "method": "PBE0-D3(BJ)/def2-SVP IEF-PCM(eps=78.3553), density fitting, grid level 3",
+ "opt": {
+  "energy": -380.81138300542995,
+  "fmax": 0.011926105326692303,
+  "steps": 2,
+  "converged": true,
+  "coarse_steps": 25
+ },
+ "coordination": null,
+ "seconds_opt": 260.64387345314026
+}

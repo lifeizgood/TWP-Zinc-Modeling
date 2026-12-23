@@ -352,5 +352,25 @@
     2.085
    ]
   ]
+ },
+ "acetate_aq2": {
+  "starts": 40,
+  "kept_coordination": 40,
+  "source": "free",
+  "energies_kcal": [
+   -15348.85
+  ],
+  "lowest_any_coordination_kcal": -15348.85,
+  "metal_O": null
+ },
+ "acetate_aq4": {
+  "starts": 40,
+  "kept_coordination": 40,
+  "source": "free",
+  "energies_kcal": [
+   -21740.042
+  ],
+  "lowest_any_coordination_kcal": -21740.042,
+  "metal_O": null
  }
 }
