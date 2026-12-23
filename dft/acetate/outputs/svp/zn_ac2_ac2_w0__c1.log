@@ -12,3 +12,18 @@ opt started Tue Dec 22 12:20:09 2026, 1 threads
   step 0 E=-2235.14850578 fmax=0.0772 80s
   step 1 E=-2235.14853252 fmax=0.0145 62s
 opt finished 400s
+freq started Wed Dec 23 04:08:19 2026, 2 threads
+  step 0 E=-2235.14853252 fmax=0.0145 51s
+  step 1 E=-2235.14853542 fmax=0.0194 39s
+  step 2 E=-2235.14847692 fmax=0.0822 39s
+  step 3 E=-2235.14854109 fmax=0.0240 38s
+  step 4 E=-2235.14851783 fmax=0.0662 41s
+  step 5 E=-2235.14855682 fmax=0.0374 37s
+  step 6 E=-2235.14856112 fmax=0.0485 40s
+  step 7 E=-2235.14857679 fmax=0.0213 41s
+  step 8 E=-2235.14857725 fmax=0.0596 38s
+  step 9 E=-2235.14860270 fmax=0.0420 39s
+  step 10 E=-2235.14861926 fmax=0.0411 40s
+  step 11 E=-2235.14862784 fmax=0.0584 40s
+  step 12 E=-2235.14864036 fmax=0.0068 32s
+  step 13 E=-2235.14864066 fmax=0.0038 28s

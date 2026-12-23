@@ -233,7 +233,7 @@ def job(args, sp):
             tight = args.scratch / f'{tag}.tight.npz'
             dft = DFT(q, mult, BASIS['svp'], args.memory)
             try:
-                r, _ = optimise(a, dft, q, tight, log, fmax=.005, trust=.05)
+                r, _ = optimise(a, dft, q, tight, log, fmax=.005, trust=.05, max_steps=25)
             except RuntimeError:        # very flat surface: take the smallest-force point, the Hessian decides
                 c = np.load(tight)
                 best = float(np.linalg.norm(c['f'], axis=2).max(1).min()) + 1e-6
