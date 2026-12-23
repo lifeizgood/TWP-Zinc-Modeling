@@ -5,11 +5,10 @@
  "multiplicity": 1,
  "method": "PBE0-D3(BJ)/def2-SVP IEF-PCM(eps=78.3553), density fitting, grid level 3",
  "opt": {
-  "energy": -2387.7776594516554,
-  "fmax": 0.01813909302824745,
-  "steps": 10,
-  "converged": true,
-  "coarse_steps": 26
+  "energy": -2387.777701872739,
+  "fmax": 0.004364119186605865,
+  "steps": 11,
+  "converged": true
  },
  "coordination": {
   "cn": 5,
@@ -19,11 +18,11 @@
    2
   ],
   "distances": [
-   1.973,
-   2.039,
-   2.062,
+   1.972,
+   2.038,
+   2.055,
    2.096,
-   2.196
+   2.208
   ]
  },
  "seconds_opt": 2899.6650850772858

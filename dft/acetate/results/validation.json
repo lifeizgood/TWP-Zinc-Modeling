@@ -1,0 +1,28 @@
+{
+ "A1": -15.278091435196384,
+ "A1_error": -13.122581154212696,
+ "A2_error": -11.942094198817593,
+ "hydration": {
+  "acetate": {
+   "PCM": -68.80372653054656,
+   "SMD": -72.77412629150786,
+   "measured": -77.6,
+   "PCM_error": 8.796273469453439,
+   "SMD_error": 4.825873708492139,
+   "source": "Kelly, Cramer & Truhlar 2006, https://pmc.ncbi.nlm.nih.gov/articles/PMC2528251 (Table 9)"
+  }
+ },
+ "A1_SMD": {
+  "zn_ac1_w3__c1": -19.136951741820596,
+  "zn_ac1_w4__c2": -13.822068646869543
+ },
+ "acetate_plus_4_waters_dG": -1.7929986775292948,
+ "A1_with_4_explicit_waters": -13.48509275766709,
+ "symmetry_numbers": {
+  "zn_w6__c1": 3,
+  "acetate__c1": 1,
+  "zn_ac1_w4__c2": 1,
+  "h2o__c1": 2
+ },
+ "A1_without_symmetry": -15.448538733457335
+}
