@@ -1,0 +1,20 @@
+{
+ "name": "acetate_aq4",
+ "conformer": "c1",
+ "sp": {
+  "energy": -534.073747100526,
+  "geometry": "def2-SVP",
+  "solvent": "IEF-PCM",
+  "method": "PBE0-D3(BJ)/def2-TZVP IEF-PCM, density fitting, grid level 3",
+  "svp_energy": -533.4174898941511,
+  "seconds": 47.77824854850769
+ },
+ "sp_gas": {
+  "energy": -533.9795832749033,
+  "geometry": "def2-SVP",
+  "solvent": "gas",
+  "method": "PBE0-D3(BJ)/def2-TZVP gas, density fitting, grid level 3",
+  "svp_energy": -533.4174898941511,
+  "seconds": 57.07123041152954
+ }
+}

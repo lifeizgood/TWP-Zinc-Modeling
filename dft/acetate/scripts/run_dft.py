@@ -230,8 +230,14 @@ def job(args, sp):
         fixes = data.get('imaginary_fixes', [])
         if 'frequencies_cm' not in data and data['opt']['fmax'] > .005:
             # settle floppy motions first; this avoids most spurious imaginary modes
-            r, _ = optimise(a, DFT(q, mult, BASIS['svp'], args.memory), q, args.scratch / f'{tag}.tight.npz', log,
-                            fmax=.005, trust=.05)
+            tight = args.scratch / f'{tag}.tight.npz'
+            dft = DFT(q, mult, BASIS['svp'], args.memory)
+            try:
+                r, _ = optimise(a, dft, q, tight, log, fmax=.005, trust=.05)
+            except RuntimeError:        # very flat surface: take the smallest-force point, the Hessian decides
+                c = np.load(tight)
+                best = float(np.linalg.norm(c['f'], axis=2).max(1).min()) + 1e-6
+                r, _ = optimise(a, dft, q, tight, log, fmax=best, trust=.05)
             save_shape(a, svp_xyz, r['energy'])
             data.update(opt=r, coordination=describe(a, system, sp['kind']))
             write_json(svp_json, data)
