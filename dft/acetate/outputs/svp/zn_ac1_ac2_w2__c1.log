@@ -43,3 +43,35 @@ opt started Tue Dec 22 10:23:10 2026, 1 threads
 opt finished 2898s
 freq started Tue Dec 22 13:22:36 2026, 1 threads
 freq started Wed Dec 23 00:05:16 2026, 4 threads
+  step 0 E=-2387.77880353 fmax=0.0124 70s
+  step 1 E=-2387.77878933 fmax=0.0203 52s
+  step 2 E=-2387.77875246 fmax=0.0714 56s
+  step 3 E=-2387.77879835 fmax=0.0200 53s
+  step 4 E=-2387.77879817 fmax=0.0155 53s
+  step 5 E=-2387.77880015 fmax=0.0107 52s
+  step 6 E=-2387.77879998 fmax=0.0154 49s
+  step 7 E=-2387.77880069 fmax=0.0260 50s
+  step 8 E=-2387.77880153 fmax=0.0141 47s
+  step 9 E=-2387.77880202 fmax=0.0099 48s
+  step 10 E=-2387.77880189 fmax=0.0083 44s
+  step 11 E=-2387.77880213 fmax=0.0066 38s
+  step 12 E=-2387.77880232 fmax=0.0066 38s
+  step 13 E=-2387.77880195 fmax=0.0122 34s
+  step 14 E=-2387.77880184 fmax=0.0257 36s
+  step 15 E=-2387.77880208 fmax=0.0053 36s
+  step 16 E=-2387.77880163 fmax=0.0117 34s
+  step 17 E=-2387.77880215 fmax=0.0115 36s
+  step 18 E=-2387.77880174 fmax=0.0199 33s
+  step 19 E=-2387.77880194 fmax=0.0146 36s
+  step 20 E=-2387.77880155 fmax=0.0156 36s
+  step 21 E=-2387.77880210 fmax=0.0094 37s
+  step 22 E=-2387.77880210 fmax=0.0075 34s
+  step 23 E=-2387.77880183 fmax=0.0196 36s
+  step 24 E=-2387.77880206 fmax=0.0090 36s
+  step 25 E=-2387.77880238 fmax=0.0063 33s
+  step 26 E=-2387.77880177 fmax=0.0264 36s
+  step 27 E=-2387.77880151 fmax=0.0276 34s
+  step 28 E=-2387.77880218 fmax=0.0055 34s
+  step 29 E=-2387.77880201 fmax=0.0061 33s
+  step 30 E=-2387.77880216 fmax=0.0050 33s
+  step 31 E=-2387.77880214 fmax=0.0048 33s
