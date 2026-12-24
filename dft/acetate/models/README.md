@@ -16,7 +16,7 @@ what to hope for and do not predict our error.
 |--|--|--|--|--|
 | 1 | **Cluster-continuum:** 18 explicit waters around zinc, 8 around free acetate, implicit water (IEF-PCM) outside | Cu²⁺ hydration: 27 kcal/mol with 6 waters, 2 with 18 [1]. Divalent metals in a cage ligand: 25–39 with implicit water only, 5–6 with 16 explicit waters, before a pKa correction [2] | Yes (PySCF + xtb) | ~21 h |
 | 2 | **Same clusters with SMD outside** | Zn²⁺, Cd²⁺, Hg²⁺, Cu²⁺ and small anions: standard deviation 2.3, mean error 0.9, with 8–10 waters and MP2 energies [3] | Yes | ~3 h, reusing the shapes from 1 |
-| 3 | **All-explicit-water simulation** with a standard ion force field (12-6-4) | Off by about 4–5 at nitrogen sites before the force field is fitted to experiment [4]. Cd²⁺ and Ni²⁺ with diamines: under 1 with purpose-made parameters [5] | OpenMM installs from pip; setup not yet tested | ~1–2 days |
+| 3 | **All-explicit-water simulation** with a standard ion force field (12-6-4) | Zinc + acetate itself, before fitting: +1.4, +2.0 or −4.3, depending on the water model (TIP3P, SPC/E, OPC). The older 12-6 form: −4.3 to −6.3. After fitting to this same measurement: within 0.2 [8]. Off by about 4–5 at nitrogen sites before fitting [4]. Cd²⁺ and Ni²⁺ with diamines: under 1 with purpose-made parameters [5] | OpenMM installs from pip; setup not yet tested | ~1–2 days |
 | 4 | **CPCM or COSMO, no explicit water** | Same tests as 1: 25–39 for divalent metals [2]. Zinc chelation: solvation term too weak by about 6–12 [6] | Yes | ~2 h |
 | 5 | **COSMO-RS** | In [6], among the models that missed the zinc solvation term. Its main metal-binding papers could not be opened | Only partly | Not estimated |
 | 6 | **DFT simulation of the whole liquid** | No paper opened with a binding free energy to compare | Too slow for 4 cores | Weeks or more |
@@ -28,7 +28,7 @@ Already tried: IEF-PCM with only the inner waters, SMD with only the inner water
 The papers point to the missing second layer of water as the largest error for small 2+ ions, and
 adding it is the fix that worked best. It also keeps our DFT method, so any change comes from
 the water. It avoids fitting: the most accurate force fields were tuned to measured
-binding, which would make our test circular.
+binding, which would make our test circular [8].
 
 A warning: in [6], up to 28 explicit waters changed a zinc chelation energy by about 1 kcal/mol or less.
 So this may not work. That ligand set was also different from acetate.
@@ -42,9 +42,17 @@ So this may not work. That ligand set was also different from acetate.
 5. Simulating metal complex formation in water 2025, [full text](https://arxiv.org/html/2504.20818)
 6. Mukadam and East 2022, [full text](https://uregina.ca/~eastalla/2022chel.pdf)
 7. Ca²⁺ and Na⁺ with acetate by explicit-water simulation, [full text](https://arxiv.org/pdf/1801.05888). Best results were within about 30% of experiment, and the answer depended on the force field
+8. Jafari and others 2024, "Thermodynamics of Metal–Acetate Interactions", [full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC12203879/), read from a PDF supplied by the project owner after the ranking was first posted
 
-One paper is directly on this subject and **could not be opened**, so nothing here relies on it:
-"Thermodynamics of Metal–Acetate Interactions" (PMC12203879).
+### What paper 8 changes
+
+- It lists the same measured value for zinc + acetate that we use, −2.16 kcal/mol.
+- It is the only paper here that tests zinc + acetate directly, so it is the best guide to option 3.
+- The unfitted results run from −0.2 to −6.5 depending only on the water model. Two of the three would pass our limit, but choosing one because it passes would be picking the answer. If option 3 is needed, all three water models get run and reported.
+- The fitted version matches because it was fitted to this number, so matching it again proves nothing. It would need a test on something it was not fitted to, such as zinc + 2 acetates.
+- In its simulations acetate holds zinc through one oxygen at least 98% of the time, as in our first run.
+
+The order stays the same: option 1 was already running and option 2 reuses its shapes.
 
 ## Method for number 1
 
