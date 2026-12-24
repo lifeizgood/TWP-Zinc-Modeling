@@ -65,3 +65,19 @@ One paper is directly on this subject and **could not be opened**, so nothing he
 | SMD, inner waters only (two shapes tried) | −13.8 to −19.1 | −11.7 to −17.0 | Fail |
 | IEF-PCM, 4 waters around free acetate only | −13.5 | −11.3 | Fail |
 | 1. Cluster-continuum, 18 + 8 waters | running | | |
+
+## Was it something other than the water?
+
+Checked with `scripts/method_checks.py`, on the first run's shapes:
+
+| Possible cause | Finding | Verdict |
+|--|--|--|
+| No diffuse functions in def2-TZVP | def2-TZVPD changes A1 by −0.3 (−15.3 to −15.6) | Not the cause |
+| The DFT functional | In the gas phase, ωB97M-V and MP2 bind acetate 2.1 and 1.9 less strongly than PBE0-D3 | A small part, about 2 of the 13 |
+| The 55.5 M water correction | It makes binding weaker by 4.8. Removing it would increase the error. Releasing 1, 2 or 3 waters gives −14.7, −15.3 and −13.3 | Not the cause |
+| Implicit water's energy for one water molecule | −6.8, against −6.3 measured | Not the cause |
+| Unbalanced reaction | Atoms and charge are checked in code for every reaction | Balanced |
+
+In the gas phase A1 is −199 kcal/mol. The water model has to cancel about 185 of that, so
+an error of a few percent in the ions' hydration is enough to produce the miss.
+The PBE0 functional is kept for the next runs so that only the water model changes.
