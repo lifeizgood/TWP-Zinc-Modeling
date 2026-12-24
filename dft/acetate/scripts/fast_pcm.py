@@ -12,6 +12,7 @@ import numpy as np
 import scipy.linalg
 from pyscf import df, gto, lib
 from pyscf.lib import logger
+from pyscf.scf import _vhf
 from pyscf.solvent import pcm as _pcm
 from pyscf.solvent.grad import pcm as _gpcm
 from pyscf.solvent.hessian import pcm as _hpcm
@@ -35,41 +36,59 @@ def _ints(pcmobj, intor, g0, g1, aosym='s1'):
     return df.incore.aux_e2(mol, fake, intor=mol._add_suffix(intor), aosym=aosym)
 
 
+def _significant_pairs(mol, cutoff=1e-10):
+    """Packed indices of basis-function pairs whose charge cloud is not negligible."""
+    opt = _vhf._VHFOpt(mol, 'int2e', 'CVHFnrs8_prescreen', 'CVHFnr_int2e_q_cond')
+    bound = opt.get_q_cond()        # log sqrt((ij|ij)) for each pair of shells
+    size = np.diff(mol.ao_loc_nr())
+    big = np.repeat(np.repeat(bound > np.log(cutoff), size, 0), size, 1)
+    return np.flatnonzero(big[np.tril_indices(mol.nao)])
+
+
 def _cached(pcmobj):
-    """Packed (nao*(nao+1)/2, ngrids) potential integrals, or None if too big."""
+    """(pair indices, potential integrals (npair, ngrids)), or None if too big.
+
+    Falls back to single precision (relative error 6e-8) before giving up.
+    """
     im = pcmobj._intermediates
     if 'v_pack' not in im:
-        nao = pcmobj.mol.nao
         ng = pcmobj.surface['grid_coords'].shape[0]
-        need = nao * (nao + 1) // 2 * ng * 8 / 1e6
-        if need > 0.6 * (pcmobj.max_memory - lib.current_memory()[0]):
-            logger.warn(pcmobj, 'PCM integral cache (%.0f MB) does not fit; using stock code', need)
+        pairs = _significant_pairs(pcmobj.mol)
+        room = 0.6 * (pcmobj.max_memory - lib.current_memory()[0]) * 1e6
+        dtype = next((t for t in (np.float64, np.float32) if len(pairs) * ng * t().nbytes < room), None)
+        if dtype is None:
+            logger.warn(pcmobj, 'PCM integral cache (%.0f MB) does not fit; using stock code', len(pairs) * ng * 4e-6)
             im['v_pack'] = None
         else:
-            v = np.empty((nao * (nao + 1) // 2, ng))
+            v = np.empty((len(pairs), ng), dtype=dtype)
             for g0, g1 in _blocks(pcmobj, 1):
-                v[:, g0:g1] = _ints(pcmobj, 'int3c2e', g0, g1, 's2ij')
-            im['v_pack'] = v
+                v[:, g0:g1] = _ints(pcmobj, 'int3c2e', g0, g1, 's2ij')[pairs]
+            im['v_pack'] = pairs, v
     return im['v_pack']
 
 
 def _get_v(self, dms):
-    v = _cached(self)
-    if v is None:
+    cache = _cached(self)
+    if cache is None:
         return _stock_get_v(self, dms)
+    pairs, v = cache
     tril = lib.pack_tril(np.asarray(dms) + np.asarray(dms).transpose(0, 2, 1))
     nao = dms.shape[-1]
     diag = np.arange(nao) * (np.arange(nao) + 3) // 2
     tril[:, diag] *= .5
-    return lib.dot(tril, v)
+    return (tril[:, pairs].astype(v.dtype) @ v).astype(float)
 
 
 def _get_vmat(self, q):
-    v = _cached(self)
-    if v is None:
+    cache = _cached(self)
+    if cache is None:
         return _stock_get_vmat(self, q)
+    pairs, v = cache
+    nao = self.mol.nao
     q = q.reshape(-1, v.shape[1])
-    return lib.unpack_tril(-lib.dot(q, v.T))
+    out = np.zeros((len(q), nao * (nao + 1) // 2))
+    out[:, pairs] = -(v @ q.T.astype(v.dtype)).T
+    return lib.unpack_tril(out)
 
 
 def _ensure_dm(pcmobj, dm):

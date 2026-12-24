@@ -1,0 +1,67 @@
+# Water models: ranking and log
+
+The first acetate run bound zinc 13.1 kcal/mol too strongly. This page ranks other
+ways to model the water and logs every one tried. **Rules, fixed before the first
+result:** a model passes if A1 lands within 3 kcal/mol of the measured −2.16 kcal/mol,
+every species in a reaction gets the same treatment, and nothing is adjusted to
+match the measurement. Citrate waits until acetate passes.
+
+## Ranked options
+
+Run times are for one test of zinc + 1 acetate on this machine (4 cores, 15 GB, no GPU).
+They are our estimates. The errors are the papers' own, mostly for other molecules, so they show
+what to hope for and do not predict our error.
+
+| Rank | Water model | Error reported | Our software | Est. time |
+|--|--|--|--|--|
+| 1 | **Cluster-continuum:** 18 explicit waters around zinc, 8 around free acetate, implicit water (IEF-PCM) outside | Cu²⁺ hydration: 27 kcal/mol with 6 waters, 2 with 18 [1]. Divalent metals in a cage ligand: 25–39 with implicit water only, 5–6 with 16 explicit waters, before a pKa correction [2] | Yes (PySCF + xtb) | ~21 h |
+| 2 | **Same clusters with SMD outside** | Zn²⁺, Cd²⁺, Hg²⁺, Cu²⁺ and small anions: standard deviation 2.3, mean error 0.9, with 8–10 waters and MP2 energies [3] | Yes | ~3 h, reusing the shapes from 1 |
+| 3 | **All-explicit-water simulation** with a standard ion force field (12-6-4) | Off by about 4–5 at nitrogen sites before the force field is fitted to experiment [4]. Cd²⁺ and Ni²⁺ with diamines: under 1 with purpose-made parameters [5] | OpenMM installs from pip; setup not yet tested | ~1–2 days |
+| 4 | **CPCM or COSMO, no explicit water** | Same tests as 1: 25–39 for divalent metals [2]. Zinc chelation: solvation term too weak by about 6–12 [6] | Yes | ~2 h |
+| 5 | **COSMO-RS** | In [6], among the models that missed the zinc solvation term. Its main metal-binding papers could not be opened | Only partly | Not estimated |
+| 6 | **DFT simulation of the whole liquid** | No paper opened with a binding free energy to compare | Too slow for 4 cores | Weeks or more |
+
+Already tried: IEF-PCM with only the inner waters, SMD with only the inner waters, and four waters around free acetate.
+
+### Why number 1 comes first
+
+The papers point to the missing second layer of water as the largest error for small 2+ ions, and
+adding it is the fix that worked best. It also keeps our DFT method, so any change comes from
+the water. It avoids fitting: the most accurate force fields were tuned to measured
+binding, which would make our test circular.
+
+A warning: in [6], up to 28 explicit waters changed a zinc chelation energy by about 1 kcal/mol or less.
+So this may not work. That ligand set was also different from acetate.
+
+### Papers (each one opened and read, as full text or abstract)
+
+1. Bryantsev, Diallo and Goddard 2008, [abstract](https://authors.library.caltech.edu/records/tqwx9-khj61)
+2. Computational predictions of metal–macrocycle stability constants, [full text](https://par.nsf.gov/servlets/purl/10310191). Zinc itself was left out of the paper's average error
+3. Riccardi and others 2013, [abstract](https://impact.ornl.gov/en/publications/cluster-continuum-calculations-of-hydration-free-energies-of-anio/) and [highlight](https://www.esd.ornl.gov/programs/rsfa/documents/highlights/20121126_Riccardi_highlight.pdf)
+4. Panteva, Giambaşu and York 2015, [full text](https://theory.rutgers.edu/resources/pdfs/Panteva_JChemPhysB_2015_v119_p15460.pdf)
+5. Simulating metal complex formation in water 2025, [full text](https://arxiv.org/html/2504.20818)
+6. Mukadam and East 2022, [full text](https://uregina.ca/~eastalla/2022chel.pdf)
+7. Ca²⁺ and Na⁺ with acetate by explicit-water simulation, [full text](https://arxiv.org/pdf/1801.05888). Best results were within about 30% of experiment, and the answer depended on the force field
+
+One paper is directly on this subject and **could not be opened**, so nothing here relies on it:
+"Thermodynamics of Metal–Acetate Interactions" (PMC12203879).
+
+## Method for number 1
+
+- A1: Zn(H₂O)₁₈²⁺ + CH₃COO⁻(H₂O)₈ → Zn(CH₃COO)(H₂O)₁₈⁺ + (H₂O)₈
+- A2: Zn(CH₃COO)(H₂O)₁₈⁺ + CH₃COO⁻(H₂O)₈ → Zn(CH₃COO)₂(H₂O)₁₈ + (H₂O)₈
+- Both sides have the same number of molecules and explicit waters, so most hydrogen-bond errors cancel.
+- (H₂O)₈ stands for eight molecules of liquid water. Its correction is RT ln(55.5/8) = +1.15 kcal/mol.
+- Zinc with one acetate is tried bound through one oxygen (5 or 6 bound atoms), through both, and with acetate in the second water layer. The measured constant includes all of these.
+- Shapes: xtb dynamics (`microsolvate.py`), DFT ranking (`rank_pool.py`), then PBE0-D3(BJ)/def2-SVP optimisation. Energy: PBE0-D3(BJ)/def2-TZVP. IEF-PCM throughout.
+- **Cheaper than before:** thermal terms come from xtb frequencies, because DFT frequencies on 62 atoms would take most of a day each. On the small complexes, xtb and DFT differ by 0.1 kcal/mol for a reaction that frees one water (A2) and by 2.4–2.5 for A1. Here no free waters are released, but this is still a 1–2 kcal/mol uncertainty.
+- **Main weakness:** a 62-atom cluster has very many shapes, and only the best few found are used.
+
+## Log of models tried
+
+| Model | A1 | Error | Result |
+|--|--|--|--|
+| IEF-PCM, inner waters only | −15.3 | −13.1 | Fail |
+| SMD, inner waters only (two shapes tried) | −13.8 to −19.1 | −11.7 to −17.0 | Fail |
+| IEF-PCM, 4 waters around free acetate only | −13.5 | −11.3 | Fail |
+| 1. Cluster-continuum, 18 + 8 waters | running | | |

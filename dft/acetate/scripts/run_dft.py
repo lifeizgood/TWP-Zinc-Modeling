@@ -215,10 +215,14 @@ def job(args, sp):
         a.info.clear()
         print('  approach with coarse grids', file=log, flush=True)
         r0, gp = optimise(a, DFT(q, mult, BASIS['svp'], args.memory, quick=True), q,
-                      args.scratch / f'{tag}.quick.npz', log)
-        print('  finish with full grids', file=log, flush=True)
-        r, _ = optimise(a, DFT(q, mult, BASIS['svp'], args.memory), q, ck, log, trust=.05, prior=gp)
-        r['coarse_steps'] = r0['steps']
+                      args.scratch / f'{tag}.quick.npz', log, fmax=args.fmax)
+        if not args.coarse:
+            print('  finish with full grids', file=log, flush=True)
+        if args.coarse:
+            r = {**r0, 'grids': 'coarse'}
+        else:
+            r, _ = optimise(a, DFT(q, mult, BASIS['svp'], args.memory), q, ck, log, trust=.05, prior=gp)
+            r['coarse_steps'] = r0['steps']
         save_shape(a, svp_xyz, r['energy'])
         write_json(svp_json, {'name': name, 'conformer': conf, 'charge': q, 'multiplicity': mult,
                               'method': METHOD.format('def2-SVP'), 'opt': r,
@@ -273,7 +277,14 @@ def job(args, sp):
     elif args.stage == 'sp':
         a = read(svp_xyz)
         mf = make_mf(a, q, mult, BASIS['tzvp'], args.memory, args.solvent)
-        mf.kernel()
+        guess = None
+        if len(a) > 40:     # start from a cheap def2-SVP density; saves cycles, not used otherwise
+            from pyscf.scf.addons import project_dm_nr2nr
+            small = make_mf(a, q, mult, BASIS['svp'], args.memory, args.solvent, quick=True)
+            small.kernel()
+            guess = project_dm_nr2nr(small.mol, small.make_rdm1(), mf.mol)
+            del small
+        mf.kernel(dm0=guess)
         assert mf.converged
         key = 'sp' if args.solvent == 'IEF-PCM' else f'sp_{args.solvent.lower()}'
         path = root / f'outputs/tzvp/{tag}.json'
@@ -322,6 +333,8 @@ def main():
     p.add_argument('--threads', type=int, default=1, help='cores per species')
     p.add_argument('--memory', type=int, default=3300, help='MB per species')
     p.add_argument('--solvent', default='IEF-PCM', choices=['IEF-PCM', 'SMD', 'gas'])
+    p.add_argument('--fmax', type=float, default=.02, help='eV/A, opt stage')
+    p.add_argument('--coarse', action='store_true', help='opt stage: stop after the coarse-grid optimisation (large clusters)')
     p.add_argument('--scratch', type=Path, default=None, help='restart files')
     p.add_argument('--worker', default='', help=__import__('argparse').SUPPRESS)
     args = p.parse_args()
@@ -349,7 +362,7 @@ def main():
             tag = todo.pop(0)
             cmd = [sys.executable, __file__, '--root', str(args.root), '--stage', args.stage, '--worker', tag,
                    '--threads', str(args.threads), '--memory', str(args.memory), '--solvent', args.solvent,
-                   '--scratch', str(args.scratch)]
+                   '--scratch', str(args.scratch), '--fmax', str(args.fmax)] + ['--coarse'] * args.coarse
             err = open(args.scratch / f'{tag}.{args.stage}.err', 'w')
             running[tag] = subprocess.Popen(cmd, stderr=err, stdout=err), time.time()
         for tag, (proc, t) in list(running.items()):

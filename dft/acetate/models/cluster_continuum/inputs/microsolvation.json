@@ -1,0 +1,61 @@
+{
+ "species": [
+  {
+   "name": "w8",
+   "metal": false,
+   "ligands": [],
+   "waters": 8
+  },
+  {
+   "name": "ac_w8",
+   "metal": false,
+   "ligands": [
+    "ac:0"
+   ],
+   "waters": 8
+  },
+  {
+   "name": "zn_w18",
+   "metal": true,
+   "ligands": [],
+   "waters": 18,
+   "cn": 6
+  },
+  {
+   "name": "zn_ac1_w18_cn6",
+   "metal": true,
+   "ligands": [
+    "ac:1"
+   ],
+   "waters": 18,
+   "cn": 6
+  },
+  {
+   "name": "zn_ac1_w18_cn5",
+   "metal": true,
+   "ligands": [
+    "ac:1"
+   ],
+   "waters": 18,
+   "cn": 5
+  },
+  {
+   "name": "zn_ac2_w18_cn6",
+   "metal": true,
+   "ligands": [
+    "ac:2"
+   ],
+   "waters": 18,
+   "cn": 6
+  },
+  {
+   "name": "zn_ac0_w18_cn6",
+   "metal": true,
+   "ligands": [
+    "ac:0"
+   ],
+   "waters": 18,
+   "cn": 6
+  }
+ ]
+}
