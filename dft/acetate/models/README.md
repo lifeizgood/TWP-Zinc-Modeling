@@ -99,7 +99,7 @@ in memory for the zinc clusters. On free (H₂O)₈ and acetate the difference i
 
 - One Zn²⁺ and one acetate in a periodic box of about 600 water molecules, 298 K and 1 atm, in OpenMM.
 - Forces: zinc has the published 12-6-4 parameters for each water model. Acetate has ff14SB types with charges from HF/6-31G*. No parameter is fitted to binding data.
-- Zinc is held at 34 distances from the acetate carbon, from 2.3 to 11.7 Å, 2 ns each. Neighbouring distances swap places to improve sampling.
+- Zinc is held at 34 distances from the acetate carbon, from 2.3 to 11.7 Å, 1 ns each at first, then 2 ns each to see whether the answer has settled. Neighbouring distances swap places to improve sampling.
 - The distance profile gives the binding constant at 1 M. All distances below 6.5 Å count as bound; other cut-offs are reported too. A small correction accounts for the attraction still present at 9–11.5 Å.
 - TIP3P, SPC/E and OPC water are all run and all reported. **Rule set before the first result:** the model passes only if all three land within 3 kcal/mol. A mixed result counts as "depends on the water model", not as a pass.
 
