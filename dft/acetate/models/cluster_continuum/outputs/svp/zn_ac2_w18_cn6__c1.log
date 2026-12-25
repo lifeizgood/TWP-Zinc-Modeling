@@ -8,3 +8,4 @@ opt started Fri Dec 25 09:54:54 2026, 4 threads
 opt started Fri Dec 25 10:37:54 2026, 4 threads
   approach with coarse grids
   step 5 E=-3380.49561020 fmax=0.1643 363s
+  step 6 E=-3380.49635750 fmax=0.1415 329s
