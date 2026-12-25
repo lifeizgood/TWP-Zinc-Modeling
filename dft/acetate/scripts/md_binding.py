@@ -2,7 +2,8 @@
 
 Two coordinates are steered:
   r   distance between zinc and the carboxylate carbon
-  n   smooth count of water oxygens on zinc, sum of 1 / (1 + exp((d - 2.9 A) / 0.12 A))
+  n   smooth count of water oxygens on zinc, sum of 1 / (1 + exp((d - 2.6 A) / 0.15 A));
+      five bound waters give about 4.85 and six about 5.8
 Binding swaps one water for acetate. Steering r alone gets stuck at that swap, so the
 windows follow a path: bound, acetate pulled away with five waters held, sixth water let
 in, then acetate taken out to 11.7 A. Neighbouring windows swap places by Hamiltonian
@@ -29,11 +30,12 @@ EPS = {'tip3p': 94., 'spce': 71., 'opc': 78.4}     # dielectric constant of each
 
 def windows():
     """Rows r0 (A), kr (kcal/mol/A^2), n0, kn (kcal/mol): U = kr/2 (r - r0)^2 + kn/2 (n - n0)^2."""
-    w = [(r, 40., 5., 0.) for r in np.arange(2.4, 3.3, .2)]                 # bound, water count free
-    w += [(r, 60., 5., 100.) for r in np.arange(3.35, 4.6, .15)]            # acetate leaves, five waters
-    w += [(4.6, 60., n, 100.) for n in np.arange(5.13, 6.05, .13)]          # sixth water enters
-    w += [(r, 15., 6., 0.) for r in np.arange(4.8, 7.0, .3)]
-    w += [(r, 6., 6., 0.) for r in np.arange(7.2, 11.8, .5)]
+    w = [(r, 40., 4.85, 0.) for r in np.arange(2.4, 3.3, .2)]                 # bound, water count free
+    w += [(r, 200., 4.85, 150.) for r in np.arange(3.35, 4.3, .1)]           # acetate leaves, five waters: steep
+    w += [(r, 60., 4.85, 150.) for r in (4.4, 4.55)]
+    w += [(4.6, 60., n, 150.) for n in np.arange(4.96, 5.85, .11)]          # sixth water enters
+    w += [(r, 15., 5.8, 0.) for r in np.arange(4.8, 7.0, .3)]
+    w += [(r, 6., 5.8, 0.) for r in np.arange(7.2, 11.8, .5)]
     return np.array(w)
 
 
@@ -72,7 +74,7 @@ def build(folder, threads):
     system.addForce(f4)
     dist = mm.CustomBondForce('r')
     dist.addBond(zn, c2)
-    count = mm.CustomBondForce('1/(1+exp((r-0.29)/0.012))')
+    count = mm.CustomBondForce('1/(1+exp((r-0.26)/0.015))')
     for a in atoms:
         if a.element is not None and a.element.symbol == 'O' and a.residue.name != 'ACT':
             count.addBond(zn, a.index)
@@ -110,7 +112,7 @@ def pull(job):
     path, seed = job
     sim, _ = SIM
     w = windows()
-    set_window(sim.context, (START, 60., 6., 100.))
+    set_window(sim.context, (START, 60., 5.8, 150.))
     sim.minimizeEnergy(maxIterations=2000)
     sim.context.setVelocitiesToTemperature(T, seed)
     sim.step(50000)
