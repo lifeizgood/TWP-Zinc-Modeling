@@ -67,7 +67,8 @@ class DFT:
             mf.kernel()
         assert mf.converged, 'SCF did not converge'
         self.dm = mf.make_rdm1()
-        self.mf = mf
+        if len(atoms) > 40 and mf.with_solvent._intermediates:
+            mf.with_solvent._intermediates.pop('v_pack', None)      # frees gigabytes for the gradient
         g = mf.nuc_grad_method().kernel()
         return mf.e_tot, -g * EV / ANG      # hartree, eV/angstrom
 
