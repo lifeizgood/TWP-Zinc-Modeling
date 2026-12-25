@@ -1,0 +1,16 @@
+{
+ "name": "w8",
+ "conformer": "c1",
+ "charge": 0,
+ "multiplicity": 1,
+ "method": "PBE0-D3(BJ)/def2-SVP IEF-PCM(eps=78.3553), density fitting, grid level 3",
+ "opt": {
+  "energy": -610.4435854407045,
+  "fmax": 0.04061485811569373,
+  "steps": 4,
+  "converged": true,
+  "grids": "coarse"
+ },
+ "coordination": null,
+ "seconds_opt": 95.77187204360962
+}
