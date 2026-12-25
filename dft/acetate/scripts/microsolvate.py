@@ -188,8 +188,10 @@ def main():
     p.add_argument('--snapshots', type=int, default=5)
     p.add_argument('--keep', type=int, default=12)
     p.add_argument('--only', default='')
+    p.add_argument('--seed', type=int, default=0, help='another value repeats the whole search independently')
     p.add_argument('--cool-only', action='store_true', help='metal clusters: skip the dynamics and cool the existing pool')
     args = p.parse_args()
+    shift = 1_000_000 * args.seed
     system = load_system(args.root)
     plan = json.loads((args.root / 'inputs/microsolvation.json').read_text())
     frags = {k: from_smiles(v['smiles']) for k, v in system['ligands'].items()}
@@ -217,7 +219,7 @@ def main():
             modes = sorted(int(x.split(':')[1]) for x in s['ligands'])
             jobs = []
             for k in range(args.runs):
-                rng = np.random.default_rng(10000 * (n + 1) + k)
+                rng = np.random.default_rng(shift + 10000 * (n + 1) + k)
                 if s['metal']:
                     inner_w = s['cn'] - sum(modes)
                     bound = [x for x in s['ligands'] if not x.endswith(':0')]
@@ -241,7 +243,7 @@ def main():
                     inner_w = 0 if s['ligands'] else 1
                 a = add_waters(core, s['waters'] - inner_w, rng)
                 radius = (3 * 30 * (a.numbers == 8).sum() / (4 * np.pi))**(1 / 3) + 1.5     # 30 A^3 per water
-                jobs.append((a, sp['charge'], donors, metal, radius, 77 * k + n, args.ps, args.snapshots,
+                jobs.append((a, sp['charge'], donors, metal, radius, shift + 77 * k + n, args.ps, args.snapshots,
                              (s.get('cn'), modes), system['metal']['bond_cutoff']))
             found = []
             if cool:
@@ -257,8 +259,8 @@ def main():
                 starts, results = [j[0] for j in jobs], pool.imap(explore, jobs, chunksize=1)
             if not s['metal']:
                 extra = [(add_waters(j[0][:len(j[0]) - 3 * s['waters']] if s['ligands'] else j[0][:3],
-                                     s['waters'] - (0 if s['ligands'] else 1), np.random.default_rng(900 + k)),
-                          sp['charge'], j[4], 900 + k, 2 * args.ps, None, None, None, None, 380) for k, j in enumerate(jobs * 3)]
+                                     s['waters'] - (0 if s['ligands'] else 1), np.random.default_rng(shift + 900 + k)),
+                          sp['charge'], j[4], shift + 900 + k, 2 * args.ps, None, None, None, None, 380) for k, j in enumerate(jobs * 3)]
                 starts, results = starts + [e[0] for e in extra], itertools.chain(results, pool.imap(anneal, extra, chunksize=1))
             for a, res in zip(starts, results):
                 for e, x, kept in res:
@@ -268,7 +270,7 @@ def main():
             keep, n_kept = select(found, args.keep)
             if s['metal']:          # cool the distinct shapes slowly and choose again
                 j = jobs[0]
-                second = [(f[2], sp['charge'], j[4], 500 + k, args.ps * 1.4, bound_oxygens(f[2], s['cn']), j[3], j[8], j[9], 330)
+                second = [(f[2], sp['charge'], j[4], shift + 500 + k, args.ps * 1.4, bound_oxygens(f[2], s['cn']), j[3], j[8], j[9], 330)
                           for k, f in enumerate(keep * 2)]
                 for f, res in zip(keep * 2, pool.imap(anneal, second, chunksize=1)):
                     for e, x, kept in res:
