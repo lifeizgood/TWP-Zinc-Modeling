@@ -10,6 +10,7 @@ is held by springs only during the dynamics and is free in the final relaxation.
 Writes structures/pool/<name>.xyz and inputs/species.csv.
 """
 import csv
+import itertools
 import json
 import multiprocessing as mp
 import os
@@ -23,6 +24,7 @@ from ase.io import read, write
 from ase.md.langevin import Langevin
 from ase.md.velocitydistribution import thermalize_momenta
 from ase.optimize import LBFGS
+from tblite.ase import TBLite
 
 from build_structures import WATER, build, from_smiles
 from common import coordination, load_species, load_system, parser
@@ -78,16 +80,20 @@ class Droplet:
         return {'name': 'Droplet', 'kwargs': {}}
 
 
+def inner_shell(a, metal, donors):
+    """Springs that keep the chosen oxygens on the metal and all others off it."""
+    if metal is None:
+        return []
+    away = [k for k in range(len(a)) if a.symbols[k] == 'O' and k not in donors]
+    return [Hookean(a1=metal, a2=int(d), rt=2.2, k=8.) for d in donors] + [KeepAway(metal, away, rmin=3.3)]
+
+
 def explore(job):
     a, charge, donors, metal, radius, seed, ps, snapshots, target, cutoff = job
     rng = np.random.default_rng(seed)
     a = a.copy()
     a.calc = calc(charge)
-    walls = [Droplet(radius)]
-    if metal is not None:
-        away = [k for k in range(len(a)) if a.symbols[k] == 'O' and k not in donors]
-        walls += [Hookean(a1=metal, a2=int(d), rt=2.2, k=8.) for d in donors] + [KeepAway(metal, away, rmin=3.3)]
-    a.set_constraint(walls)
+    a.set_constraint([Droplet(radius)] + inner_shell(a, metal, donors))
     LBFGS(a, logfile=None, maxstep=.1).run(fmax=.3, steps=200)
     # heavier hydrogens allow a 2 fs step; only shapes are used, never the dynamics
     m = a.get_masses()
@@ -113,10 +119,66 @@ def explore(job):
     return out
 
 
+def anneal(job):
+    """Slow cooling in gas-phase xtb, which favours compact hydrogen-bond networks.
+
+    The implicit-water dynamics above misses well-known shapes such as the
+    (H2O)8 cube, by 15 kcal/mol. DFT chooses between both sets of shapes.
+    """
+    a, charge, radius, seed, ps, donors, metal, target, cutoff, hot = job
+    rng = np.random.default_rng(seed)
+    a = a.copy()
+    a.calc = TBLite(method='GFN2-xTB', charge=charge, verbosity=0)
+    a.set_constraint([Droplet(radius)] + inner_shell(a, metal, donors))
+    LBFGS(a, logfile=None, maxstep=.1).run(fmax=.3, steps=200)
+    m = a.get_masses()
+    m[a.numbers == 1] = 4.
+    a.set_masses(m)
+    thermalize_momenta(a, temperature_K=hot, rng=rng)
+    for temperature in np.linspace(hot, 120, 14):
+        Langevin(a, 2 * units.fs, temperature_K=temperature, friction=.02 / units.fs, rng=rng).run(int(ps * 500 / 14))
+    b = a.copy()
+    b.set_masses(None)
+    b.set_constraint()
+    b.set_constraint(inner_shell(b, metal, donors))
+    b.calc = TBLite(method='GFN2-xTB', charge=charge, verbosity=0)
+    LBFGS(b, logfile=None, maxstep=.1).run(fmax=.05, steps=400)
+    b.calc = calc(charge)
+    LBFGS(b, logfile=None, maxstep=.1).run(fmax=.1, steps=300)
+    held = b.positions.copy()
+    b.set_constraint()
+    LBFGS(b, logfile=None, maxstep=.1).run(fmax=.02, steps=600)
+    c = coordination(b, 'Zn', cutoff) if metal is not None else None
+    kept = c is None or (c['cn'] == target[0] and c['modes'] == target[1])
+    if not kept:
+        b.positions = held
+    return [(float(b.get_potential_energy() * EV_KCAL), b.positions.copy(), kept)]
+
+
 def same(a, b):
     o = a.numbers > 1
     x, y = (np.sort(z.get_all_distances()[np.ix_(o, o)][np.triu_indices(o.sum(), 1)]) for z in (a, b))
     return np.abs(x - y).mean() < .08
+
+
+def bound_oxygens(a, cn):
+    """The cn oxygens nearest the metal."""
+    d = a.get_distances(a.get_chemical_symbols().index('Zn'), range(len(a)))
+    return [int(k) for k in sorted(np.flatnonzero(a.numbers == 8), key=lambda k: d[k])[:cn]]
+
+
+def select(found, n):
+    """Lowest distinct shapes; shapes whose inner shell survived come first if there are enough."""
+    n_kept = sum(f[1] for f in found)
+    if n_kept >= n:
+        found = [f for f in found if f[1]]
+    keep = []
+    for f in sorted(found, key=lambda f: f[0]):
+        if not any(same(f[2], k[2]) for k in keep):
+            keep.append(f)
+        if len(keep) == n:
+            break
+    return keep, n_kept
 
 
 def main():
@@ -126,6 +188,7 @@ def main():
     p.add_argument('--snapshots', type=int, default=5)
     p.add_argument('--keep', type=int, default=12)
     p.add_argument('--only', default='')
+    p.add_argument('--cool-only', action='store_true', help='metal clusters: skip the dynamics and cool the existing pool')
     args = p.parse_args()
     system = load_system(args.root)
     plan = json.loads((args.root / 'inputs/microsolvation.json').read_text())
@@ -147,7 +210,9 @@ def main():
     only = set(filter(None, args.only.split(',')))
     with mp.Pool(4) as pool:
         for n, (s, sp) in enumerate(zip(plan['species'], load_species(args.root))):
-            if (only and s['name'] not in only) or (out / f"{s['name']}.xyz").exists():
+            pool_file, info_file = out / f"{s['name']}.xyz", args.root / f"outputs/xtb/{s['name']}.pool.json"
+            cool = args.cool_only and s['metal'] and pool_file.exists() and not json.loads(info_file.read_text()).get('cooled')
+            if (only and s['name'] not in only) or (pool_file.exists() and not cool):
                 continue
             modes = sorted(int(x.split(':')[1]) for x in s['ligands'])
             jobs = []
@@ -179,25 +244,42 @@ def main():
                 jobs.append((a, sp['charge'], donors, metal, radius, 77 * k + n, args.ps, args.snapshots,
                              (s.get('cn'), modes), system['metal']['bond_cutoff']))
             found = []
-            for a, res in zip([j[0] for j in jobs], pool.imap(explore, jobs, chunksize=1)):
+            if cool:
+                starts, results = [], []
+                for b in read(pool_file, index=':'):
+                    b.info.clear()
+                    b.calc = calc(sp['charge'])
+                    c = coordination(b, 'Zn', system['metal']['bond_cutoff'])
+                    found.append((float(b.get_potential_energy() * EV_KCAL), c['cn'] == s['cn'] and c['modes'] == modes, b))
+            else:
+                starts, results = [j[0] for j in jobs], pool.imap(explore, jobs, chunksize=1)
+            if not s['metal']:
+                extra = [(add_waters(j[0][:len(j[0]) - 3 * s['waters']] if s['ligands'] else j[0][:3],
+                                     s['waters'] - (0 if s['ligands'] else 1), np.random.default_rng(900 + k)),
+                          sp['charge'], j[4], 900 + k, 2 * args.ps, None, None, None, None, 380) for k, j in enumerate(jobs * 3)]
+                starts, results = starts + [e[0] for e in extra], itertools.chain(results, pool.imap(anneal, extra, chunksize=1))
+            for a, res in zip(starts, results):
                 for e, x, kept in res:
                     b = a.copy()
                     b.positions = x
                     found.append((e, kept, b))
-            n_kept = sum(f[1] for f in found)
-            if n_kept >= args.keep:
-                found = [f for f in found if f[1]]
-            found.sort(key=lambda f: f[0])
-            keep = []
-            for f in found:
-                if not any(same(f[2], k[2]) for k in keep):
-                    keep.append(f)
-                if len(keep) == args.keep:
-                    break
-            write(out / f"{s['name']}.xyz", [k[2] for k in keep], format='extxyz', columns=['symbols', 'positions'])
-            info = {'snapshots': len(found), 'kept_inner_shell': n_kept, 'from_kept': [bool(k[1]) for k in keep],
+            keep, n_kept = select(found, args.keep)
+            if s['metal']:          # cool the distinct shapes slowly and choose again
+                j = jobs[0]
+                second = [(f[2], sp['charge'], j[4], 500 + k, args.ps * 1.4, bound_oxygens(f[2], s['cn']), j[3], j[8], j[9], 330)
+                          for k, f in enumerate(keep * 2)]
+                for f, res in zip(keep * 2, pool.imap(anneal, second, chunksize=1)):
+                    for e, x, kept in res:
+                        b = f[2].copy()
+                        b.positions = x
+                        found.append((e, kept, b))
+                first = keep[0][0]
+                keep, n_kept = select(found, args.keep)
+                print(f"  cooling lowered the best shape by {first - keep[0][0]:.1f} kcal/mol", flush=True)
+            write(pool_file, [k[2] for k in keep], format='extxyz', columns=['symbols', 'positions'])
+            info = {'cooled': True, 'snapshots': len(found), 'kept_inner_shell': n_kept, 'from_kept': [bool(k[1]) for k in keep],
                     'relative_kcal': [round(k[0] - keep[0][0], 2) for k in keep]}
-            (args.root / f"outputs/xtb/{s['name']}.pool.json").write_text(json.dumps(info, indent=1))
+            info_file.write_text(json.dumps(info, indent=1))
             print(s['name'], info, flush=True)
 
 
