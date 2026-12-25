@@ -250,7 +250,9 @@ def main():
                     b.info.clear()
                     b.calc = calc(sp['charge'])
                     c = coordination(b, 'Zn', system['metal']['bond_cutoff'])
-                    found.append((float(b.get_potential_energy() * EV_KCAL), c['cn'] == s['cn'] and c['modes'] == modes, b))
+                    e = float(b.get_potential_energy() * EV_KCAL)
+                    b.calc = None
+                    found.append((e, c['cn'] == s['cn'] and c['modes'] == modes, b))
             else:
                 starts, results = [j[0] for j in jobs], pool.imap(explore, jobs, chunksize=1)
             if not s['metal']:
