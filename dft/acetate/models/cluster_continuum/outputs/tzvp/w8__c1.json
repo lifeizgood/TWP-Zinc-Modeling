@@ -8,5 +8,13 @@
   "method": "PBE0-D3(BJ)/def2-TZVP IEF-PCM, density fitting, grid level 3",
   "svp_energy": -610.4435854407045,
   "seconds": 99.47732996940613
+ },
+ "sp_smd_grid590": {
+  "energy": -611.1961756696529,
+  "geometry": "def2-SVP",
+  "solvent": "SMD",
+  "method": "PBE0-D3(BJ)/def2-TZVP SMD, density fitting, grid level 3",
+  "svp_energy": -610.4435854407045,
+  "seconds": 100.06699013710022
  }
 }

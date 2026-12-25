@@ -7,6 +7,7 @@ Stages (run in this order; finished work is skipped, stopped work resumes):
   sp     def2-TZVP energy at the def2-SVP shape
   tzopt  def2-TZVP re-optimisation starting from the def2-SVP shape
 """
+import gc
 import json
 import os
 import subprocess
@@ -28,6 +29,9 @@ BASIS = {'svp': 'def2-svp', 'tzvp': 'def2-tzvp'}
 METHOD = 'PBE0-D3(BJ)/{} IEF-PCM(eps=78.3553), density fitting, grid level 3'
 
 
+SMD_GRID = 590      # surface points per atom; --smd-grid 302 (the IEF-PCM value) for large clusters
+
+
 def make_mf(atoms, charge, mult, basis, memory, solvent='IEF-PCM', quick=False):
     """quick: coarser grids, used only to approach a minimum before the full settings."""
     import fast_pcm  # noqa: F401
@@ -39,6 +43,7 @@ def make_mf(atoms, charge, mult, basis, memory, solvent='IEF-PCM', quick=False):
     if solvent == 'SMD':
         mf = mf.SMD()
         mf.with_solvent.solvent = 'water'
+        mf.with_solvent.sasa_ng = SMD_GRID
     elif solvent != 'gas':
         mf = mf.PCM()
         mf.with_solvent.method = solvent
@@ -286,13 +291,16 @@ def job(args, sp):
             small = make_mf(a, q, mult, BASIS['svp'], args.memory, args.solvent, quick=True)
             small.kernel()
             guess = project_dm_nr2nr(small.mol, small.make_rdm1(), mf.mol)
+            small.with_solvent._intermediates.clear()      # gigabytes, and kept alive by reference cycles
             del small
+            gc.collect()
         mf.kernel(dm0=guess)
         assert mf.converged
         key = 'sp' if args.solvent == 'IEF-PCM' else f'sp_{args.solvent.lower()}'
         path = root / f'outputs/tzvp/{tag}.json'
         data = json.loads(path.read_text()) if path.exists() else {'name': name, 'conformer': conf}
         data[key] = {'energy': mf.e_tot, 'geometry': 'def2-SVP', 'solvent': args.solvent,
+                     **({'surface_points_per_atom': SMD_GRID} if args.solvent == 'SMD' else {}),
                      'method': METHOD.format('def2-TZVP').replace('IEF-PCM(eps=78.3553)', args.solvent),
                      'svp_energy': json.loads(svp_json.read_text())['opt']['energy'],
                      'seconds': time.time() - t0}
@@ -336,6 +344,7 @@ def main():
     p.add_argument('--threads', type=int, default=1, help='cores per species')
     p.add_argument('--memory', type=int, default=3300, help='MB per species')
     p.add_argument('--solvent', default='IEF-PCM', choices=['IEF-PCM', 'SMD', 'gas'])
+    p.add_argument('--smd-grid', type=int, default=590, choices=[302, 590], help='same value for every species of a reaction')
     p.add_argument('--fmax', type=float, default=.02, help='eV/A, opt stage')
     p.add_argument('--coarse', action='store_true', help='opt stage: stop after the coarse-grid optimisation (large clusters)')
     p.add_argument('--scratch', type=Path, default=None, help='restart files')
@@ -347,6 +356,8 @@ def main():
     args.scratch.mkdir(exist_ok=True)
     species = {s['name']: s for s in load_species(args.root)}
     if args.worker:
+        global SMD_GRID
+        SMD_GRID = args.smd_grid
         return job(args, species[args.worker.split('__')[0]])
     tags = []
     for name, s in species.items():
@@ -364,7 +375,7 @@ def main():
         while todo and len(running) < args.jobs:
             tag = todo.pop(0)
             cmd = [sys.executable, __file__, '--root', str(args.root), '--stage', args.stage, '--worker', tag,
-                   '--threads', str(args.threads), '--memory', str(args.memory), '--solvent', args.solvent,
+                   '--threads', str(args.threads), '--memory', str(args.memory), '--solvent', args.solvent, '--smd-grid', str(args.smd_grid),
                    '--scratch', str(args.scratch), '--fmax', str(args.fmax)] + ['--coarse'] * args.coarse
             err = open(args.scratch / f'{tag}.{args.stage}.err', 'w')
             running[tag] = subprocess.Popen(cmd, stderr=err, stdout=err), time.time()
