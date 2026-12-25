@@ -73,11 +73,16 @@ The order stays the same: option 1 was already running and option 2 reuses its s
 | SMD, inner waters only (two shapes tried) | −13.8 to −19.1 | −11.7 to −17.0 | Fail |
 | IEF-PCM, 4 waters around free acetate only | −13.5 | −11.3 | Fail |
 | 1. Cluster-continuum, 18 + 8 waters, IEF-PCM | −11.2 | −9.1 | Fail |
-| 2. Same clusters, SMD | running | | |
+| 2. Same clusters, SMD | −6.8 | −4.7 | Fail |
+| 3. Explicit-water simulation (TIP3P, SPC/E and OPC) | next | | |
 
-Model 1 so far has one binding shape finished (one acetate oxygen, six bound atoms). The other three
+Models 1 and 2 so far have one binding shape finished (one acetate oxygen, six bound atoms). The other three
 are still running. They cannot rescue it: the lowest free energy counts, so another shape can only make binding stronger.
 The possible exception is a better shape for free zinc or free acetate, which would weaken it. A second shape search will check that.
+Model 2 misses the limit by only 1.7, so this check matters most there.
+
+Model 2 uses 302 surface points per atom, as IEF-PCM does, because PySCF's SMD default of 590 did not fit
+in memory for the zinc clusters. On free (H₂O)₈ and acetate the difference is 0.1–0.2 kcal/mol.
 
 ## Was it something other than the water?
 
