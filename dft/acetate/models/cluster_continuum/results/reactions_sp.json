@@ -1,0 +1,115 @@
+{
+ "source": "sp",
+ "species": {
+  "w8__c1": {
+   "E": -383527.2186098894,
+   "thermal": 90.51051999701895,
+   "G": -383436.70808989235,
+   "ligands": 0,
+   "metal": false,
+   "waters": 8,
+   "charge": 0,
+   "formula": "H16O8",
+   "coordination": null
+  },
+  "ac_w8__c1": {
+   "E": -526909.8397126928,
+   "thermal": 116.88505179183406,
+   "G": -526792.954660901,
+   "ligands": 1,
+   "metal": false,
+   "waters": 8,
+   "charge": -1,
+   "formula": "C2H19O10",
+   "coordination": null
+  },
+  "zn_w18__c1": {
+   "E": -1979246.7412771087,
+   "thermal": 221.45692205241158,
+   "G": -1979025.2843550562,
+   "ligands": 0,
+   "metal": true,
+   "waters": 18,
+   "charge": 2,
+   "formula": "H36O18Zn",
+   "coordination": {
+    "cn": 6,
+    "waters": 6,
+    "modes": [],
+    "distances": [
+     2.068,
+     2.104,
+     2.109,
+     2.138,
+     2.143,
+     2.146
+    ]
+   }
+  },
+  "zn_ac1_w18_cn6__c1": {
+   "E": -2122641.683215962,
+   "thermal": 247.78866203229504,
+   "G": -2122393.8945539296,
+   "ligands": 1,
+   "metal": true,
+   "waters": 18,
+   "charge": 1,
+   "formula": "C2H39O20Zn",
+   "coordination": {
+    "cn": 6,
+    "waters": 5,
+    "modes": [
+     1
+    ],
+    "distances": [
+     2.061,
+     2.08,
+     2.096,
+     2.112,
+     2.161,
+     2.164
+    ]
+   }
+  }
+ },
+ "steps": [
+  {
+   "label": "A1",
+   "left": [
+    "zn_w18__c1",
+    "ac_w8__c1"
+   ],
+   "right": [
+    "zn_ac1_w18_cn6__c1",
+    "w8__c1"
+   ],
+   "dG": -11.216019189595738,
+   "measured": -2.155510280983687,
+   "error": -9.06050890861205,
+   "shapes": [
+    {
+     "tag": "zn_ac1_w18_cn6__c1",
+     "dE": -12.320836049853824,
+     "thermal": -0.042791814931632643,
+     "dG": -11.216019189595738,
+     "coordination": {
+      "cn": 6,
+      "waters": 5,
+      "modes": [
+       1
+      ],
+      "distances": [
+       2.061,
+       2.08,
+       2.096,
+       2.112,
+       2.161,
+       2.164
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "water_cluster_term": 1.1476086750342245
+}
