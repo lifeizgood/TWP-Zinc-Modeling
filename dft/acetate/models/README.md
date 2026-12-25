@@ -84,11 +84,24 @@ Models 1 and 2 by binding shape (zinc has six bound atoms in both). The lowest v
 | Both oxygens | −13.6 | −9.2 |
 
 The two remaining shapes (five bound atoms, and acetate in the second water layer) were not run. They could only
-make binding stronger, so they cannot turn a fail into a pass. A better shape for free zinc or free acetate could
-weaken binding, so an independent second search for the free zinc cluster checks that.
+make binding stronger, so they cannot turn a fail into a pass.
+
+**Was it luck in the shape search?** An independent second search for the free zinc cluster
+(`cluster_continuum_search2/`) found one shape 2.0 kcal/mol lower than the first search (quick DFT energies, before
+relaxation). Using it would weaken binding by about 2, to roughly −11.6 and −7.2. Both models still fail. The zinc–acetate
+clusters were not searched again; a better shape there would push the other way. So the shape search leaves an
+uncertainty of at least 2 kcal/mol, and we quote the values from the first search, which treated every cluster alike.
 
 Model 2 uses 302 surface points per atom, as IEF-PCM does, because PySCF's SMD default of 590 did not fit
 in memory for the zinc clusters. On free (H₂O)₈ and acetate the difference is 0.1–0.2 kcal/mol.
+
+## Method for number 3
+
+- One Zn²⁺ and one acetate in a periodic box of about 600 water molecules, 298 K and 1 atm, in OpenMM.
+- Forces: zinc has the published 12-6-4 parameters for each water model. Acetate has ff14SB types with charges from HF/6-31G*. No parameter is fitted to binding data.
+- Zinc is held at 34 distances from the acetate carbon, from 2.3 to 11.7 Å, 2 ns each. Neighbouring distances swap places to improve sampling.
+- The distance profile gives the binding constant at 1 M. All distances below 6.5 Å count as bound; other cut-offs are reported too. A small correction accounts for the attraction still present at 9–11.5 Å.
+- TIP3P, SPC/E and OPC water are all run and all reported. **Rule set before the first result:** the model passes only if all three land within 3 kcal/mol. A mixed result counts as "depends on the water model", not as a pass.
 
 ## Was it something other than the water?
 
