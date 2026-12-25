@@ -61,7 +61,7 @@ The order stays the same: option 1 was already running and option 2 reuses its s
 - Both sides have the same number of molecules and explicit waters, so most hydrogen-bond errors cancel.
 - (H₂O)₈ stands for eight molecules of liquid water. Its correction is RT ln(55.5/8) = +1.15 kcal/mol.
 - Zinc with one acetate is tried bound through one oxygen (5 or 6 bound atoms), through both, and with acetate in the second water layer. The measured constant includes all of these.
-- Shapes: xtb dynamics (`microsolvate.py`), DFT ranking (`rank_pool.py`), then PBE0-D3(BJ)/def2-SVP optimisation. Energy: PBE0-D3(BJ)/def2-TZVP. IEF-PCM throughout.
+- Shapes: xtb dynamics followed by slow cooling (`microsolvate.py`), DFT ranking (`rank_pool.py`), then PBE0-D3(BJ)/def2-SVP optimisation. Energy: PBE0-D3(BJ)/def2-TZVP. IEF-PCM throughout.
 - **Cheaper than before:** thermal terms come from xtb frequencies, because DFT frequencies on 62 atoms would take most of a day each. On the small complexes, xtb and DFT differ by 0.1 kcal/mol for a reaction that frees one water (A2) and by 2.4–2.5 for A1. Here no free waters are released, but this is still a 1–2 kcal/mol uncertainty.
 - **Main weakness:** a 62-atom cluster has very many shapes, and only the best few found are used.
 
@@ -72,7 +72,12 @@ The order stays the same: option 1 was already running and option 2 reuses its s
 | IEF-PCM, inner waters only | −15.3 | −13.1 | Fail |
 | SMD, inner waters only (two shapes tried) | −13.8 to −19.1 | −11.7 to −17.0 | Fail |
 | IEF-PCM, 4 waters around free acetate only | −13.5 | −11.3 | Fail |
-| 1. Cluster-continuum, 18 + 8 waters | running | | |
+| 1. Cluster-continuum, 18 + 8 waters, IEF-PCM | −11.2 | −9.1 | Fail |
+| 2. Same clusters, SMD | running | | |
+
+Model 1 so far has one binding shape finished (one acetate oxygen, six bound atoms). The other three
+are still running. They cannot rescue it: the lowest free energy counts, so another shape can only make binding stronger.
+The possible exception is a better shape for free zinc or free acetate, which would weaken it. A second shape search will check that.
 
 ## Was it something other than the water?
 
