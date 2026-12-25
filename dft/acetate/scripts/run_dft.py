@@ -45,6 +45,8 @@ def make_mf(atoms, charge, mult, basis, memory, solvent='IEF-PCM', quick=False):
         mf.with_solvent.eps = 78.3553
     mf.grids.level = 1 if quick else 3
     mf.conv_tol = 1e-8 if quick else 1e-9
+    if len(atoms) > 40:     # solvent integrals may be single precision: energy noise 2e-7 hartree
+        mf.conv_tol, mf.conv_tol_grad = 1e-6, 1e-4
     if quick and solvent != 'gas':
         mf.with_solvent.lebedev_order = 17
     return mf
