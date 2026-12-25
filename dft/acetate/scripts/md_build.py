@@ -27,7 +27,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root', type=Path, required=True)
     p.add_argument('--water', choices=ION, required=True)
-    p.add_argument('--buffer', type=float, default=12., help='A of water around the solute')
+    p.add_argument('--buffer', type=float, default=9., help='A of water around the solute')
     args = p.parse_args()
     q = json.loads((args.root / 'inputs/acetate_charges.json').read_text())
     out = args.root / 'inputs' / args.water

@@ -11,19 +11,21 @@ R is the end of the ion-pair region (every bound form counts, as in the measured
 import argparse
 import json
 import math
+import multiprocessing as mp
 import time
 from pathlib import Path
 
 import numpy as np
 
 T, KJ = 298.15, 4.184
+SWEEP = 1250                # steps of 4 fs (5 ps) between exchange attempts
 RT = .0019872043 * T        # kcal/mol
 EPS = {'tip3p': 94., 'spce': 71., 'opc': 78.4}     # dielectric constant of each water model near 298 K, rounded
 
 
 def windows():
     """Centres (A) and force constants (kcal/mol/A^2, U = k/2 (r - r0)^2)."""
-    r = np.r_[np.arange(2.0, 4.6, .15), np.arange(4.7, 7.1, .3), np.arange(7.5, 12.1, .5)]
+    r = np.r_[np.arange(2.3, 4.6, .15), np.arange(4.7, 7.1, .3), np.arange(7.2, 11.8, .5)]
     k = np.where(r < 4.6, 60., np.where(r < 7.2, 15., 6.))
     return r, k
 
@@ -86,63 +88,86 @@ def distance(state, a, b):
     return float(np.linalg.norm(d))
 
 
-def run(folder, ns, threads, seed=1):
+def start_worker(folder, seeds):
+    """One single-thread simulation per process; faster than one simulation on several threads."""
+    global SIM
+    SIM = build(folder, 1)
+    SIM[0].context.getIntegrator().setRandomNumberSeed(seeds.get())
+
+
+def pull(job):
+    """Starting shapes: move zinc from 5 A outwards or inwards, stopping in each window."""
+    path, seed = job
+    sim, *_ = SIM
+    r0, k = windows()
+    set_window(sim.context, 5., 6.)
+    sim.minimizeEnergy(maxIterations=2000)
+    sim.context.setVelocitiesToTemperature(T, seed)
+    sim.step(50000)
+    out = []
+    for i in path:
+        set_window(sim.context, r0[i], k[i])
+        sim.step(5000)
+        out.append((i, snap(sim.context)))
+    return out
+
+
+def sample(job):
+    """5 ps in one window; returns a distance every 1 ps."""
+    i, cfg = job
+    sim, zn, c2 = SIM
+    r0, k = windows()
+    put(sim.context, cfg)
+    set_window(sim.context, r0[i], k[i])
+    d = []
+    for _ in range(5):
+        sim.step(SWEEP // 5)
+        d.append(round(distance(sim.context.getState(positions=True), zn, c2), 4))
+    return d, snap(sim.context)
+
+
+def run(folder, ns, processes, seed=1):
     r0, k = windows()
     out = folder.parents[1] / 'outputs' / folder.name
     out.mkdir(parents=True, exist_ok=True)
-    sim, zn, c2 = build(folder, threads)
-    ctx, rng = sim.context, np.random.default_rng(seed)
+    rng = np.random.default_rng()
+    seeds = mp.Queue()
+    for x in rng.integers(1, 2**31 - 1, processes):
+        seeds.put(int(x))
     st, tr = out / 'states.npz', out / 'traces.json'
-    sweep = 1250                          # 5 ps between exchange attempts
-    if tr.exists():
-        rec = json.loads(tr.read_text())
-        z = np.load(st)
-        cfg = [(z['x'][i], z['v'][i], z['b'][i]) for i in range(len(r0))]
-    else:                                 # pull zinc outwards, then inwards, saving a start for each window
-        rec = {'r': [[] for _ in r0], 'order': [], 'swaps': [0] * (len(r0) - 1), 'tries': [0] * (len(r0) - 1)}
-        cfg = [None] * len(r0)
-        first = int(np.argmin(abs(r0 - 5)))
-        set_window(ctx, r0[first], k[first])
-        sim.minimizeEnergy(maxIterations=2000)
-        ctx.setVelocitiesToTemperature(T, seed)
-        sim.step(50000)
-        start = ctx.getState(positions=True, velocities=True)
-        for path in (range(first, len(r0)), range(first - 1, -1, -1)):
-            ctx.setState(start)
-            for i in path:
-                set_window(ctx, r0[i], k[i])
-                sim.step(12500)
-                cfg[i] = snap(ctx)
-    n0 = len(rec['r'][0])
-    t0, done0 = time.time(), n0
-    while len(rec['r'][0]) * sweep * .004e-3 < ns:
-        now = []
-        for i in range(len(r0)):
-            put(ctx, cfg[i])
-            set_window(ctx, r0[i], k[i])
-            for _ in range(5):            # a distance every 1 ps
-                sim.step(sweep // 5)
-                d = distance(ctx.getState(positions=True), zn, c2)
-                now.append((i, d))
-            cfg[i] = snap(ctx)
-        for i in range(len(r0)):
-            rec['r'][i].append([round(d, 4) for j, d in now if j == i])
-        last = [rec['r'][i][-1][-1] for i in range(len(r0))]
-        for i in range(len(rec['r'][0]) % 2, len(r0) - 1, 2):
-            def u(w, d):
-                return .5 * k[w] * (d - r0[w])**2 / RT
-            rec['tries'][i] += 1
-            if math.log(rng.random()) < u(i, last[i]) + u(i + 1, last[i + 1]) - u(i, last[i + 1]) - u(i + 1, last[i]):
-                cfg[i], cfg[i + 1] = cfg[i + 1], cfg[i]
-                last[i], last[i + 1] = last[i + 1], last[i]
-                rec['swaps'][i] += 1
-        np.savez(out / 'tmp.npz', x=[c[0] for c in cfg], v=[c[1] for c in cfg], b=[c[2] for c in cfg])
-        (out / 'tmp.npz').replace(st)
-        tr.write_text(json.dumps(rec))
-        m = len(rec['r'][0])
-        if m % 10 == 0 or m == n0 + 1:
-            speed = (m - done0) * sweep * .004e-3 * len(r0) / (time.time() - t0) * 86400
-            print(f'{folder.name} {m * sweep * .004e-3:.3f} ns per window, {speed:.0f} ns/day total', flush=True)
+    ns_sweep = SWEEP * .004e-3
+    with mp.Pool(processes, start_worker, (folder, seeds)) as pool:
+        if tr.exists():
+            rec, z = json.loads(tr.read_text()), np.load(st)
+            assert int(z['n']) == len(rec['r'][0]), 'states and traces differ'
+            cfg = [(z['x'][i], z['v'][i], z['b'][i]) for i in range(len(r0))]
+        else:
+            rec = {'r': [[] for _ in r0], 'swaps': [0] * (len(r0) - 1), 'tries': [0] * (len(r0) - 1)}
+            first = int(np.argmin(abs(r0 - 5)))
+            cfg = dict(sum(pool.map(pull, [(range(first, len(r0)), seed), (range(first - 1, -1, -1), seed + 1)], chunksize=1), []))
+        n0, t0 = len(rec['r'][0]), time.time()
+        while len(rec['r'][0]) * ns_sweep < ns:
+            last = []
+            res = pool.map(sample, [(i, cfg[i]) for i in range(len(r0))], chunksize=1)
+            for i, (d, c) in enumerate(res):
+                rec['r'][i].append(d)
+                last.append(d[-1])
+            cfg = [c for _, c in res]
+            for i in range(len(rec['r'][0]) % 2, len(r0) - 1, 2):
+                def u(w, d):
+                    return .5 * k[w] * (d - r0[w])**2 / RT
+                rec['tries'][i] += 1
+                if math.log(rng.random()) < u(i, last[i]) + u(i + 1, last[i + 1]) - u(i, last[i + 1]) - u(i + 1, last[i]):
+                    cfg[i], cfg[i + 1] = cfg[i + 1], cfg[i]
+                    rec['swaps'][i] += 1
+            m = len(rec['r'][0])
+            if m % 5 == 0 or m * ns_sweep >= ns:      # traces and states are saved as a pair
+                np.savez(out / 'tmp.npz', x=[c[0] for c in cfg], v=[c[1] for c in cfg], b=[c[2] for c in cfg], n=m)
+                (out / 'tmp.json').write_text(json.dumps(rec))
+                (out / 'tmp.npz').replace(st)
+                (out / 'tmp.json').replace(tr)
+                speed = (m - n0) * ns_sweep * len(r0) / (time.time() - t0) * 86400
+                print(f'{time.strftime("%H:%M")} {folder.name} {m * ns_sweep:.3f} ns per window, {speed:.0f} ns/day total', flush=True)
 
 
 def snap(ctx):
@@ -159,7 +184,7 @@ def put(ctx, c):
     ctx.setVelocities(c[1])
 
 
-def wham(samples, dr=.05):
+def wham(samples, dr=.02):
     r0, k = windows()
     edges = np.arange(1.5, 13.5 + dr, dr)
     mid = (edges[1:] + edges[:-1]) / 2
@@ -211,12 +236,12 @@ def main():
     p.add_argument('--root', type=Path, required=True)
     p.add_argument('--water', required=True, choices=['tip3p', 'spce', 'opc'])
     p.add_argument('--ns', type=float, default=2., help='per window')
-    p.add_argument('--threads', type=int, default=4)
+    p.add_argument('--processes', type=int, default=4)
     p.add_argument('--analyse', action='store_true')
     args = p.parse_args()
     folder = args.root.resolve() / 'inputs' / args.water
     if not args.analyse:
-        run(folder, args.ns, args.threads)
+        run(folder, args.ns, args.processes)
     res = analyse(folder)
     (args.root / 'results').mkdir(exist_ok=True)
     (args.root / f'results/{args.water}.json').write_text(json.dumps(res) + '\n')
