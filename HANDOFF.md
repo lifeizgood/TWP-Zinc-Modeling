@@ -17,15 +17,15 @@ Written 2026-12-26, 07:55 UTC, while the cloud run was still going. It lets anot
 | Model 1: water layers + IEF-PCM | Finished | −13.6 | −11.4, fail |
 | Model 2: water layers + SMD | Finished | −9.2 | −7.1, fail |
 | Model 3, TIP3P, 1 ns per window | Finished | −5.4 | −3.2, just outside |
-| Model 3, SPC/E, 1 ns | **Running**, 30% | | |
-| Model 3, OPC, 1 ns | Not started | | |
+| Model 3, SPC/E, 1 ns per window | Finished, still drifting | −4.6 ± 0.5 | −2.4, inside |
+| Model 3, OPC, 1 ns | **Running** in the cloud since 12:33 UTC, Dec 26 | | |
 | Model 3, TIP3P, SPC/E, OPC extended to 2 ns | Not started | | |
 
 About 207 of 264 ns are left. Expected time:
 
 | Where | Speed (ns/day) | Time left |
 |--|--|--|
-| Cloud, 4 Xeon cores | 193 TIP3P, 180 SPC/E, about 143 OPC (estimate) | 30–36 h |
+| Cloud, 4 Xeon cores | 193 TIP3P, 180 SPC/E, about 143 OPC (estimate) | 26–30 h |
 | MacBook Pro (M5 Pro, 18 cores), CPU | about 630 TIP3P, 1 thread per process | roughly 9–12 h |
 | Same Mac, graphics chip (OpenCL, 8 processes) | 2,352 / 2,361 / 2,025 | roughly 2.5–4 h |
 
