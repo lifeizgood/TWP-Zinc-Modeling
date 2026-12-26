@@ -1,0 +1,11 @@
+{
+ "name": "cit3m",
+ "charge": -3,
+ "multiplicity": 1,
+ "method": "PBE0-D3(BJ)/def2-TZVP, SMD(water), RI-J/K def2-universal-jkfit, PySCF",
+ "geometry": "dft/structures/xtb/cit3m.xyz",
+ "E_hartree": -758.2396975646664,
+ "scf_converged": true,
+ "basis_functions": 433,
+ "seconds": 274.4
+}

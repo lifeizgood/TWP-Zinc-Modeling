@@ -1,0 +1,16 @@
+{
+ "name": "ca_bccooh_h2o5",
+ "offset_A": 0.2358,
+ "held_bonds": 6,
+ "metal_O": [
+  2.264,
+  2.347,
+  2.354,
+  2.363,
+  2.365,
+  2.368
+ ],
+ "converged": true,
+ "steps": 192,
+ "E_hartree": -61.219333844236914
+}

@@ -1,0 +1,16 @@
+{
+ "name": "zn_cit_h2o3",
+ "offset_A": 0.0844,
+ "held_bonds": 6,
+ "metal_O": [
+  2.038,
+  2.052,
+  2.115,
+  2.115,
+  2.137,
+  2.163
+ ],
+ "converged": true,
+ "steps": 44,
+ "E_hartree": -60.210986075749275
+}

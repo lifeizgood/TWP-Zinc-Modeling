@@ -1,0 +1,11 @@
+{
+ "name": "sal2m",
+ "charge": -2,
+ "multiplicity": 1,
+ "method": "PBE0-D3(BJ)/def2-TZVP, IEF-PCM(water), RI-J/K def2-universal-jkfit, PySCF",
+ "geometry": "dft/structures/xtb/sal2m.xyz",
+ "E_hartree": -494.75863109159184,
+ "scf_converged": true,
+ "basis_functions": 334,
+ "seconds": 91.7
+}

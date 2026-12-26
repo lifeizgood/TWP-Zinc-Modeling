@@ -1,0 +1,57 @@
+{
+ "name": "zn_salm_h2o4",
+ "charge": 1,
+ "multiplicity": 1,
+ "method": "GFN2-xTB, ALPB(water), tblite",
+ "E_hartree": -50.452466514867275,
+ "G_corr_hartree": 0.1478353517638674,
+ "G_corr_kcal": 92.7678914200246,
+ "temperature_K": 298.15,
+ "pressure": "1 atm",
+ "quasi_harmonic_floor_cm": 100.0,
+ "attempts": [
+  {
+   "steps": 236,
+   "converged": true,
+   "imaginary_cm": []
+  }
+ ],
+ "imaginary_cm_final": [],
+ "lowest_freqs_cm": [
+  37.1,
+  46.6,
+  67.3,
+  76.8,
+  88.8,
+  97.6
+ ],
+ "metal_O": [
+  [
+   1.864,
+   14
+  ],
+  [
+   1.988,
+   5
+  ],
+  [
+   1.996,
+   2
+  ],
+  [
+   2.058,
+   8
+  ],
+  [
+   2.063,
+   11
+  ],
+  [
+   2.105,
+   23
+  ]
+ ],
+ "coordination": 6,
+ "proton_moved": false,
+ "seconds": 7.8
+}

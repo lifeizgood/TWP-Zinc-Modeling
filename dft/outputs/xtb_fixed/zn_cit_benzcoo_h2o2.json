@@ -1,0 +1,16 @@
+{
+ "name": "zn_cit_benzcoo_h2o2",
+ "offset_A": 0.0844,
+ "held_bonds": 6,
+ "metal_O": [
+  2.048,
+  2.073,
+  2.089,
+  2.146,
+  2.163,
+  2.181
+ ],
+ "converged": true,
+ "steps": 59,
+ "E_hartree": -81.1357159051702
+}

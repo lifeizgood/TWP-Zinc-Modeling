@@ -1,0 +1,11 @@
+{
+ "name": "bc_coo",
+ "charge": -1,
+ "multiplicity": 1,
+ "method": "PBE0-D3(BJ)/def2-TZVP, IEF-PCM(water), RI-J/K def2-universal-jkfit, PySCF",
+ "geometry": "dft/structures/xtb/bc_coo.xyz",
+ "E_hartree": -573.591516035767,
+ "scf_converged": true,
+ "basis_functions": 445,
+ "seconds": 205.6
+}

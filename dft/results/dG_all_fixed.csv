@@ -1,0 +1,86 @@
+id,metal,sweep,label,dG_kcal_per_mol,main_form_at_pH6-6.5,equation
+R1,Zn,main,Zn-water + citrate 3- -> Zn-citrate,-38.37,yes,zn_h2o6 + cit3m -> zn_cit_h2o3 + 3 h2o
+R1,Zn,citrate charge,Zn-water + citrate 2- (HCit) -> Zn-citrate,-27.59,yes (~70% at pH 6.0),zn_h2o6 + hcit2m -> zn_hcit_h2o3 + 3 h2o
+R2,Zn,site,Zn-water + benzoate -COO- -> Zn-biochar,-16.61,yes (pKa 4.2),zn_h2o6 + benzcoo -> zn_benzcoo_h2o5 + h2o
+R3,Zn,site,Zn on benzoate -COO- + citrate 3- -> Zn-citrate + free site,-21.76,yes (pKa 4.2),zn_benzcoo_h2o5 + cit3m -> zn_cit_h2o3 + benzcoo + 2 h2o
+R3,Zn,citrate charge,Zn on benzoate -COO- + citrate 2- (HCit) -> Zn-citrate + free site,-10.98,yes (pKa 4.2),zn_benzcoo_h2o5 + hcit2m -> zn_hcit_h2o3 + benzcoo + 2 h2o
+R2,Zn,site,Zn-water + benzoic acid -COOH -> Zn-biochar,-0.29,minor (pKa 4.2),zn_h2o6 + benzcooh -> zn_benzcooh_h2o5 + h2o
+R3,Zn,site,Zn on benzoic acid -COOH + citrate 3- -> Zn-citrate + free site,-38.08,minor (pKa 4.2),zn_benzcooh_h2o5 + cit3m -> zn_cit_h2o3 + benzcooh + 2 h2o
+R3,Zn,citrate charge,Zn on benzoic acid -COOH + citrate 2- (HCit) -> Zn-citrate + free site,-27.3,minor (pKa 4.2),zn_benzcooh_h2o5 + hcit2m -> zn_hcit_h2o3 + benzcooh + 2 h2o
+R2,Zn,site,Zn-water + phenolate -O- -> Zn-biochar,-16.54,no (pKa 10),zn_h2o6 + phenolate -> zn_phenolate_h2o5 + h2o
+R3,Zn,site,Zn on phenolate -O- + citrate 3- -> Zn-citrate + free site,-21.83,no (pKa 10),zn_phenolate_h2o5 + cit3m -> zn_cit_h2o3 + phenolate + 2 h2o
+R3,Zn,citrate charge,Zn on phenolate -O- + citrate 2- (HCit) -> Zn-citrate + free site,-11.05,no (pKa 10),zn_phenolate_h2o5 + hcit2m -> zn_hcit_h2o3 + phenolate + 2 h2o
+R2,Zn,site,Zn-water + phenol -OH -> Zn-biochar,7.13,yes (pKa 10),zn_h2o6 + phenol -> zn_phenol_h2o5 + h2o
+R3,Zn,site,Zn on phenol -OH + citrate 3- -> Zn-citrate + free site,-45.5,yes (pKa 10),zn_phenol_h2o5 + cit3m -> zn_cit_h2o3 + phenol + 2 h2o
+R3,Zn,citrate charge,Zn on phenol -OH + citrate 2- (HCit) -> Zn-citrate + free site,-34.72,yes (pKa 10),zn_phenol_h2o5 + hcit2m -> zn_hcit_h2o3 + phenol + 2 h2o
+R2,Zn,site,Zn-water + salicylate 1- (COO- + OH chelate) -> Zn-biochar,-1.26,yes,zn_h2o6 + salm -> zn_salm_h2o4 + 2 h2o
+R3,Zn,site,Zn on salicylate 1- (COO- + OH chelate) + citrate 3- -> Zn-citrate + free site,-37.11,yes,zn_salm_h2o4 + cit3m -> zn_cit_h2o3 + salm + h2o
+R3,Zn,citrate charge,Zn on salicylate 1- (COO- + OH chelate) + citrate 2- (HCit) -> Zn-citrate + free site,-26.33,yes,zn_salm_h2o4 + hcit2m -> zn_hcit_h2o3 + salm + h2o
+R2,Zn,site,Zn-water + salicylate 2- (COO- + O- chelate) -> Zn-biochar,-35.99,no (pKa 13.6),zn_h2o6 + sal2m -> zn_sal2m_h2o4 + 2 h2o
+R3,Zn,site,Zn on salicylate 2- (COO- + O- chelate) + citrate 3- -> Zn-citrate + free site,-2.38,no (pKa 13.6),zn_sal2m_h2o4 + cit3m -> zn_cit_h2o3 + sal2m + h2o
+R3,Zn,citrate charge,Zn on salicylate 2- (COO- + O- chelate) + citrate 2- (HCit) -> Zn-citrate + free site,8.4,no (pKa 13.6),zn_sal2m_h2o4 + hcit2m -> zn_hcit_h2o3 + sal2m + h2o
+R2,Zn,site,Zn-water + phthalate 2- (two COO- chelate) -> Zn-biochar,-25.97,yes (pKa2 5.4),zn_h2o6 + phth2m -> zn_phth2m_h2o4 + 2 h2o
+R3,Zn,site,Zn on phthalate 2- (two COO- chelate) + citrate 3- -> Zn-citrate + free site,-12.4,yes (pKa2 5.4),zn_phth2m_h2o4 + cit3m -> zn_cit_h2o3 + phth2m + h2o
+R3,Zn,citrate charge,Zn on phthalate 2- (two COO- chelate) + citrate 2- (HCit) -> Zn-citrate + free site,-1.62,yes (pKa2 5.4),zn_phth2m_h2o4 + hcit2m -> zn_hcit_h2o3 + phth2m + h2o
+R2,Zn,site,Zn-water + hydrogen phthalate 1- (one COO-) -> Zn-biochar,-24.04,minor (pKa2 5.4),zn_h2o6 + phthhm -> zn_phthhm_h2o5 + h2o
+R3,Zn,site,Zn on hydrogen phthalate 1- (one COO-) + citrate 3- -> Zn-citrate + free site,-14.33,minor (pKa2 5.4),zn_phthhm_h2o5 + cit3m -> zn_cit_h2o3 + phthhm + 2 h2o
+R3,Zn,citrate charge,Zn on hydrogen phthalate 1- (one COO-) + citrate 2- (HCit) -> Zn-citrate + free site,-3.55,minor (pKa2 5.4),zn_phthhm_h2o5 + hcit2m -> zn_hcit_h2o3 + phthhm + 2 h2o
+R2,Zn,site,Zn-water + naphthoate -COO- (2 rings) -> Zn-biochar,-15.13,yes,zn_h2o6 + bc_coo -> zn_bccoo_h2o5 + h2o
+R3,Zn,site,Zn on naphthoate -COO- (2 rings) + citrate 3- -> Zn-citrate + free site,-23.24,yes,zn_bccoo_h2o5 + cit3m -> zn_cit_h2o3 + bc_coo + 2 h2o
+R3,Zn,citrate charge,Zn on naphthoate -COO- (2 rings) + citrate 2- (HCit) -> Zn-citrate + free site,-12.46,yes,zn_bccoo_h2o5 + hcit2m -> zn_hcit_h2o3 + bc_coo + 2 h2o
+R2,Zn,site,Zn-water + naphthoic acid -COOH (2 rings) -> Zn-biochar,7.3,minor,zn_h2o6 + bc_cooh -> zn_bccooh_h2o5 + h2o
+R3,Zn,site,Zn on naphthoic acid -COOH (2 rings) + citrate 3- -> Zn-citrate + free site,-45.67,minor,zn_bccooh_h2o5 + cit3m -> zn_cit_h2o3 + bc_cooh + 2 h2o
+R3,Zn,citrate charge,Zn on naphthoic acid -COOH (2 rings) + citrate 2- (HCit) -> Zn-citrate + free site,-34.89,minor,zn_bccooh_h2o5 + hcit2m -> zn_hcit_h2o3 + bc_cooh + 2 h2o
+R2,Zn,site,Zn-water + pyrenecarboxylate -COO- (4 rings) -> Zn-biochar,-10.23,yes,zn_h2o6 + pyrcoo -> zn_pyrcoo_h2o5 + h2o
+R3,Zn,site,Zn on pyrenecarboxylate -COO- (4 rings) + citrate 3- -> Zn-citrate + free site,-28.14,yes,zn_pyrcoo_h2o5 + cit3m -> zn_cit_h2o3 + pyrcoo + 2 h2o
+R3,Zn,citrate charge,Zn on pyrenecarboxylate -COO- (4 rings) + citrate 2- (HCit) -> Zn-citrate + free site,-17.36,yes,zn_pyrcoo_h2o5 + hcit2m -> zn_hcit_h2o3 + pyrcoo + 2 h2o
+R1,Ca,main,Ca-water + citrate 3- -> Ca-citrate,-1.63,yes,ca_h2o6 + cit3m -> ca_cit_h2o3 + 3 h2o
+R1,Ca,citrate charge,Ca-water + citrate 2- (HCit) -> Ca-citrate,-6.12,yes (~70% at pH 6.0),ca_h2o6 + hcit2m -> ca_hcit_h2o3 + 3 h2o
+R2,Ca,site,Ca-water + benzoate -COO- -> Ca-biochar,-7.27,yes (pKa 4.2),ca_h2o6 + benzcoo -> ca_benzcoo_h2o5 + h2o
+R3,Ca,site,Ca on benzoate -COO- + citrate 3- -> Ca-citrate + free site,5.64,yes (pKa 4.2),ca_benzcoo_h2o5 + cit3m -> ca_cit_h2o3 + benzcoo + 2 h2o
+R3,Ca,citrate charge,Ca on benzoate -COO- + citrate 2- (HCit) -> Ca-citrate + free site,1.15,yes (pKa 4.2),ca_benzcoo_h2o5 + hcit2m -> ca_hcit_h2o3 + benzcoo + 2 h2o
+R2,Ca,site,Ca-water + benzoic acid -COOH -> Ca-biochar,17.14,minor (pKa 4.2),ca_h2o6 + benzcooh -> ca_benzcooh_h2o5 + h2o
+R3,Ca,site,Ca on benzoic acid -COOH + citrate 3- -> Ca-citrate + free site,-18.76,minor (pKa 4.2),ca_benzcooh_h2o5 + cit3m -> ca_cit_h2o3 + benzcooh + 2 h2o
+R3,Ca,citrate charge,Ca on benzoic acid -COOH + citrate 2- (HCit) -> Ca-citrate + free site,-23.26,minor (pKa 4.2),ca_benzcooh_h2o5 + hcit2m -> ca_hcit_h2o3 + benzcooh + 2 h2o
+R2,Ca,site,Ca-water + phenolate -O- -> Ca-biochar,0.96,no (pKa 10),ca_h2o6 + phenolate -> ca_phenolate_h2o5 + h2o
+R3,Ca,site,Ca on phenolate -O- + citrate 3- -> Ca-citrate + free site,-2.59,no (pKa 10),ca_phenolate_h2o5 + cit3m -> ca_cit_h2o3 + phenolate + 2 h2o
+R3,Ca,citrate charge,Ca on phenolate -O- + citrate 2- (HCit) -> Ca-citrate + free site,-7.09,no (pKa 10),ca_phenolate_h2o5 + hcit2m -> ca_hcit_h2o3 + phenolate + 2 h2o
+R2,Ca,site,Ca-water + phenol -OH -> Ca-biochar,15.13,yes (pKa 10),ca_h2o6 + phenol -> ca_phenol_h2o5 + h2o
+R3,Ca,site,Ca on phenol -OH + citrate 3- -> Ca-citrate + free site,-16.76,yes (pKa 10),ca_phenol_h2o5 + cit3m -> ca_cit_h2o3 + phenol + 2 h2o
+R3,Ca,citrate charge,Ca on phenol -OH + citrate 2- (HCit) -> Ca-citrate + free site,-21.25,yes (pKa 10),ca_phenol_h2o5 + hcit2m -> ca_hcit_h2o3 + phenol + 2 h2o
+R2,Ca,site,Ca-water + salicylate 1- (COO- + OH chelate) -> Ca-biochar,22.24,yes,ca_h2o6 + salm -> ca_salm_h2o4 + 2 h2o
+R3,Ca,site,Ca on salicylate 1- (COO- + OH chelate) + citrate 3- -> Ca-citrate + free site,-23.87,yes,ca_salm_h2o4 + cit3m -> ca_cit_h2o3 + salm + h2o
+R3,Ca,citrate charge,Ca on salicylate 1- (COO- + OH chelate) + citrate 2- (HCit) -> Ca-citrate + free site,-28.36,yes,ca_salm_h2o4 + hcit2m -> ca_hcit_h2o3 + salm + h2o
+R2,Ca,site,Ca-water + salicylate 2- (COO- + O- chelate) -> Ca-biochar,-1.86,no (pKa 13.6),ca_h2o6 + sal2m -> ca_sal2m_h2o4 + 2 h2o
+R3,Ca,site,Ca on salicylate 2- (COO- + O- chelate) + citrate 3- -> Ca-citrate + free site,0.24,no (pKa 13.6),ca_sal2m_h2o4 + cit3m -> ca_cit_h2o3 + sal2m + h2o
+R3,Ca,citrate charge,Ca on salicylate 2- (COO- + O- chelate) + citrate 2- (HCit) -> Ca-citrate + free site,-4.26,no (pKa 13.6),ca_sal2m_h2o4 + hcit2m -> ca_hcit_h2o3 + sal2m + h2o
+R2,Ca,site,Ca-water + phthalate 2- (two COO- chelate) -> Ca-biochar,-0.9,yes (pKa2 5.4),ca_h2o6 + phth2m -> ca_phth2m_h2o4 + 2 h2o
+R3,Ca,site,Ca on phthalate 2- (two COO- chelate) + citrate 3- -> Ca-citrate + free site,-0.73,yes (pKa2 5.4),ca_phth2m_h2o4 + cit3m -> ca_cit_h2o3 + phth2m + h2o
+R3,Ca,citrate charge,Ca on phthalate 2- (two COO- chelate) + citrate 2- (HCit) -> Ca-citrate + free site,-5.22,yes (pKa2 5.4),ca_phth2m_h2o4 + hcit2m -> ca_hcit_h2o3 + phth2m + h2o
+R2,Ca,site,Ca-water + hydrogen phthalate 1- (one COO-) -> Ca-biochar,-10.77,minor (pKa2 5.4),ca_h2o6 + phthhm -> ca_phthhm_h2o5 + h2o
+R3,Ca,site,Ca on hydrogen phthalate 1- (one COO-) + citrate 3- -> Ca-citrate + free site,9.14,minor (pKa2 5.4),ca_phthhm_h2o5 + cit3m -> ca_cit_h2o3 + phthhm + 2 h2o
+R3,Ca,citrate charge,Ca on hydrogen phthalate 1- (one COO-) + citrate 2- (HCit) -> Ca-citrate + free site,4.65,minor (pKa2 5.4),ca_phthhm_h2o5 + hcit2m -> ca_hcit_h2o3 + phthhm + 2 h2o
+R2,Ca,site,Ca-water + naphthoate -COO- (2 rings) -> Ca-biochar,-6.6,yes,ca_h2o6 + bc_coo -> ca_bccoo_h2o5 + h2o
+R3,Ca,site,Ca on naphthoate -COO- (2 rings) + citrate 3- -> Ca-citrate + free site,4.97,yes,ca_bccoo_h2o5 + cit3m -> ca_cit_h2o3 + bc_coo + 2 h2o
+R3,Ca,citrate charge,Ca on naphthoate -COO- (2 rings) + citrate 2- (HCit) -> Ca-citrate + free site,0.48,yes,ca_bccoo_h2o5 + hcit2m -> ca_hcit_h2o3 + bc_coo + 2 h2o
+R2,Ca,site,Ca-water + naphthoic acid -COOH (2 rings) -> Ca-biochar,14.8,minor,ca_h2o6 + bc_cooh -> ca_bccooh_h2o5 + h2o
+R3,Ca,site,Ca on naphthoic acid -COOH (2 rings) + citrate 3- -> Ca-citrate + free site,-16.43,minor,ca_bccooh_h2o5 + cit3m -> ca_cit_h2o3 + bc_cooh + 2 h2o
+R3,Ca,citrate charge,Ca on naphthoic acid -COOH (2 rings) + citrate 2- (HCit) -> Ca-citrate + free site,-20.92,minor,ca_bccooh_h2o5 + hcit2m -> ca_hcit_h2o3 + bc_cooh + 2 h2o
+R2,Ca,site,Ca-water + pyrenecarboxylate -COO- (4 rings) -> Ca-biochar,-4.99,yes,ca_h2o6 + pyrcoo -> ca_pyrcoo_h2o5 + h2o
+R3,Ca,site,Ca on pyrenecarboxylate -COO- (4 rings) + citrate 3- -> Ca-citrate + free site,3.36,yes,ca_pyrcoo_h2o5 + cit3m -> ca_cit_h2o3 + pyrcoo + 2 h2o
+R3,Ca,citrate charge,Ca on pyrenecarboxylate -COO- (4 rings) + citrate 2- (HCit) -> Ca-citrate + free site,-1.14,yes,ca_pyrcoo_h2o5 + hcit2m -> ca_hcit_h2o3 + pyrcoo + 2 h2o
+X1,Zn vs Ca,main,Ca-citrate 3- + Zn-water -> Zn-citrate 3- + Ca-water (extra),-36.74,,ca_cit_h2o3 + zn_h2o6 -> zn_cit_h2o3 + ca_h2o6
+X1,Zn vs Ca,citrate charge,Ca-citrate 2- (HCit) + Zn-water -> Zn-citrate 2- (HCit) + Ca-water (extra),-21.47,,ca_hcit_h2o3 + zn_h2o6 -> zn_hcit_h2o3 + ca_h2o6
+R4,Zn,main,Zn on benzoate + citrate 3- -> benzoate-Zn-citrate (ternary),-27.68,yes,zn_benzcoo_h2o5 + cit3m -> zn_cit_benzcoo_h2o2 + 3 h2o
+R5,Zn vs Ca,site,Zn on benzoate -COO- + Ca-water -> Ca on benzoate -COO- + Zn-water,9.34,yes (pKa 4.2),zn_benzcoo_h2o5 + ca_h2o6 -> ca_benzcoo_h2o5 + zn_h2o6
+R5,Zn vs Ca,site,Zn on benzoic acid -COOH + Ca-water -> Ca on benzoic acid -COOH + Zn-water,17.43,minor (pKa 4.2),zn_benzcooh_h2o5 + ca_h2o6 -> ca_benzcooh_h2o5 + zn_h2o6
+R5,Zn vs Ca,site,Zn on phenolate -O- + Ca-water -> Ca on phenolate -O- + Zn-water,17.51,no (pKa 10),zn_phenolate_h2o5 + ca_h2o6 -> ca_phenolate_h2o5 + zn_h2o6
+R5,Zn vs Ca,site,Zn on phenol -OH + Ca-water -> Ca on phenol -OH + Zn-water,8.0,yes (pKa 10),zn_phenol_h2o5 + ca_h2o6 -> ca_phenol_h2o5 + zn_h2o6
+R5,Zn vs Ca,site,Zn on salicylate 1- (COO- + OH chelate) + Ca-water -> Ca on salicylate 1- (COO- + OH chelate) + Zn-water,23.5,yes,zn_salm_h2o4 + ca_h2o6 -> ca_salm_h2o4 + zn_h2o6
+R5,Zn vs Ca,site,Zn on salicylate 2- (COO- + O- chelate) + Ca-water -> Ca on salicylate 2- (COO- + O- chelate) + Zn-water,34.12,no (pKa 13.6),zn_sal2m_h2o4 + ca_h2o6 -> ca_sal2m_h2o4 + zn_h2o6
+R5,Zn vs Ca,site,Zn on phthalate 2- (two COO- chelate) + Ca-water -> Ca on phthalate 2- (two COO- chelate) + Zn-water,25.07,yes (pKa2 5.4),zn_phth2m_h2o4 + ca_h2o6 -> ca_phth2m_h2o4 + zn_h2o6
+R5,Zn vs Ca,site,Zn on hydrogen phthalate 1- (one COO-) + Ca-water -> Ca on hydrogen phthalate 1- (one COO-) + Zn-water,13.27,minor (pKa2 5.4),zn_phthhm_h2o5 + ca_h2o6 -> ca_phthhm_h2o5 + zn_h2o6
+R5,Zn vs Ca,site,Zn on naphthoate -COO- (2 rings) + Ca-water -> Ca on naphthoate -COO- (2 rings) + Zn-water,8.53,yes,zn_bccoo_h2o5 + ca_h2o6 -> ca_bccoo_h2o5 + zn_h2o6
+R5,Zn vs Ca,site,Zn on naphthoic acid -COOH (2 rings) + Ca-water -> Ca on naphthoic acid -COOH (2 rings) + Zn-water,7.5,minor,zn_bccooh_h2o5 + ca_h2o6 -> ca_bccooh_h2o5 + zn_h2o6
+R5,Zn vs Ca,site,Zn on pyrenecarboxylate -COO- (4 rings) + Ca-water -> Ca on pyrenecarboxylate -COO- (4 rings) + Zn-water,5.24,yes,zn_pyrcoo_h2o5 + ca_h2o6 -> ca_pyrcoo_h2o5 + zn_h2o6
+X2,Zn,main,"Zn-citrate + benzoate -> benzoate-Zn-citrate (ternary, extra)",-5.92,yes,zn_cit_h2o3 + benzcoo -> zn_cit_benzcoo_h2o2 + h2o

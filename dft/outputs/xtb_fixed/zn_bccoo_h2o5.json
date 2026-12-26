@@ -1,0 +1,16 @@
+{
+ "name": "zn_bccoo_h2o5",
+ "offset_A": 0.0844,
+ "held_bonds": 6,
+ "metal_O": [
+  2.059,
+  2.102,
+  2.107,
+  2.134,
+  2.151,
+  2.155
+ ],
+ "converged": true,
+ "steps": 81,
+ "E_hartree": -61.070347641125714
+}

@@ -1,0 +1,17 @@
+{
+ "name": "ca_pyrcoo_h2o5",
+ "offset_A": 0.2358,
+ "held_bonds": 7,
+ "metal_O": [
+  2.408,
+  2.412,
+  2.414,
+  2.417,
+  2.426,
+  2.459,
+  2.499
+ ],
+ "converged": true,
+ "steps": 353,
+ "E_hartree": -74.94599413887433
+}

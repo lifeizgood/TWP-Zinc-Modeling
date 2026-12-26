@@ -1,0 +1,17 @@
+{
+ "name": "ca_benzcoo_h2o5",
+ "offset_A": 0.2358,
+ "held_bonds": 7,
+ "metal_O": [
+  2.401,
+  2.407,
+  2.411,
+  2.421,
+  2.437,
+  2.467,
+  2.472
+ ],
+ "converged": true,
+ "steps": 60,
+ "E_hartree": -51.446477554193415
+}

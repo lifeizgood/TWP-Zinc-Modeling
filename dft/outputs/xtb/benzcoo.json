@@ -1,0 +1,30 @@
+{
+ "name": "benzcoo",
+ "charge": -1,
+ "multiplicity": 1,
+ "method": "GFN2-xTB, ALPB(water), tblite",
+ "E_hartree": -25.987956513637947,
+ "G_corr_hartree": 0.06715978247718271,
+ "G_corr_kcal": 42.14331236947416,
+ "temperature_K": 298.15,
+ "pressure": "1 atm",
+ "quasi_harmonic_floor_cm": 100.0,
+ "attempts": [
+  {
+   "steps": 14,
+   "converged": true,
+   "imaginary_cm": []
+  }
+ ],
+ "imaginary_cm_final": [],
+ "lowest_freqs_cm": [
+  31.8,
+  143.6,
+  191.9,
+  363.0,
+  367.5,
+  400.2
+ ],
+ "proton_moved": false,
+ "seconds": 0.7
+}

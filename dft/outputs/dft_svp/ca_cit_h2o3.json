@@ -1,0 +1,14 @@
+{
+ "name": "ca_cit_h2o3",
+ "charge": -1,
+ "multiplicity": 1,
+ "geometry_method": "PBE0-D3(BJ)/def2-SVP, IEF-PCM(water), fmax 0.05 eV/A, max 20 steps",
+ "start_geometry": "dft/structures/xtb_fixed/ca_cit_h2o3.xyz",
+ "method": "PBE0-D3(BJ)/def2-TZVP, IEF-PCM(water), PySCF",
+ "opt_converged": false,
+ "opt_steps": 20,
+ "E_hartree": -1664.7659330289052,
+ "scf_converged": true,
+ "basis_functions": 598,
+ "seconds": 4299.4
+}

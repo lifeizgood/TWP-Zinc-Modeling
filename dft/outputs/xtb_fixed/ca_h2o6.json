@@ -1,0 +1,16 @@
+{
+ "name": "ca_h2o6",
+ "offset_A": 0.2358,
+ "held_bonds": 6,
+ "metal_O": [
+  2.339,
+  2.339,
+  2.339,
+  2.339,
+  2.339,
+  2.339
+ ],
+ "converged": true,
+ "steps": 2,
+ "E_hartree": -30.523909760647
+}

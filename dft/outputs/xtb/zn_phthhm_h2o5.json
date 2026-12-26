@@ -1,0 +1,64 @@
+{
+ "name": "zn_phthhm_h2o5",
+ "charge": 1,
+ "multiplicity": 1,
+ "method": "GFN2-xTB, ALPB(water), tblite",
+ "E_hartree": -61.78494905313804,
+ "G_corr_hartree": 0.1754027566290296,
+ "G_corr_kcal": 110.06666326823603,
+ "temperature_K": 298.15,
+ "pressure": "1 atm",
+ "quasi_harmonic_floor_cm": 100.0,
+ "attempts": [
+  {
+   "steps": 242,
+   "converged": true,
+   "imaginary_cm": [
+    -32.7
+   ]
+  },
+  {
+   "steps": 27,
+   "converged": true,
+   "imaginary_cm": []
+  }
+ ],
+ "imaginary_cm_final": [],
+ "lowest_freqs_cm": [
+  24.6,
+  42.1,
+  56.8,
+  67.3,
+  75.0,
+  81.6
+ ],
+ "metal_O": [
+  [
+   1.979,
+   17
+  ],
+  [
+   2.014,
+   2
+  ],
+  [
+   2.021,
+   11
+  ],
+  [
+   2.032,
+   14
+  ],
+  [
+   2.047,
+   8
+  ],
+  [
+   2.054,
+   5
+  ]
+ ],
+ "coordination": 6,
+ "proton_moved": false,
+ "seconds": 20.2
+}

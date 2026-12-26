@@ -1,0 +1,30 @@
+{
+ "name": "bc_coo",
+ "charge": -1,
+ "multiplicity": 1,
+ "method": "GFN2-xTB, ALPB(water), tblite",
+ "E_hartree": -35.583953037975206,
+ "G_corr_hartree": 0.10874608385092671,
+ "G_corr_kcal": 68.23905634661136,
+ "temperature_K": 298.15,
+ "pressure": "1 atm",
+ "quasi_harmonic_floor_cm": 100.0,
+ "attempts": [
+  {
+   "steps": 15,
+   "converged": true,
+   "imaginary_cm": []
+  }
+ ],
+ "imaginary_cm_final": [],
+ "lowest_freqs_cm": [
+  27.9,
+  79.3,
+  149.8,
+  163.4,
+  221.2,
+  317.8
+ ],
+ "proton_moved": false,
+ "seconds": 1.6
+}

@@ -1,0 +1,11 @@
+{
+ "name": "zn_benzcooh_h2o5",
+ "charge": 2,
+ "multiplicity": 1,
+ "method": "PBE0-D3(BJ)/def2-TZVP, IEF-PCM(water), RI-J/K def2-universal-jkfit, PySCF",
+ "geometry": "dft/structures/xtb_fixed/zn_benzcooh_h2o5.xyz",
+ "E_hartree": -2581.4449978774037,
+ "scf_converged": true,
+ "basis_functions": 578,
+ "seconds": 526.5
+}

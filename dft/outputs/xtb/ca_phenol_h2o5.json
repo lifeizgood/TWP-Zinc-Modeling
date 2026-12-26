@@ -1,0 +1,78 @@
+{
+ "name": "ca_phenol_h2o5",
+ "charge": 2,
+ "multiplicity": 1,
+ "method": "GFN2-xTB, ALPB(water), tblite",
+ "E_hartree": -45.41009855025744,
+ "G_corr_hartree": 0.1647005801152311,
+ "G_corr_kcal": 103.35096004201586,
+ "temperature_K": 298.15,
+ "pressure": "1 atm",
+ "quasi_harmonic_floor_cm": 100.0,
+ "attempts": [
+  {
+   "steps": 88,
+   "converged": true,
+   "imaginary_cm": [
+    -32.9
+   ]
+  },
+  {
+   "steps": 46,
+   "converged": true,
+   "imaginary_cm": [
+    -48.6
+   ]
+  },
+  {
+   "steps": 55,
+   "converged": true,
+   "imaginary_cm": [
+    -46.1
+   ]
+  },
+  {
+   "steps": 36,
+   "converged": true,
+   "imaginary_cm": []
+  }
+ ],
+ "imaginary_cm_final": [],
+ "lowest_freqs_cm": [
+  -28.6,
+  47.3,
+  56.0,
+  69.7,
+  82.5,
+  83.8
+ ],
+ "metal_O": [
+  [
+   2.109,
+   2
+  ],
+  [
+   2.109,
+   11
+  ],
+  [
+   2.116,
+   17
+  ],
+  [
+   2.125,
+   5
+  ],
+  [
+   2.125,
+   14
+  ],
+  [
+   2.133,
+   8
+  ]
+ ],
+ "coordination": 6,
+ "proton_moved": false,
+ "seconds": 17.9
+}

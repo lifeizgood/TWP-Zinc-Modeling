@@ -1,0 +1,64 @@
+{
+ "name": "ca_hcit_h2o3",
+ "charge": 0,
+ "multiplicity": 1,
+ "method": "GFN2-xTB, ALPB(water), tblite",
+ "E_hartree": -60.38069671861052,
+ "G_corr_hartree": 0.14349942298637489,
+ "G_corr_kcal": 90.04706067665907,
+ "temperature_K": 298.15,
+ "pressure": "1 atm",
+ "quasi_harmonic_floor_cm": 100.0,
+ "attempts": [
+  {
+   "steps": 187,
+   "converged": true,
+   "imaginary_cm": [
+    -85.8
+   ]
+  },
+  {
+   "steps": 32,
+   "converged": true,
+   "imaginary_cm": []
+  }
+ ],
+ "imaginary_cm_final": [],
+ "lowest_freqs_cm": [
+  36.3,
+  49.5,
+  52.9,
+  60.1,
+  78.2,
+  80.0
+ ],
+ "metal_O": [
+  [
+   2.02,
+   23
+  ],
+  [
+   2.031,
+   16
+  ],
+  [
+   2.085,
+   19
+  ],
+  [
+   2.089,
+   5
+  ],
+  [
+   2.095,
+   2
+  ],
+  [
+   2.111,
+   8
+  ]
+ ],
+ "coordination": 6,
+ "proton_moved": false,
+ "seconds": 17.9
+}

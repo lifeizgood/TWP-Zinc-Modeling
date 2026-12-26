@@ -1,0 +1,11 @@
+{
+ "name": "benzcooh",
+ "charge": 0,
+ "multiplicity": 1,
+ "method": "PBE0-D3(BJ)/def2-TZVP, IEF-PCM(water), RI-J/K def2-universal-jkfit, PySCF",
+ "geometry": "dft/structures/xtb/benzcooh.xyz",
+ "E_hartree": -420.53276179817624,
+ "scf_converged": true,
+ "basis_functions": 315,
+ "seconds": 80.2
+}

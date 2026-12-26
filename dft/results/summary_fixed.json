@@ -1,0 +1,11 @@
+{
+ "source": "dft_fixed",
+ "R1_dG_calc": -38.37,
+ "R1_dG_exp": -8.47,
+ "logK_ref": 6.21,
+ "R1_error_kcal": -29.9,
+ "R1_passes_3kcal": false,
+ "std_state_kcal": 1.89,
+ "water_conc_kcal": 2.38,
+ "missing": []
+}

@@ -1,0 +1,27 @@
+{
+ "name": "h2o",
+ "charge": 0,
+ "multiplicity": 1,
+ "method": "GFN2-xTB, ALPB(water), tblite",
+ "E_hartree": -5.085021341999149,
+ "G_corr_hartree": 0.0020461398065876584,
+ "G_corr_kcal": 1.283969450763719,
+ "temperature_K": 298.15,
+ "pressure": "1 atm",
+ "quasi_harmonic_floor_cm": 100.0,
+ "attempts": [
+  {
+   "steps": 3,
+   "converged": true,
+   "imaginary_cm": []
+  }
+ ],
+ "imaginary_cm_final": [],
+ "lowest_freqs_cm": [
+  1443.8,
+  3597.0,
+  3598.6
+ ],
+ "proton_moved": false,
+ "seconds": 0.0
+}

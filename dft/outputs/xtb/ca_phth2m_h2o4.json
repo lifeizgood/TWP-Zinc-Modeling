@@ -1,0 +1,64 @@
+{
+ "name": "ca_phth2m_h2o4",
+ "charge": 0,
+ "multiplicity": 1,
+ "method": "GFN2-xTB, ALPB(water), tblite",
+ "E_hartree": -56.48264357333475,
+ "G_corr_hartree": 0.14296508702599894,
+ "G_corr_kcal": 89.71176049464886,
+ "temperature_K": 298.15,
+ "pressure": "1 atm",
+ "quasi_harmonic_floor_cm": 100.0,
+ "attempts": [
+  {
+   "steps": 219,
+   "converged": true,
+   "imaginary_cm": [
+    -71.2
+   ]
+  },
+  {
+   "steps": 22,
+   "converged": true,
+   "imaginary_cm": []
+  }
+ ],
+ "imaginary_cm_final": [],
+ "lowest_freqs_cm": [
+  35.0,
+  45.3,
+  57.0,
+  75.4,
+  76.6,
+  85.6
+ ],
+ "metal_O": [
+  [
+   2.051,
+   14
+  ],
+  [
+   2.078,
+   25
+  ],
+  [
+   2.139,
+   8
+  ],
+  [
+   2.148,
+   5
+  ],
+  [
+   2.186,
+   2
+  ],
+  [
+   2.218,
+   11
+  ]
+ ],
+ "coordination": 6,
+ "proton_moved": false,
+ "seconds": 17.9
+}

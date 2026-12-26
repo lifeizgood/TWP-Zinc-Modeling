@@ -1,0 +1,13 @@
+{
+ "name": "h2o",
+ "charge": 0,
+ "multiplicity": 1,
+ "geometry_method": "PBE0-D3(BJ)/def2-SVP, IEF-PCM(water), fmax 0.03 eV/A",
+ "method": "PBE0-D3(BJ)/def2-TZVP, IEF-PCM(water), PySCF",
+ "opt_converged": true,
+ "opt_steps": 4,
+ "E_hartree": -76.38820346769357,
+ "scf_converged": true,
+ "basis_functions": 43,
+ "seconds": 11.3
+}

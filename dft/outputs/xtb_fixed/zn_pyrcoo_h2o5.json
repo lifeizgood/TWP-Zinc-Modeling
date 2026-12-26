@@ -1,0 +1,16 @@
+{
+ "name": "zn_pyrcoo_h2o5",
+ "offset_A": 0.0844,
+ "held_bonds": 6,
+ "metal_O": [
+  2.003,
+  2.103,
+  2.107,
+  2.12,
+  2.121,
+  2.129
+ ],
+ "converged": true,
+ "steps": 68,
+ "E_hartree": -74.95623069809491
+}

@@ -1,0 +1,30 @@
+{
+ "name": "salm",
+ "charge": -1,
+ "multiplicity": 1,
+ "method": "GFN2-xTB, ALPB(water), tblite",
+ "E_hartree": -30.07872598983751,
+ "G_corr_hartree": 0.06994868518706136,
+ "G_corr_kcal": 43.89337161230182,
+ "temperature_K": 298.15,
+ "pressure": "1 atm",
+ "quasi_harmonic_floor_cm": 100.0,
+ "attempts": [
+  {
+   "steps": 63,
+   "converged": true,
+   "imaginary_cm": []
+  }
+ ],
+ "imaginary_cm_final": [],
+ "lowest_freqs_cm": [
+  58.5,
+  129.2,
+  234.8,
+  252.7,
+  367.1,
+  392.3
+ ],
+ "proton_moved": false,
+ "seconds": 1.2
+}

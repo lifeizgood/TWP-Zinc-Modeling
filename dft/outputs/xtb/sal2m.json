@@ -1,0 +1,30 @@
+{
+ "name": "sal2m",
+ "charge": -2,
+ "multiplicity": 1,
+ "method": "GFN2-xTB, ALPB(water), tblite",
+ "E_hartree": -29.840583691227728,
+ "G_corr_hartree": 0.05688692803621921,
+ "G_corr_kcal": 35.69701225260359,
+ "temperature_K": 298.15,
+ "pressure": "1 atm",
+ "quasi_harmonic_floor_cm": 100.0,
+ "attempts": [
+  {
+   "steps": 75,
+   "converged": true,
+   "imaginary_cm": []
+  }
+ ],
+ "imaginary_cm_final": [],
+ "lowest_freqs_cm": [
+  16.4,
+  98.3,
+  146.5,
+  193.3,
+  319.4,
+  334.0
+ ],
+ "proton_moved": false,
+ "seconds": 1.0
+}
