@@ -6,15 +6,20 @@ Free energy of each species (kcal/mol):
         + 2.38 for water  (water is the solvent: 55.3 mol/L, RT ln 55.3)
 Reaction dG = sum(products) - sum(reactants).
 
-Reactions (M = Zn or Ca; L = a biochar site; cit = citrate 3-):
+Reactions (definitions from the Direction 2 plan; M = Zn or Ca; L = a biochar
+site; cit = citrate 3-):
   R1  M(H2O)6 + cit       -> M(cit)(H2O)3 + 3 H2O     citrate binding (R1 Zn = validation)
   R2  M(H2O)6 + L         -> M(L)(H2O)6-n + n H2O     biochar-site binding (n donors)
   R3  M(L)(H2O)6-n + cit  -> M(cit)(H2O)3 + L + (3-n) H2O   citrate strips M off biochar
-  R4  Ca(cit)(H2O)3 + Zn(H2O)6 -> Zn(cit)(H2O)3 + Ca(H2O)6  Zn vs Ca for citrate
-  R5  Zn(benzoate)(H2O)5 + cit -> Zn(cit)(benzoate)(H2O)2 + 3 H2O  ternary complex
+  R4  Zn(benzoate)(H2O)5 + cit -> Zn(cit)(benzoate)(H2O)2 + 3 H2O  ternary biochar-Zn-citrate
+  R5  Zn(L)(H2O)6-n + Ca(H2O)6 -> Ca(L)(H2O)6-n + Zn(H2O)6  Ca2+ pushes Zn off biochar
+Extras (not one of R1-R5):
+  X1  Ca(cit)(H2O)3 + Zn(H2O)6 -> Zn(cit)(H2O)3 + Ca(H2O)6  Zn vs Ca for citrate
+  X2  Zn(cit)(H2O)3 + benzoate -> Zn(cit)(benzoate)(H2O)2 + H2O  ternary from the citrate side
 
-R1 is checked against the Zn-citrate stability constant, log K ~ 5 (Visual
-MINTEQ database value), i.e. dG = -RT ln(10) * 5 = -6.82 kcal/mol.
+R1 is checked against the Zn-citrate stability constant from the MINTEQ v4
+database (minteq.v4.dat in usgs-coupled/phreeqc3: Zn+2 + Citrate-3 = Zn(Citrate)-,
+log_k 6.21 at zero ionic strength), i.e. dG = -RT ln(10) * 6.21 = -8.47 kcal/mol.
 
 Writes dft/results/dG_all.csv, dft/results/dG_ranked.md and dft/results/summary.json.
 Run from the repo root:  python dft/scripts/compute_reactions.py [--source dft|dft_fixed|dft_smd|dft_svp]
@@ -33,7 +38,7 @@ R_KCAL = 1.987204e-3
 T = 298.15
 STD_STATE = R_KCAL * T * math.log(24.4654)   # 1 atm -> 1 M, 1.89 kcal/mol
 WATER_CONC = R_KCAL * T * math.log(55.34)     # 2.38 kcal/mol
-LOGK_R1 = 5.0
+LOGK_R1 = 6.21   # minteq.v4.dat (usgs-coupled/phreeqc3), Zn+2 + Citrate-3 = Zn(Citrate)-
 DG_R1_EXP = -R_KCAL * T * math.log(10) * LOGK_R1
 
 # Biochar sites: key -> (donor count, label, main form at pH 6-6.5?, scaffold, rings)
@@ -111,15 +116,15 @@ def reactions():
                     f"{M} on {lab} + {clab} -> {M}-citrate + free site",
                     [(1, cplx), (1, c)], prod, ph)
     for c, (short, lab) in CIT.items():
-        add("R4", "Zn vs Ca", "main" if c == "cit3m" else "citrate charge",
-            f"Ca-{lab} + Zn-water -> Zn-{lab} + Ca-water",
+        add("X1", "Zn vs Ca", "main" if c == "cit3m" else "citrate charge",
+            f"Ca-{lab} + Zn-water -> Zn-{lab} + Ca-water (extra)",
             [(1, f"ca_{short}_h2o3"), (1, "zn_h2o6")], [(1, f"zn_{short}_h2o3"), (1, "ca_h2o6")], "")
-    for L, (n, lab, ph, _, _) in SITES.items():
-        add("R4", "Zn vs Ca", "site", f"Ca on {lab} + Zn-water -> Zn on {lab} + Ca-water",
-            [(1, f"ca_{L}_h2o{6 - n}"), (1, "zn_h2o6")], [(1, f"zn_{L}_h2o{6 - n}"), (1, "ca_h2o6")], ph)
-    add("R5", "Zn", "main", "Zn on benzoate + citrate 3- -> benzoate-Zn-citrate (ternary)",
+    add("R4", "Zn", "main", "Zn on benzoate + citrate 3- -> benzoate-Zn-citrate (ternary)",
         [(1, "zn_benzcoo_h2o5"), (1, "cit3m")], [(1, "zn_cit_benzcoo_h2o2"), (3, "h2o")], "yes")
-    add("R5b", "Zn", "main", "Zn-citrate + benzoate -> benzoate-Zn-citrate (ternary)",
+    for L, (n, lab, ph, _, _) in SITES.items():
+        add("R5", "Zn vs Ca", "site", f"Zn on {lab} + Ca-water -> Ca on {lab} + Zn-water",
+            [(1, f"zn_{L}_h2o{6 - n}"), (1, "ca_h2o6")], [(1, f"ca_{L}_h2o{6 - n}"), (1, "zn_h2o6")], ph)
+    add("X2", "Zn", "main", "Zn-citrate + benzoate -> benzoate-Zn-citrate (ternary, extra)",
         [(1, "zn_cit_h2o3"), (1, "benzcoo")], [(1, "zn_cit_benzcoo_h2o2"), (1, "h2o")], "yes")
     return out
 
@@ -158,7 +163,7 @@ def main():
     lines = [f"# Ranked reaction free energies ({a.source})", "",
              f"dG in kcal/mol at 298 K, 1 M standard state, water at 55.3 M. "
              f"R1 check: calculated {summary['R1_dG_calc']} vs measured {summary['R1_dG_exp']} "
-             f"(log K {LOGK_R1}); error {e:+.1f} kcal/mol, which applies to every number below.", "",
+             f"(log K {LOGK_R1}, MINTEQ v4); error {e:+.1f} kcal/mol, which applies to every number below.", "",
              f"| Rank | Reaction | Metal | Sweep | dG{note} | Main form at pH 6-6.5? |",
              "| --- | --- | --- | --- | --- | --- |"]
     for i, r in enumerate(ok, 1):

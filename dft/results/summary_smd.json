@@ -1,9 +1,9 @@
 {
  "source": "dft_smd",
  "R1_dG_calc": -30.72,
- "R1_dG_exp": -6.82,
- "logK_ref": 5.0,
- "R1_error_kcal": -23.9,
+ "R1_dG_exp": -8.47,
+ "logK_ref": 6.21,
+ "R1_error_kcal": -22.25,
  "R1_passes_3kcal": false,
  "std_state_kcal": 1.89,
  "water_conc_kcal": 2.38,

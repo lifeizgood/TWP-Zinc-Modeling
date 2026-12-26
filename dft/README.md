@@ -1,11 +1,12 @@
 # Direction 2: DFT competition ladder for zinc
 
-This folder ranks who holds Zn²⁺ (and Ca²⁺) tightest in water: water itself,
+This folder ranks who holds Zn²⁺ tightest in water: water itself,
 citrate, and model biochar surface sites. It then asks whether citrate can
 pull zinc off biochar (Hypothesis 2, reaction R3).
 
 **Results and predictions:** [`results/RESULTS.md`](results/RESULTS.md)
-(ladder chart, ranked ΔG table, R1 validation and dated predictions).
+(ladder chart, ranked ΔG table, R1 validation; calcium and the dated
+predictions are in its "Later, not now" section).
 
 ## Layout
 
@@ -37,7 +38,7 @@ pull zinc off biochar (Hypothesis 2, reaction R3).
    * `--geom xtb_fixed`: single points on the corrected metal shapes.
 4. `run_xtb_fixed.py`: holds each metal–O bond at its xtb length plus the
    aqua-ion offset to DFT (+0.084 Å Zn, +0.236 Å Ca) and re-optimises the rest.
-5. `compute_reactions.py --source dft_fixed`: ΔG for R1–R5 and the sweeps.
+5. `compute_reactions.py --source dft_fixed`: ΔG for R1–R5 (as defined in the plan), two extras and the sweeps.
 6. `make_figures.py`: the ladder chart.
 
 Free energy of each species: G = E(DFT) + G_corr(xtb, 298 K) + 1.89 kcal/mol

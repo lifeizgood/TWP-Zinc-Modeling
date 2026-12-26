@@ -6,7 +6,8 @@ dft/results/ladder.png with two panels sharing one row per binding partner:
          biochar sites). More negative = holds the metal tighter. This is the ladder.
   right  dG for citrate 3- to pull the metal off that site (R3). Negative =
          citrate wins.
-Zn and Ca are two dots per row. The R1 validation error is drawn once, as a
+Zinc only by default (calcium is in the "Later, not now" part of the plan;
+--with-ca adds Ca as a second dot per row). The R1 validation error is drawn once, as a
 scale bar, because it is larger than most of the gaps between rows.
 
 Run from the repo root:  python dft/scripts/make_figures.py [--source dft_fixed]
@@ -32,12 +33,14 @@ def main():
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", default="dft_fixed", choices=["dft", "dft_fixed"])
+    ap.add_argument("--with-ca", action="store_true", help="also plot Ca2+ (later work)")
     a = ap.parse_args()
     tag = "" if a.source == "dft" else "_fixed"
     rows = list(csv.DictReader((RES / f"dG_all{tag}.csv").open()))
     s = json.loads((RES / f"summary{tag}.json").read_text())
     err = abs(s["R1_error_kcal"] or 0)
 
+    metals = ("Zn", "Ca") if a.with_ca else ("Zn",)
     bind, strip = {}, {}
     for r in rows:
         if r["dG_kcal_per_mol"] in ("", "None"):
@@ -57,11 +60,11 @@ def main():
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.5, 0.42 * len(partners) + 2.2),
                                  sharey=True, gridspec_kw={"wspace": 0.06})
     for ax, data, title in ((a1, {k: v[0] for k, v in bind.items()},
-                             "Binding: replaces water on the metal (R1, R2)"),
-                            (a2, strip, "Citrate 3\u2013 pulls the metal off this site (R3)")):
+                             "Binding: replaces water on zinc (R1, R2)"),
+                            (a2, strip, "Citrate 3\u2013 pulls zinc off this site (R3)")):
         for p in partners:
             ax.axhspan(y[p] - 0.5, y[p] + 0.5, color="#f7f7f7" if y[p] % 2 else "white", zorder=0)
-        for metal in ("Zn", "Ca"):
+        for metal in metals:
             pts = [(data[(p, metal)], y[p]) for p in partners if (p, metal) in data]
             ax.scatter([x for x, _ in pts], [yy for _, yy in pts], s=64, color=COL[metal],
                        edgecolor="white", linewidth=2, zorder=3, label=f"{metal}\u00b2\u207a")
@@ -81,7 +84,8 @@ def main():
         labels.append(p + mark)
     a1.set_yticks(range(len(partners)))
     a1.set_yticklabels(labels, fontsize=9, color=INK)
-    a1.legend(loc="upper left", bbox_to_anchor=(0.0, 1.13), ncol=2, frameon=False, fontsize=9)
+    if len(metals) > 1:
+        a1.legend(loc="upper left", bbox_to_anchor=(0.0, 1.13), ncol=2, frameon=False, fontsize=9)
     # R1 error as one scale bar above the left panel
     top = len(partners) - 0.35
     x0 = a1.get_xlim()[0] + 1
@@ -90,11 +94,11 @@ def main():
     a1.text(x0 + err / 2, top + 0.25, f"size of the R1 error ({err:.0f} kcal/mol)",
             ha="center", va="bottom", fontsize=8, color=INK2)
     a1.set_ylim(-0.6, len(partners) + 0.4)
-    fig.suptitle("Zinc competition ladder: who holds Zn\u00b2\u207a (and Ca\u00b2\u207a) tightest in water",
+    fig.suptitle("Zinc competition ladder: who holds Zn\u00b2\u207a tightest in water" + (" (Ca\u00b2\u207a for comparison)" if a.with_ca else ""),
                  x=0.01, ha="left", fontsize=13, color=INK, y=0.995)
     fig.text(0.01, 0.005,
              f"PBE0-D3(BJ)/def2-TZVP + PCM water on GFN2-xTB geometries; 298 K, 1 M. "
-             f"Metal\u2013O bonds held at DFT length. The R1 check against Zn\u2013citrate log K = 5 misses by {err:.1f} kcal/mol "
+             f"Metal\u2013O bonds held at DFT length. The R1 check against Zn\u2013citrate log K = 6.21 (MINTEQ v4) misses by {err:.1f} kcal/mol "
              f"(calc {s['R1_dG_calc']:+.1f} vs {s['R1_dG_exp']:+.1f}). Gas-phase-cluster model; trends matter more than absolute values.",
              fontsize=7.5, color=INK2, ha="left", wrap=True)
     fig.savefig(RES / f"ladder{tag}.png", dpi=200, bbox_inches="tight", facecolor="white")
