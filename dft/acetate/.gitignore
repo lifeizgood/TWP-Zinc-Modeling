@@ -1,3 +1,4 @@
 scratch/
 __pycache__/
 *.tmp
+models/explicit_md/outputs/*/snapshots/

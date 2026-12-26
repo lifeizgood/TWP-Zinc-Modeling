@@ -72,7 +72,7 @@ def main():
         t = time.time()
         res = pool.map(M.sample, jobs, chunksize=1)
         t = time.time() - t
-    ok = all(np.isfinite(c[0]).all() and np.isfinite(d).all() for d, c in res)
+    ok = all(np.isfinite(c[0]).all() and np.isfinite(d).all() for d, c, _ in res)
     ns = args.windows * M.SWEEP * .004e-3
     print(json.dumps({'water': args.water, 'atoms': atoms, 'platform': args.platform, **props, 'processes': args.processes,
                       'openmm': mm.version.version, 'python': host.python_version(), 'machine': host.platform(),

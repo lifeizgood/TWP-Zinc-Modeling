@@ -1,0 +1,5 @@
+{
+ "single": "works, reported as single",
+ "mixed": "refused: No compatible OpenCL platform is available",
+ "double": "refused: No compatible OpenCL platform is available"
+}

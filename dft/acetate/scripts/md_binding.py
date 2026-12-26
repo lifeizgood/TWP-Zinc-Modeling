@@ -74,13 +74,18 @@ def build(folder, threads, platform='CPU', precision='single'):
     system.addForce(f4)
     dist = mm.CustomBondForce('r')
     dist.addBond(zn, c2)
-    count = mm.CustomBondForce('1/(1+exp((r-0.26)/0.015))')
-    for a in atoms:
-        if a.element is not None and a.element.symbol == 'O' and a.residue.name != 'ACT':
-            count.addBond(zn, a.index)
+    # A pair force, not bonds: bonds from zinc to every water make OpenMM treat the whole box as one molecule, and
+    # the barostat then cannot move waters closer together (fault in the runs before 2026-12-26). Same function.
+    count = mm.CustomNonbondedForce('1/(1+exp((r-0.26)/0.015))')
+    for _ in atoms:
+        count.addParticle([])
+    count.addInteractionGroup({zn}, {a.index for a in atoms if a.element is not None and a.element.symbol == 'O'
+                                     and a.residue.name != 'ACT'})
+    count.setNonbondedMethod(count.CutoffPeriodic)
+    count.setCutoffDistance(1.)             # the function is below 1e-20 there
     bias = mm.CustomCVForce('0.5*kr*(r-r0)^2 + 0.5*kn*(n-n0)^2')
+    dist.setUsesPeriodicBoundaryConditions(True)
     for name, cv in (('r', dist), ('n', count)):
-        cv.setUsesPeriodicBoundaryConditions(True)
         bias.addCollectiveVariable(name, cv)
     for name in ('kr', 'r0', 'kn', 'n0'):
         bias.addGlobalParameter(name, 0.)
@@ -91,7 +96,48 @@ def build(folder, threads, platform='CPU', precision='single'):
                          {'CPU': {'Threads': str(threads)}, 'Reference': {}}.get(platform, {'Precision': precision}))
     sim.context.setPeriodicBoxVectors(*crd.boxVectors)
     sim.context.setPositions(crd.positions)
+    assert len(sim.context.getMolecules()) > .9 * prm.topology.getNumResidues(), 'waters are joined: the barostat would not work'
     return sim, bias
+
+
+# Limits on the water box, fixed on 2026-12-26 before any result from the refilled boxes.
+WATER_DENSITY = {'tip3p': .982, 'spce': .998, 'opc': .997}   # g/cm3, published for the pure water models near 298 K, rounded
+MAX_WINDOW, MAX_MEAN, MAX_HOLE = .03, .02, .45               # relative, relative, nm
+
+
+def expected_volume(folder):
+    """nm3: the waters at their published density, plus about 14 cm3/mol for the two ions."""
+    from openmm import app
+    names = [r.name for r in app.AmberPrmtopFile(str(folder / 'system.prmtop')).topology.residues()]
+    return (names.count('HOH') + names.count('WAT')) * 18.0154 / WATER_DENSITY[folder.name] / 602.214 + 14 / 602.214
+
+
+def hole(folder, x, box):
+    """Largest distance (nm) from any point of the box to the nearest heavy atom."""
+    from openmm import app
+    from scipy.spatial import cKDTree
+    heavy = [a.index for a in app.AmberPrmtopFile(str(folder / 'system.prmtop')).topology.atoms()
+             if a.element is not None and a.element.symbol != 'H']
+    out = []
+    for xi, b in zip(x, box):
+        size = np.diag(b)
+        grid = np.stack(np.meshgrid(*[np.arange(0, v, .08) for v in size], indexing='ij'), -1).reshape(-1, 3)
+        p = np.mod(np.asarray(xi, float)[heavy], size)
+        p[p >= size] = 0.
+        out.append(cKDTree(p, boxsize=size).query(grid)[0].max())
+    return np.array(out)
+
+
+def check_box(folder, volumes, cfg, where):
+    """Stops the run if the box is wrong. volumes: (windows, samples) of the last stretch; cfg: current states."""
+    v = np.mean(volumes, 1) / expected_volume(folder) - 1
+    h = hole(folder, [c[0] for c in cfg], [c[2] for c in cfg])
+    line = (f'{folder.name} box check, {where}: volume {100 * v.mean():+.2f}% from expected (windows {100 * v.min():+.2f} to '
+            f'{100 * v.max():+.2f}%), largest hole {h.max():.3f} nm')
+    print(line, flush=True)
+    if abs(v.mean()) > MAX_MEAN or np.abs(v).max() > MAX_WINDOW or h.max() > MAX_HOLE:
+        raise SystemExit('STOPPED: the water box is outside the limits')
+    return line
 
 
 def set_window(ctx, w):
@@ -108,6 +154,27 @@ def start_worker(folder, seeds, platform='CPU', precision='single'):
     SIM[0].context.getIntegrator().setRandomNumberSeed(seeds.get())
 
 
+def settle(sim):
+    """Close the gaps left by the box builder: 0.1 ns at 1000 bar, then 1 atm until the volume is normal and steady."""
+    import openmm as mm
+    from openmm import unit as u
+    p = mm.MonteCarloBarostat.Pressure()
+    sim.context.setParameter(p, 1000.)
+    sim.step(25000)
+    sim.context.setParameter(p, 1.01325)
+    v = []
+    for part in range(8):       # 0.1 ns each
+        v.append([])
+        for _ in range(100):
+            sim.step(250)
+            v[-1].append(sim.context.getState().getPeriodicBoxVolume().value_in_unit(u.nanometer**3))
+        a = np.mean(v[-2:], 1) if part > 1 else None        # the first 0.1 ns after the squeeze is never used
+        if a is not None and part > 1 and abs(a[1] / a[0] - 1) < .01:
+            print(f'settled after {.1 * (part + 2):.1f} ns: volume by 0.1 ns {np.mean(v, 1).round(2)}', flush=True)
+            return
+    raise RuntimeError(f'STOPPED: the volume did not settle: {np.mean(v, 1).round(2)}')
+
+
 def pull(job):
     """Starting shapes: prepare the free ion pair with six waters, then move along the path."""
     path, seed = job
@@ -116,7 +183,7 @@ def pull(job):
     set_window(sim.context, (START, 60., 5.8, 150.))
     sim.minimizeEnergy(maxIterations=2000)
     sim.context.setVelocitiesToTemperature(T, seed)
-    sim.step(50000)
+    settle(sim)
     out = []
     for i in path:
         set_window(sim.context, w[i])
@@ -126,17 +193,18 @@ def pull(job):
 
 
 def sample(job):
-    """5 ps in one window; returns r and n every 1 ps."""
+    """5 ps in one window; returns r, n and the box volume (nm3) every 1 ps."""
     i, cfg = job
     sim, bias = SIM
     put(sim.context, cfg)
     set_window(sim.context, windows()[i])
-    d = []
+    d, v = [], []
     for _ in range(5):
         sim.step(SWEEP // 5)
         r, n = bias.getCollectiveVariableValues(sim.context)
         d.append((round(r * 10, 4), round(n, 4)))
-    return d, snap(sim.context)
+        v.append(round(sim.context.getState().getPeriodicBoxVolume()._value, 3))
+    return d, snap(sim.context), v
 
 
 def bias_energy(w, x):
@@ -161,17 +229,23 @@ def run(folder, ns, processes, seed=1, platform='CPU', precision='single'):
             assert int(z['n']) == len(rec['x'][0]), 'states and traces differ'
             cfg = [(z['x'][i], z['v'][i], z['b'][i]) for i in range(len(w))]
         else:
-            rec = {'x': [[] for _ in w], 'swaps': [0] * (len(w) - 1), 'tries': [0] * (len(w) - 1)}
+            rec = {'x': [[] for _ in w], 'volume': [[] for _ in w], 'swaps': [0] * (len(w) - 1), 'tries': [0] * (len(w) - 1)}
             first = next(i for i, v in enumerate(w) if v[0] > START)
             cfg = dict(sum(pool.map(pull, [(range(first, len(w)), seed), (range(first - 1, -1, -1), seed + 1)], chunksize=1), []))
+            cfg = [cfg[i] for i in range(len(w))]
+            h = hole(folder, [c[0] for c in cfg], [c[2] for c in cfg])
+            print(f'{folder.name} starting shapes: largest hole {h.max():.3f} nm', flush=True)
+            if h.max() > MAX_HOLE:
+                raise SystemExit('STOPPED: a starting box has a bubble')
         n0, t0 = len(rec['x'][0]), time.time()
         while len(rec['x'][0]) * ns_sweep < ns:
             last = []
             res = pool.map(sample, [(i, cfg[i]) for i in range(len(w))], chunksize=1)
-            for i, (d, c) in enumerate(res):
+            for i, (d, c, v) in enumerate(res):
                 rec['x'][i].append(d)
+                rec['volume'][i].append(v)
                 last.append(d[-1])
-            cfg = [c for _, c in res]
+            cfg = [c for _, c, _ in res]
             u = bias_energy(w, last)
             for i in range(len(rec['x'][0]) % 2, len(w) - 1, 2):
                 rec['tries'][i] += 1
@@ -186,6 +260,11 @@ def run(folder, ns, processes, seed=1, platform='CPU', precision='single'):
                 (out / 'tmp.json').replace(tr)
                 speed = (m - n0) * ns_sweep * len(w) / (time.time() - t0) * 86400
                 print(f'{time.strftime("%H:%M")} {folder.name} {m * ns_sweep:.3f} ns per window, {speed:.0f} ns/day total', flush=True)
+            if m % 20 == 0:                           # every 0.1 ns: keep the states for the final recheck
+                (out / 'snapshots').mkdir(exist_ok=True)
+                np.savez(out / f'snapshots/{m:04d}.npz', x=[c[0] for c in cfg], b=[c[2] for c in cfg], n=m)
+            if m % 50 == 0 or m * ns_sweep >= ns:     # every 0.25 ns
+                check_box(folder, [np.ravel(s[-50:]) for s in rec['volume']], cfg, f'{m * ns_sweep:.2f} ns')
 
 
 def snap(ctx):
