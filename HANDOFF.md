@@ -1,6 +1,6 @@
 # Handoff: zinc + acetate, water model 3
 
-Written 2026-12-26, updated 12:47 UTC, while the cloud run was still going. It lets another computer continue the work.
+Written 2026-12-26, updated 18:46 UTC, while the cloud run was still going. It lets another computer continue the work.
 
 - **Branch:** `claude/project-thread-tnkx82` ([pull request 2](https://github.com/lifeizgood/TWP-Zinc-Modeling/pull/2)). Do not work on `main`.
 - **Goal:** find a way to model water that gives the measured binding of zinc + 1 acetate, −2.16 kcal/mol, within 3.
@@ -8,6 +8,24 @@ Written 2026-12-26, updated 12:47 UTC, while the cloud run was still going. It l
 
 > **One place only.** Do not continue Model 3 anywhere until the project owner says OK *and* the last
 > cloud commit is named "Final cloud state of model 3". Two copies running would give two different results.
+
+## Graphics chip checks before continuing
+
+The project owner chose the graphics chip on 2026-12-26, on three conditions: rounding changes the final
+binding energy by less than 0.1 kcal/mol, that is also less than the statistical uncertainty, and a short
+simulation is stable. If any check fails, use the processor only.
+
+- **Snapshots:** `dft/acetate/models/explicit_md/outputs/{tip3p,spce,opc}/states.npz`, 44 each (`x` in nm, `v` in nm/ps, `b` box).
+  The index is the row of `windows()` in `md_binding.py`: 0–4 bound; 5–14 acetate leaving with five waters; 15–16 at 4.4 and
+  4.55 Å; 17–25 sixth water entering (exact targets: print `windows()`); 26–33 separated but close; 34–43 far apart.
+  Older commits of `states.npz` hold earlier sets.
+- Load them with `build()`, `put()` and `set_window()`, so the steering force is included.
+- **What matters for the binding energy:** a constant energy offset cancels. Compare the graphics-minus-processor difference in
+  bound windows (r < 6.5 Å) with that in separated ones. The final analysis (MBAR) runs in NumPy double precision on any platform.
+- **Uncertainty so far:** TIP3P ±0.12, SPC/E ±0.51.
+- **Precision:** try `double`, then `mixed`, then `single`, and record the first that works.
+- **For the final recheck:** `states.npz` is overwritten at every checkpoint. Copy it aside regularly during the run, or only the
+  last 44 snapshots per water will be left.
 
 ## Where things stand
 
@@ -18,10 +36,10 @@ Written 2026-12-26, updated 12:47 UTC, while the cloud run was still going. It l
 | Model 2: water layers + SMD | Finished | −9.2 | −7.1, fail |
 | Model 3, TIP3P, 1 ns per window | Finished | −5.4 | −3.2, just outside |
 | Model 3, SPC/E, 1 ns per window | Finished, still drifting | −4.6 ± 0.5 | −2.4, inside |
-| Model 3, OPC, 1 ns | **Running** in the cloud since 12:33 UTC, Dec 26 | | |
+| Model 3, OPC, 1 ns | **Running** in the cloud since 12:33 UTC, Dec 26; half done at 18:24 | | |
 | Model 3, TIP3P, SPC/E, OPC extended to 2 ns | Not started | | |
 
-About 176 of 264 ns are left. Expected time:
+About 153 of 264 ns are left. Expected time:
 
 | Where | Speed (ns/day) | Time left |
 |--|--|--|
