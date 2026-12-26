@@ -1,6 +1,6 @@
 # Handoff: zinc + acetate, water model 3
 
-Written 2026-12-26, 07:55 UTC, while the cloud run was still going. It lets another computer continue the work.
+Written 2026-12-26, updated 12:47 UTC, while the cloud run was still going. It lets another computer continue the work.
 
 - **Branch:** `claude/project-thread-tnkx82` ([pull request 2](https://github.com/lifeizgood/TWP-Zinc-Modeling/pull/2)). Do not work on `main`.
 - **Goal:** find a way to model water that gives the measured binding of zinc + 1 acetate, −2.16 kcal/mol, within 3.
@@ -21,7 +21,7 @@ Written 2026-12-26, 07:55 UTC, while the cloud run was still going. It lets anot
 | Model 3, OPC, 1 ns | **Running** in the cloud since 12:33 UTC, Dec 26 | | |
 | Model 3, TIP3P, SPC/E, OPC extended to 2 ns | Not started | | |
 
-About 207 of 264 ns are left. Expected time:
+About 176 of 264 ns are left. Expected time:
 
 | Where | Speed (ns/day) | Time left |
 |--|--|--|
