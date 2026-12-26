@@ -74,7 +74,9 @@ The order stays the same: option 1 was already running and option 2 reuses its s
 | IEF-PCM, 4 waters around free acetate only | −13.5 | −11.3 | Fail |
 | 1. Cluster-continuum, 18 + 8 waters, IEF-PCM | −13.6 | −11.4 | Fail |
 | 2. Same clusters, SMD | −9.2 | −7.1 | Fail |
-| 3. Explicit-water simulation (TIP3P, SPC/E and OPC) | next | | |
+| 3. Explicit-water simulation, TIP3P | −5.4 (1 ns per window) | −3.2 | Just outside the limit; 2 ns run to come |
+| 3. Explicit-water simulation, SPC/E | running | | |
+| 3. Explicit-water simulation, OPC | not started | | |
 
 Models 1 and 2 by binding shape (zinc has six bound atoms in both). The lowest value counts:
 

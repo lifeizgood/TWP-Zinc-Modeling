@@ -42,7 +42,7 @@ def windows():
 START = 5.1         # A, where the free ion pair is prepared
 
 
-def build(folder, threads):
+def build(folder, threads, platform='CPU', precision='single'):
     import openmm as mm
     from openmm import app, unit as u
     prm = app.AmberPrmtopFile(str(folder / 'system.prmtop'))
@@ -87,7 +87,8 @@ def build(folder, threads):
     system.addForce(bias)
     system.addForce(mm.MonteCarloBarostat(1.01325, T, 50))
     integ = mm.LangevinMiddleIntegrator(T, 1., .004)
-    sim = app.Simulation(prm.topology, system, integ, mm.Platform.getPlatformByName('CPU'), {'Threads': str(threads)})
+    sim = app.Simulation(prm.topology, system, integ, mm.Platform.getPlatformByName(platform),
+                         {'CPU': {'Threads': str(threads)}, 'Reference': {}}.get(platform, {'Precision': precision}))
     sim.context.setPeriodicBoxVectors(*crd.boxVectors)
     sim.context.setPositions(crd.positions)
     return sim, bias
@@ -100,10 +101,10 @@ def set_window(ctx, w):
     ctx.setParameter('kn', w[3] * KJ)
 
 
-def start_worker(folder, seeds):
+def start_worker(folder, seeds, platform='CPU', precision='single'):
     """One single-thread simulation per process; faster than one simulation on several threads."""
     global SIM
-    SIM = build(folder, 1)
+    SIM = build(folder, 1, platform, precision)
     SIM[0].context.getIntegrator().setRandomNumberSeed(seeds.get())
 
 
@@ -144,7 +145,7 @@ def bias_energy(w, x):
     return (.5 * w[:, 1, None] * (x[None, :, 0] - w[:, 0, None])**2 + .5 * w[:, 3, None] * (x[None, :, 1] - w[:, 2, None])**2) / RT
 
 
-def run(folder, ns, processes, seed=1):
+def run(folder, ns, processes, seed=1, platform='CPU', precision='single'):
     w = windows()
     out = folder.parents[1] / 'outputs' / folder.name
     out.mkdir(parents=True, exist_ok=True)
@@ -154,7 +155,7 @@ def run(folder, ns, processes, seed=1):
         seeds.put(int(x))
     st, tr = out / 'states.npz', out / 'traces.json'
     ns_sweep = SWEEP * .004e-3
-    with mp.Pool(processes, start_worker, (folder, seeds)) as pool:
+    with mp.Pool(processes, start_worker, (folder, seeds, platform, precision)) as pool:
         if tr.exists():
             rec, z = json.loads(tr.read_text()), np.load(st)
             assert int(z['n']) == len(rec['x'][0]), 'states and traces differ'
@@ -262,11 +263,13 @@ def main():
     p.add_argument('--water', required=True, choices=['tip3p', 'spce', 'opc'])
     p.add_argument('--ns', type=float, default=2., help='per window')
     p.add_argument('--processes', type=int, default=4)
+    p.add_argument('--platform', default='CPU', help='CPU, or OpenCL for a graphics chip; saved states load on either')
+    p.add_argument('--precision', default='single', choices=['single', 'mixed'], help='graphics chips only')
     p.add_argument('--analyse', action='store_true')
     args = p.parse_args()
     folder = args.root.resolve() / 'inputs' / args.water
     if not args.analyse:
-        run(folder, args.ns, args.processes)
+        run(folder, args.ns, args.processes, platform=args.platform, precision=args.precision)
     res = analyse(folder)
     (args.root / 'results').mkdir(exist_ok=True)
     (args.root / f'results/{args.water}.json').write_text(json.dumps(res) + '\n')
