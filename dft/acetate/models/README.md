@@ -74,9 +74,12 @@ The order stays the same: option 1 was already running and option 2 reuses its s
 | IEF-PCM, 4 waters around free acetate only | −13.5 | −11.3 | Fail |
 | 1. Cluster-continuum, 18 + 8 waters, IEF-PCM | −13.6 | −11.4 | Fail |
 | 2. Same clusters, SMD | −9.2 | −7.1 | Fail |
-| 3. Explicit-water simulation, TIP3P | −5.4 (1 ns per window) | −3.2 | **Faulty box, not final:** water density only 0.77 g/cm³, with an empty bubble (see below) |
-| 3. Explicit-water simulation, SPC/E | −4.6 ± 0.5 (1 ns per window) | −2.4 | Inside the limit, but not settled: the four quarters of the run drift from −5.6 to −3.3. **Box under-filled for most of the run, not final** (see below) |
-| 3. Explicit-water simulation, OPC | stopped at 0.55 ns per window for the move | | Density settled since about 0.4 ns |
+| 3. Explicit-water simulation, TIP3P | −4.6 ± 0.2 (2 ns per window) | −2.4 | Inside the limit |
+| 3. Explicit-water simulation, SPC/E | −3.7 ± 0.3 (2 ns per window) | −1.6 | Inside the limit |
+| 3. Explicit-water simulation, OPC | −5.8 ± 0.2 (2 ns per window) | −3.6 | Outside the limit |
+| **3. Verdict, by the rule set beforehand** | | | **Not a pass:** two of three are inside, so the answer depends on the water model |
+
+The earlier Model 3 values (TIP3P −5.4, SPC/E −4.6) came from faulty boxes and are withdrawn; see "Method for number 3".
 
 Models 1 and 2 by binding shape (zinc has six bound atoms in both). The lowest value counts:
 
@@ -109,6 +112,29 @@ in memory for the zinc clusters. On free (H₂O)₈ and acetate the difference i
 - **Box limits, set before any result from the refilled boxes:** each start is settled for at least 0.4 ns (0.1 ns at 1000 bar, then 1 atm until two successive 0.1 ns averages of the volume differ by less than 1%). Counting starts only if no point of any box is more than 0.45 nm from a heavy atom (no bubble). Every 0.25 ns the run stops itself if the average volume is more than 2% from expected, if any window is more than 3% off, or if a hole appears. Expected volume: the waters at their published density (TIP3P 0.982, SPC/E 0.998, OPC 0.997 g/cm³) plus 14 cm³/mol for the ions. Volume is recorded every 1 ps.
 - **Old runs** are kept in `explicit_md/old_underfilled_boxes/` and are not used. The TIP3P and SPC/E replacements start from scratch and run 2 ns per window.
 - TIP3P, SPC/E and OPC water are all run and all reported. **Rule set before the first result:** the model passes only if all three land within 3 kcal/mol. A mixed result counts as "depends on the water model", not as a pass.
+
+### Results of number 3 (2026-12-26)
+
+| Water | ΔG (kcal/mol) | Error against −2.16 | Four quarters of the counted run | Box volume, whole run |
+|--|--|--|--|--|
+| TIP3P | −4.57 ± 0.25 | −2.41 | −4.06, −4.73, −5.18, −4.29 | within 1.1% of expected in every window |
+| SPC/E | −3.72 ± 0.32 | −1.56 | −3.16, −4.04, −3.23, −4.45 | within 0.8% |
+| OPC | −5.75 ± 0.17 | −3.59 | −5.42, −5.56, −6.20, −5.59 | within 0.6% |
+
+- ± is the standard error from the four quarters, so it is itself rough. OPC misses the limit by 0.6, more than three standard errors.
+- All three bind acetate too strongly, by 1.6 to 3.6. No bubble and no box outside the limits at any check.
+- **Computer:** MacBook Pro (Mac17,9), Apple M5 Pro, 18 CPU cores, 20 graphics cores, 48 GB, macOS 27.2.1. OpenMM 8.6.1, OpenCL on the graphics chip, 8 processes, about 1,900 to 2,450 ns/day.
+- **Precision:** single, the most precise setting this chip accepts (mixed and double are refused; `benchmark/platform_precision.json`).
+- **Check before the run,** 132 saved states, graphics minus CPU: average +0.004, largest +0.012 kcal/mol in total energy. Estimated effect on binding about 0.002. Nine short runs of 250 ps were stable (298.7 K on average, target 298.15 K; CPU 299.1 K). Files `platform_energies.json`, `platform_stability.json`.
+- **Check after the run** (`scripts/md_recheck.py`, `results/<water>_recheck.json`): 352 saved snapshots per water, energies recomputed on the CPU and in double precision, then the binding energy reweighted.
+
+| Water | CPU minus graphics, average | Largest | Change in binding energy, CPU | Change, double precision |
+|--|--|--|--|--|
+| TIP3P | −0.0033 | −0.016 | +0.0014 | +0.0017 |
+| SPC/E | −0.0036 | −0.014 | −0.0001 | +0.0004 |
+| OPC | −0.0050 | −0.022 | +0.0002 | +0.0002 |
+
+All are far below the 0.1 kcal/mol limit. This tests rounding in the energies of the sampled shapes. It does not repeat the sampling on the CPU.
 
 ## Was it something other than the water?
 

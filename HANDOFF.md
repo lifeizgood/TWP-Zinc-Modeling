@@ -6,6 +6,10 @@ Written 2026-12-26, updated 19:00 UTC. The cloud run was stopped at 18:58 UTC, j
 - **Goal:** find a way to model water that gives the measured binding of zinc + 1 acetate, −2.16 kcal/mol, within 3.
 - **Ranked list and log of every model:** [`dft/acetate/models/README.md`](dft/acetate/models/README.md)
 
+> **Update, 2026-12-26 afternoon:** Model 3 was finished on Maithili's MacBook Pro from fresh boxes: TIP3P −4.6, SPC/E −3.7,
+> OPC −5.8 against −2.16. It is not a pass, so Model 4 is next. The log in `dft/acetate/models/README.md` is current;
+> the state, time and "continue Model 3" sections below describe the morning before the move and are out of date.
+
 > **One place only.** Do not continue Model 3 anywhere until the project owner says OK *and* the last
 > cloud commit is named "Final cloud state of model 3". Two copies running would give two different results.
 
