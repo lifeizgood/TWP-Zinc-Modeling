@@ -74,9 +74,9 @@ The order stays the same: option 1 was already running and option 2 reuses its s
 | IEF-PCM, 4 waters around free acetate only | −13.5 | −11.3 | Fail |
 | 1. Cluster-continuum, 18 + 8 waters, IEF-PCM | −13.6 | −11.4 | Fail |
 | 2. Same clusters, SMD | −9.2 | −7.1 | Fail |
-| 3. Explicit-water simulation, TIP3P | −5.4 (1 ns per window) | −3.2 | Just outside the limit; 2 ns run to come |
-| 3. Explicit-water simulation, SPC/E | −4.6 ± 0.5 (1 ns per window) | −2.4 | Inside the limit, but not settled: the four quarters of the run drift from −5.6 to −3.3; 2 ns run to come |
-| 3. Explicit-water simulation, OPC | running | | |
+| 3. Explicit-water simulation, TIP3P | −5.4 (1 ns per window) | −3.2 | **Faulty box, not final:** water density only 0.77 g/cm³, with an empty bubble (see below) |
+| 3. Explicit-water simulation, SPC/E | −4.6 ± 0.5 (1 ns per window) | −2.4 | Inside the limit, but not settled: the four quarters of the run drift from −5.6 to −3.3. **Box under-filled for most of the run, not final** (see below) |
+| 3. Explicit-water simulation, OPC | stopped at 0.55 ns per window for the move | | Density settled since about 0.4 ns |
 
 Models 1 and 2 by binding shape (zinc has six bound atoms in both). The lowest value counts:
 
@@ -104,6 +104,7 @@ in memory for the zinc clusters. On free (H₂O)₈ and acetate the difference i
 - 44 windows, 1 ns each at first, then 2 ns each to see whether the answer has settled. They steer the zinc–acetate distance (2.4 to 11.7 Å) and, near contact, the number of waters on zinc. Neighbouring windows swap places to improve sampling.
 - The water count was added after a first try that steered only the distance. Zinc must lose one water to bind acetate, and that swap was too slow, so some windows stayed stuck in the wrong state and the data were unusable. This was a sampling fault found before any result was accepted; the forces are unchanged. The steering is removed exactly at the end (MBAR).
 - The distance profile gives the binding constant at 1 M. All distances below 6.5 Å count as bound; other cut-offs are reported too. A small correction accounts for the attraction still present at 9–11.5 Å.
+- **Fault found on 2026-12-26:** the starting boxes were too empty (0.63–0.69 g/cm³) and nothing checked that the density settled before counting began. TIP3P was still at 0.77 after 1 ns; SPC/E rose from 0.85 to 0.97 during its run; OPC has been at 0.99 since about 0.4 ns. Details in [HANDOFF.md](../../../HANDOFF.md). Models 1 and 2 use no water box and are not affected.
 - TIP3P, SPC/E and OPC water are all run and all reported. **Rule set before the first result:** the model passes only if all three land within 3 kcal/mol. A mixed result counts as "depends on the water model", not as a pass.
 
 ## Was it something other than the water?

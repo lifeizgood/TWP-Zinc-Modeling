@@ -1,6 +1,6 @@
 # Handoff: zinc + acetate, water model 3
 
-Written 2026-12-26, updated 18:46 UTC, while the cloud run was still going. It lets another computer continue the work.
+Written 2026-12-26, updated 19:00 UTC. The cloud run was stopped at 18:58 UTC, just after a checkpoint, and will not be restarted. It lets another computer continue the work.
 
 - **Branch:** `claude/project-thread-tnkx82` ([pull request 2](https://github.com/lifeizgood/TWP-Zinc-Modeling/pull/2)). Do not work on `main`.
 - **Goal:** find a way to model water that gives the measured binding of zinc + 1 acetate, −2.16 kcal/mol, within 3.
@@ -8,6 +8,21 @@ Written 2026-12-26, updated 18:46 UTC, while the cloud run was still going. It l
 
 > **One place only.** Do not continue Model 3 anywhere until the project owner says OK *and* the last
 > cloud commit is named "Final cloud state of model 3". Two copies running would give two different results.
+
+## Known fault: the boxes started under-filled
+
+`md_build.py` makes boxes at 0.63–0.69 g/cm³ (real water: about 1.0), and `md_binding.py` prepares them for only a
+few hundred ps, with no check that the density has settled. The pressure control then closes the gap slowly, during the
+counted run. Average density of the 44 windows (last saved snapshot of each):
+
+| Water | Density during the run | Effect |
+|--|--|--|
+| TIP3P | 0.77 at 1 ns, 0.73–0.81 by window, with an empty bubble 0.6–0.8 nm in radius in all 8 windows examined | −5.4 comes from a faulty box; do not use as a final value |
+| SPC/E | 0.85 at 0.125 ns, 0.89 at 0.3, 0.93 at 0.55, 0.96 at 0.825, 0.97 at 1 ns | Most of the run was under-filled; it may explain the drift from −5.6 to −3.3 |
+| OPC | 0.94 at 0.075 ns, 0.97 at 0.2, 0.98 at 0.3, 0.99 from 0.425 | Settled since about 0.4 ns; the earlier part should not be counted |
+
+Extending TIP3P and SPC/E from their saved states would carry the fault along. The old files are kept. Whether to redo
+them is the project owner's decision; **do not run `run_model3.sh` unchanged before that**, because it continues them.
 
 ## Graphics chip checks before continuing
 
@@ -36,10 +51,10 @@ simulation is stable. If any check fails, use the processor only.
 | Model 2: water layers + SMD | Finished | −9.2 | −7.1, fail |
 | Model 3, TIP3P, 1 ns per window | Finished | −5.4 | −3.2, just outside |
 | Model 3, SPC/E, 1 ns per window | Finished, still drifting | −4.6 ± 0.5 | −2.4, inside |
-| Model 3, OPC, 1 ns | **Running** in the cloud since 12:33 UTC, Dec 26; half done at 18:24 | | |
+| Model 3, OPC, 1 ns | Stopped at 0.550 ns per window, ready to resume | | |
 | Model 3, TIP3P, SPC/E, OPC extended to 2 ns | Not started | | |
 
-About 153 of 264 ns are left. Expected time:
+About 152 of 264 ns are left. Expected time:
 
 | Where | Speed (ns/day) | Time left |
 |--|--|--|
