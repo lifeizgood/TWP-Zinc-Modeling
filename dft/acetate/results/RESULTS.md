@@ -5,6 +5,12 @@
 The computed ΔG values should not be quoted as real binding strengths. The measured
 ones should be used instead.
 
+**Update, 2026-12-26: four other water models were tried and none passes.** The closest is an all-moving-water
+simulation: −4.6, −3.7 and −5.8 kcal/mol in TIP3P, SPC/E and OPC water. OPC is outside the limit of 3, and the rule needs
+all three. Details and log: [models/README.md](../models/README.md). The rest of this page is about the first run.
+
+![Every water model tried](water_models.png)
+
 ![Ladder chart](ladder_sp.png)
 
 ## Reactions

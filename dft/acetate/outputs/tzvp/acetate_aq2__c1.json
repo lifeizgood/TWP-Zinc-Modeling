@@ -16,5 +16,21 @@
   "method": "PBE0-D3(BJ)/def2-TZVP gas, density fitting, grid level 3",
   "svp_energy": -380.81138300542995,
   "seconds": 26.45033860206604
+ },
+ "sp_c-pcm": {
+  "energy": -381.27766076401565,
+  "geometry": "def2-SVP",
+  "solvent": "C-PCM",
+  "method": "PBE0-D3(BJ)/def2-TZVP C-PCM(eps=78.3553), density fitting, grid level 3",
+  "svp_energy": -380.81138268624795,
+  "seconds": 11.494191884994507
+ },
+ "sp_cosmo": {
+  "energy": -381.2770200145693,
+  "geometry": "def2-SVP",
+  "solvent": "COSMO",
+  "method": "PBE0-D3(BJ)/def2-TZVP COSMO(eps=78.3553), density fitting, grid level 3",
+  "svp_energy": -380.81138268624795,
+  "seconds": 11.466952085494995
  }
 }

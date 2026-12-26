@@ -146,7 +146,7 @@ def markdown(res):
 
 def main():
     p = parser(__doc__)
-    p.add_argument('--source', default='sp', choices=['sp', 'sp_smd', 'tzopt'])
+    p.add_argument('--source', default='sp', choices=['sp', 'sp_smd', 'sp_c-pcm', 'sp_cosmo', 'tzopt'])
     args = p.parse_args()
     res = analyse(args.root, args.source)
     out = args.root / 'results'

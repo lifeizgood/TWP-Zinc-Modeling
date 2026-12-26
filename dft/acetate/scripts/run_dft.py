@@ -301,7 +301,8 @@ def job(args, sp):
         data = json.loads(path.read_text()) if path.exists() else {'name': name, 'conformer': conf}
         data[key] = {'energy': mf.e_tot, 'geometry': 'def2-SVP', 'solvent': args.solvent,
                      **({'surface_points_per_atom': SMD_GRID} if args.solvent == 'SMD' else {}),
-                     'method': METHOD.format('def2-TZVP').replace('IEF-PCM(eps=78.3553)', args.solvent),
+                     'method': METHOD.format('def2-TZVP').replace('IEF-PCM', args.solvent) if args.solvent in ('IEF-PCM', 'C-PCM', 'COSMO')
+                     else METHOD.format('def2-TZVP').replace('IEF-PCM(eps=78.3553)', args.solvent),
                      'svp_energy': json.loads(svp_json.read_text())['opt']['energy'],
                      'seconds': time.time() - t0}
         write_json(path, data)
@@ -343,7 +344,7 @@ def main():
     p.add_argument('--jobs', type=int, default=4, help='species run at the same time')
     p.add_argument('--threads', type=int, default=1, help='cores per species')
     p.add_argument('--memory', type=int, default=3300, help='MB per species')
-    p.add_argument('--solvent', default='IEF-PCM', choices=['IEF-PCM', 'SMD', 'gas'])
+    p.add_argument('--solvent', default='IEF-PCM', choices=['IEF-PCM', 'SMD', 'gas', 'C-PCM', 'COSMO'])
     p.add_argument('--smd-grid', type=int, default=590, choices=[302, 590], help='same value for every species of a reaction')
     p.add_argument('--fmax', type=float, default=.02, help='eV/A, opt stage')
     p.add_argument('--coarse', action='store_true', help='opt stage: stop after the coarse-grid optimisation (large clusters)')

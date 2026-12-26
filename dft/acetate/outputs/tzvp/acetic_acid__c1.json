@@ -34,5 +34,21 @@
   "method": "PBE0-D3(BJ)/def2-TZVP IEF-PCM(eps=78.3553), density fitting, grid level 3",
   "coordination": null,
   "seconds": 35.811381578445435
+ },
+ "sp_c-pcm": {
+  "energy": -228.94512826172618,
+  "geometry": "def2-SVP",
+  "solvent": "C-PCM",
+  "method": "PBE0-D3(BJ)/def2-TZVP C-PCM(eps=78.3553), density fitting, grid level 3",
+  "svp_energy": -228.67932506963794,
+  "seconds": 4.465318202972412
+ },
+ "sp_cosmo": {
+  "energy": -228.945049711299,
+  "geometry": "def2-SVP",
+  "solvent": "COSMO",
+  "method": "PBE0-D3(BJ)/def2-TZVP COSMO(eps=78.3553), density fitting, grid level 3",
+  "svp_energy": -228.67932506963794,
+  "seconds": 4.154698848724365
  }
 }

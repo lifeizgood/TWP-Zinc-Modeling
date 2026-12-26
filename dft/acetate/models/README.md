@@ -77,6 +77,8 @@ The order stays the same: option 1 was already running and option 2 reuses its s
 | 3. Explicit-water simulation, TIP3P | −4.6 ± 0.2 (2 ns per window) | −2.4 | Inside the limit |
 | 3. Explicit-water simulation, SPC/E | −3.7 ± 0.3 (2 ns per window) | −1.6 | Inside the limit |
 | 3. Explicit-water simulation, OPC | −5.8 ± 0.2 (2 ns per window) | −3.6 | Outside the limit |
+| 4. Implicit water only, CPCM | −15.4 | −13.2 | Fail |
+| 4. Implicit water only, COSMO | −16.5 | −14.4 | Fail |
 | **3. Verdict, by the rule set beforehand** | | | **Not a pass:** two of three are inside, so the answer depends on the water model |
 
 The earlier Model 3 values (TIP3P −5.4, SPC/E −4.6) came from faulty boxes and are withdrawn; see "Method for number 3".
@@ -135,6 +137,19 @@ in memory for the zinc clusters. On free (H₂O)₈ and acetate the difference i
 | OPC | −0.0050 | −0.022 | +0.0002 | +0.0002 |
 
 All are far below the 0.1 kcal/mol limit. This tests rounding in the energies of the sampled shapes. It does not repeat the sampling on the CPU.
+
+### Number 4: CPCM and COSMO (2026-12-26)
+
+![Every water model tried](../results/water_models.png)
+
+- Same 25 shapes, frequencies, functional and basis as the first run; only the implicit water changes. PySCF's C-PCM and COSMO, ε = 78.3553, def2-TZVP energies at the def2-SVP (IEF-PCM) shapes. The shapes were not re-optimised.
+- The best shape is the same as in the first run (acetate through one oxygen, four waters). CPCM changes A1 by −0.1 and COSMO by −1.3. That is expected: at water's high dielectric constant the three methods are nearly the same.
+- Run on the MacBook Pro's CPU with PySCF 2.15.1 (Python 3.11.18, NumPy 2.4.6, SciPy 1.17.1). Four finished IEF-PCM energies repeated to within 0.00001 kcal/mol of the cloud values. Results: `../results/reactions_sp_c-pcm.md` and `reactions_sp_cosmo.md`.
+
+### Where this leaves the list
+
+Models 1 to 4 have been tried and none passes. COSMO-RS (5) is only partly available in our software, and simulating the
+whole liquid with DFT (6) would take weeks or more. By the plan, we stop here and do not start zinc + 2 acetates or citrate.
 
 ## Was it something other than the water?
 

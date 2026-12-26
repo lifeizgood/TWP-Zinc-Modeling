@@ -46,5 +46,21 @@
    ]
   },
   "seconds": 445.72954845428467
+ },
+ "sp_c-pcm": {
+  "energy": -2237.2986033069797,
+  "geometry": "def2-SVP",
+  "solvent": "C-PCM",
+  "method": "PBE0-D3(BJ)/def2-TZVP C-PCM(eps=78.3553), density fitting, grid level 3",
+  "svp_energy": -2236.5007520127047,
+  "seconds": 29.700944900512695
+ },
+ "sp_cosmo": {
+  "energy": -2237.2965191855433,
+  "geometry": "def2-SVP",
+  "solvent": "COSMO",
+  "method": "PBE0-D3(BJ)/def2-TZVP COSMO(eps=78.3553), density fitting, grid level 3",
+  "svp_energy": -2236.5007520127047,
+  "seconds": 27.455976009368896
  }
 }

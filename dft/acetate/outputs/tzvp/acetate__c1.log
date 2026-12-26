@@ -9,3 +9,7 @@ tzopt started Wed Dec 23 02:33:26 2026, 4 threads
   step 1 E=-228.47278986 fmax=0.1078 12s
   step 2 E=-228.47279740 fmax=0.0129 10s
 tzopt finished 36s
+sp started Sat Dec 26 14:21:35 2026, 2 threads
+sp finished 2s
+sp started Sat Dec 26 14:25:37 2026, 2 threads
+sp finished 3s

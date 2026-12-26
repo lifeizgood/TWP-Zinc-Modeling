@@ -24,5 +24,21 @@
   "method": "PBE0-D3(BJ)/def2-TZVP SMD, density fitting, grid level 3",
   "svp_energy": -2235.832551642488,
   "seconds": 128.0351722240448
+ },
+ "sp_c-pcm": {
+  "energy": -2236.6159889459145,
+  "geometry": "def2-SVP",
+  "solvent": "C-PCM",
+  "method": "PBE0-D3(BJ)/def2-TZVP C-PCM(eps=78.3553), density fitting, grid level 3",
+  "svp_energy": -2235.832551642488,
+  "seconds": 34.33892512321472
+ },
+ "sp_cosmo": {
+  "energy": -2236.6151499173207,
+  "geometry": "def2-SVP",
+  "solvent": "COSMO",
+  "method": "PBE0-D3(BJ)/def2-TZVP COSMO(eps=78.3553), density fitting, grid level 3",
+  "svp_energy": -2235.832551642488,
+  "seconds": 33.175647020339966
  }
 }

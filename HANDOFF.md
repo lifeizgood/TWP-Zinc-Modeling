@@ -7,7 +7,7 @@ Written 2026-12-26, updated 19:00 UTC. The cloud run was stopped at 18:58 UTC, j
 - **Ranked list and log of every model:** [`dft/acetate/models/README.md`](dft/acetate/models/README.md)
 
 > **Update, 2026-12-26 afternoon:** Model 3 was finished on Maithili's MacBook Pro from fresh boxes: TIP3P −4.6, SPC/E −3.7,
-> OPC −5.8 against −2.16. It is not a pass, so Model 4 is next. The log in `dft/acetate/models/README.md` is current;
+> OPC −5.8 against −2.16, not a pass. Model 4 (CPCM −15.4, COSMO −16.5) also fails, so the plan stops here with a recommendation. The log in `dft/acetate/models/README.md` is current;
 > the state, time and "continue Model 3" sections below describe the morning before the move and are out of date.
 
 > **One place only.** Do not continue Model 3 anywhere until the project owner says OK *and* the last
