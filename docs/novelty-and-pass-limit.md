@@ -1,10 +1,10 @@
 # Is the project new, and is 3 kcal/mol a fair pass limit?
 
-Literature search, 26 December 2026. No new modeling was run. The only new numbers are simple arithmetic on published values and on results already in this repository.
+Literature search, 26 December 2026. **Updated 27 December 2026** with Islam and others 2022 and three related papers, which changed sections 1a, 1c and 1e and the next step. No new modeling was run. The only new numbers are simple arithmetic on published values and on results already in this repository.
 
 ## Summary
 
-Most single pieces of this project have been published, but we found no study that puts tire-derived zinc, citrate and biochar together, so the project should go ahead only with a changed focus. The limit of 3 kcal/mol is too loose for our question, because zinc holds acetate by only 2.16 kcal/mol, and we recommend 2 kcal/mol instead. None of our four models passes at 2 or at 3, so the next version should rest on measured binding strengths and not on our own computed ones.
+Most single pieces of this project have been published, but we found no study that puts tire-derived zinc, citrate and biochar together, so the project should go ahead only with a changed focus. How the citrate dose changes zinc in soil with biochar is **not** new: a lab study has already shown that a little citric acid helps hold zinc and a lot releases it. The limit of 3 kcal/mol is too loose for our question, because zinc holds acetate by only 2.16 kcal/mol, and we recommend 2 kcal/mol instead. None of our four models passes at 2 or at 3, so the next version should rest on measured binding strengths and not on our own computed ones.
 
 ## Words used here
 
@@ -36,6 +36,8 @@ Each paper below is marked **[full text]**, **[part]** or **[abstract]** for how
 | [Qiao and others 2021](https://pubs.rsc.org/en/content/articlehtml/2021/ra/d1ra05636k) [full text; not its supplement] | Zinc on fish-waste biochar | Lab tests plus DFT on small stand-in molecules, including phthalic acid | Computed zinc binding of 424.5 (phthalic acid) and 430.5 kcal/mol (catechol) | The main text names no water model and compares nothing with measured binding. No citrate |
 | [Alam and others 2018](https://doi.org/10.1021/acs.est.7b06261) [abstract] | Nickel and zinc on five biochars | Titration, X-ray, heat measurements and a surface-binding model | Zinc binds mainly at –COOH and –OH groups | No citrate in the abstract. Its binding constants could be an input for us |
 | [Qian and others 2019](https://doi.org/10.1016/j.jhazmat.2018.09.034) [abstract] | Zinc and cadmium held on wheat-straw biochar | Lab release tests | **Most of the zinc and cadmium could be released by 1 mM citric acid** | Does not separate the effect of acid (low pH) from that of citrate itself. No modeling |
+| [Islam and others 2022](https://doi.org/10.1007/s13762-021-03185-6) (online 2021) [abstract] | Cadmium, lead and zinc in polluted soil with 5% rice husk biochar and citric acid | Lab incubation; metals sorted by how tightly they are held | **The dose reverses the effect.** Biochar with a little citric acid (2 mmol per kg of soil) held the metals best. High doses (the abstract says "> 5─20 mmol/kg") released them | The abstract gives no soil pH, no cause for the switch, no exact switching dose and no model. The soil was not described as holding tire particles |
+| [Schwab and others 2004](https://ascelibrary.com/doi/10.1061/%28ASCE%290733-9372%282004%29130%3A10%281180%29) [abstract] | Zinc and citrate (0–10 mM) on two soils, no biochar | Lab tests plus an adsorption model | Zinc uptake **rose** up to 2 mM citrate in both soils. Above that it fell in the pH 5.8 soil but kept rising in the pH 4.8 soil. The authors credit a zinc–citrate complex sticking to the soil | No biochar, no tire zinc |
 | [Uchimiya 2014](https://doi.org/10.1021/sc5002269) [abstract] | Cadmium, citrate and pecan-shell biochar | Lab tests | A little citrate **increased** cadmium uptake on 300–500 °C biochar; more citrate reduced it. On 700 °C biochar at pH 3–7, citrate made no difference | Suggests held citrate offers new sites for cadmium, a possible three-way complex. Zinc not tested |
 | [Liu and others 2025](https://doi.org/10.1016/j.watres.2025.123652) [abstract] | Removing nickel–citrate from water with biochar | Lab tests plus DFT | Biochar broke the nickel–citrate apart, then held the nickel | A different metal, and a chemical breakdown instead of a simple swap |
 | [Sutton and others 2017](https://doi.org/10.1002/slct.201602011) [abstract] | Citrate with zinc ions and tiny zinc oxide clusters | DFT with SMD implicit water | Citrate grips zinc ions through several acid groups, but holds zinc oxide clusters weakly | The abstract covers bonding and infrared spectra. It gives no binding energy checked against experiment |
@@ -43,6 +45,8 @@ Each paper below is marked **[full text]**, **[part]** or **[abstract]** for how
 
 Also relevant:
 
+- [Islam and others 2022, second paper](https://doi.org/10.1080/09593330.2021.1883743) [abstract, read in a [library record](https://katalog.dhi-paris.fr/vufind/Record/NLM320738205/Description)]: the same dose switch with tartaric acid. Oxalic acid released the metals at every dose tested.
+- [Wu, Islam and others 2025](https://ouci.dntb.gov.ua/works/4LYaovEV) **[title only]**: "Impact of citric acid on cadmium immobilization in soil amended with biochar". We could not open its abstract, so we draw nothing from it.
 - [Bertoli and others 2015](https://www.sciencedirect.com/science/article/abs/pii/S0020169314006495) [abstract] computed zinc–citrate structures and energies.
 - [Northover and others 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9042811/) [full text] **measured** zinc–citrate at five salt levels: log K = 6.58 with no added salt.
 - [Alozie and others 2018](https://doi.org/10.1016/j.scitotenv.2018.02.319) [abstract]: with 0.01 M organic acids, biochar did not re-capture positively charged metals from soil.
@@ -59,16 +63,18 @@ Also relevant:
 | Strength of zinc–citrate binding | **Already done** | Measured many times; also computed |
 | Zinc on biochar-type groups, by modeling | **Already done** | Zhao 2020, Qiao 2021. Checking such energies against measurement is still rare in what we read |
 | Zinc released from tire particles in soil | **Already done** | Smolders and Degryse 2002 |
-| Citrate pulling zinc off biochar, in the lab | **Partly done** | Done with citric acid (Qian 2019). We did not find it with citrate at a fixed soil-like pH |
-| Citrate pulling zinc off biochar, by modeling | **No study found** | |
+| Citrate pulling zinc off biochar, in the lab | **Partly done** | Done with citric acid on biochar alone (Qian 2019) and in soil with biochar (Islam 2022). We did not find it with citrate at a fixed soil-like pH |
+| Low against high citric acid, for zinc in soil with biochar | **Already done** | Islam 2022: low dose holds zinc, high dose releases it |
+| **Why** the dose effect switches: the acid or the citrate itself | **Partly done** | Schwab 2004 gives a cause for soil without biochar. We found no study that separates the two with biochar |
+| Citrate pulling zinc off biochar, by modeling | **No study found** | The nearest is a zinc–citrate model for soil without biochar (Schwab 2004) |
 | Water, citrate and biochar groups ranked for zinc with one method | **No study found** | But measured values already give the order for our stand-in molecules (section d) |
-| Biochar–zinc–citrate three-way complex | **No study found for zinc** | Indirect signs for cadmium (Uchimiya 2014) |
+| Biochar–zinc–citrate three-way complex | **No study found for zinc** | Indirect signs for cadmium (Uchimiya 2014). Islam 2022's low-dose result could also fit one, but its abstract does not say so |
 | Citrate acting on zinc from tire **wear particles** | **No study found** | Related work exists on tire ash, and on citrate with zinc oxide |
-| Tire zinc, citrate and biochar together | **No study found** | |
+| Tire zinc, citrate and biochar together | **No study found** | Islam 2022 has the citric acid and biochar, but its abstract mentions no tire particles |
 
 **A claim to correct.** The plan document says no published study appears to have calculated how citrate pulls zinc out of the forms found in tire rubber. Sutton 2017 did model citrate on zinc oxide, a form used in rubber. The safer wording is: "we found no study that calculated the energy of citrate removing zinc from tire rubber."
 
-**"No study found" does not prove it is new.** We searched titles and abstracts, mostly in English, on one day. We did not have Web of Science, Scopus, SciFinder or theses databases. Springer pages were down, and several papers were behind paywalls. A paper titled [Cadmium, lead, and zinc immobilization in soil using rice husk biochar in the presence of citric acid (2021)](https://doi.org/10.1007/s13762-021-03185-6) is close to our topic, and **we could not open even its abstract**. It should be read before anyone claims novelty.
+**"No study found" does not prove it is new.** We searched titles and abstracts, mostly in English, on one day. We did not have Web of Science, Scopus, SciFinder or theses databases. Several papers were behind paywalls. **Islam 2022 is the closest paper to our project, and we have read only its abstract.** Its full text may report pH, a cause or a model, any of which could change this table. It should be read before anyone claims novelty.
 
 <details><summary>Databases and search terms used</summary>
 
@@ -97,6 +103,8 @@ Also relevant:
 
 **General web search:** 18 searches combining zinc, biochar, citrate, tire wear, root exudates, ternary, DFT, stability constants, 12-6-4, TIP3P, SPC/E, OPC and "chemical accuracy".
 
+**Added 27 December:** 9 web searches on low against high citric acid with biochar, biochar with organic acids in soil, and speciation or surface-binding models of zinc with citrate, including searches for the papers above by title.
+
 </details>
 
 ## d. Can we do it with our computers and methods?
@@ -115,18 +123,19 @@ Also relevant:
 
 So citrate is the strongest of these at equal concentrations. In real soil, the amount of each partner, the pH and competing calcium also decide the outcome. Real biochar is also not the same as a benzoate molecule.
 
-**Speciation modeling with measured constants: yes.** Free programs (PHREEQC, Visual MINTEQ) run this on a laptop. The one uncertain input is a set of zinc–biochar constants, because we read only the abstract of Alam 2018.
+**Speciation modeling with measured constants: yes.** Free programs (PHREEQC, Visual MINTEQ) run this on a laptop. The one uncertain input is a set of zinc–biochar constants, because we read only the abstract of Alam 2018. If the model includes a three-way complex, that needs one more constant, and we found no measured value for it.
 
 ## e. Verdict: change the focus
 
 Our opinion: do not stop, and do not carry on with computed binding energies as the main result.
 
-1. **Recommended question.** *At soil-like pH (5 to 7), how much citrate does it take to move zinc from biochar into water, and which unknown matters most?*
-   - Uses measured constants in a speciation model, with the uncertainty carried through.
-   - It can be tested against data we did not produce, such as the 1 mM citric acid result in Qian 2019.
-   - It answers the open point in that study: is it the acid or the citrate?
-   - Tire zinc enters as the source. Its release rate would come from published soil data.
-   - Calcium would need to be included, because it competes for both citrate and biochar.
+1. **Recommended question (revised 27 December).** *At a fixed soil-like pH (5 to 7), can citrate itself, without the acid, explain why a little helps biochar hold zinc and a lot releases it? At what citrate level does it switch, and which unknown matters most?*
+   - **Why we changed it.** The first version asked only how much citrate moves zinc off biochar. Islam 2022 already showed in the lab that the dose matters and that the effect reverses, so "more citrate releases zinc" is no longer a new finding.
+   - **What is still open, as far as we found:** the cause, the switching level at a known pH, and any model of it with biochar.
+   - **How to test it.** Compare two versions of a speciation model built on measured constants. In version A, citrate only pulls zinc into water, so more citrate can only release more zinc at a fixed pH. In version B, a zinc–citrate complex can also stick to the biochar. If only B gives the switch, that points to the three-way complex, though it would not prove it.
+   - **What to compare with:** the low and high pattern in Islam 2022, the 1 mM result in Qian 2019 and the pH 5.8 result in Schwab 2004. None of these is our own data.
+   - **Limits.** The three-way constant is unknown, so we would try a range and report it as an assumption, not fit it and call that a success. Islam's doses are per kg of soil, not per litre of water, so they cannot be compared directly with ours until we know the soil's water content. Soil itself also holds zinc and citrate, and microbes eat citrate, which a simple model leaves out.
+   - Tire zinc enters as the source, with its release rate from published soil data. Calcium must be included, because it competes for both citrate and biochar.
 2. **Backup question.** *How far off are common computer models when zinc swaps between partners with known measured values?*
    - Turns our failed models into the finding, using benzoate, phthalate and citrate as tests.
    - It is less new: Gutten and Rulíšek 2013 and Jafari 2024 (below) already did close versions. It also needs more modeling.
@@ -244,6 +253,6 @@ The limit was set from sections b to d. Measured zinc–acetate is −2.16. The 
 
 # The one next step
 
-Approve the change of focus to recommended question 1. The first task would then be a short check, before any modeling, that usable zinc–biochar binding constants can be taken from Alam 2018 or a similar paper. If they cannot, we would come back to this choice.
+Approve the change of focus to the revised question 1. The first task would then be a short reading check, before any modeling: can usable zinc–biochar binding constants be taken from Alam 2018 or a similar paper, and does the full text of Islam 2022 already answer our question? A library or the authors may be able to supply that text. If either check goes badly, we would come back to this choice.
 
 **Nothing further will start until Abhinav says OK.**
