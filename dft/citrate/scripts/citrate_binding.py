@@ -4,9 +4,12 @@ Forces, water box, pressure control, precision and MBAR are those of the acetate
 Only the steering differs, because citrate can hold zinc with up to seven oxygens:
   r   distance from zinc to citrate's middle carbon (C3)
   n   smooth count of water oxygens on zinc (same function as for acetate)
+  o   distance from zinc to citrate's alcohol oxygen (O7)
 Bound windows let r move freely below 7 A and lower n from six waters to two. As waters leave, citrate oxygens take their
-place and as they return the grip lets go, so windows that swap places try different grips. Which oxygens bind is never
-steered. The other windows pull the ion pair apart to 15 A with six waters on zinc.
+place and as they return the grip lets go, so windows that swap places try different grips. A side branch of windows puts
+the alcohol on and off zinc (o from 4.1 to 2.1 A) at three waters: the first test never tried the alcohol, which holds zinc in the
+crystals. Other windows pull the ion pair apart to 14 A with six waters on zinc. All steering is removed exactly by MBAR,
+so none of it favours a grip in the result.
 Every bound form counts, as in the measured constant (R below). dG = -RT ln K at 1 M.
   python citrate_binding.py --water tip3p --repeat 1 --ns 2 --platform OpenCL --processes 8        (resumes)
   python citrate_binding.py --water tip3p --repeat 1 --analyse
@@ -33,19 +36,31 @@ START = 8.                                  # A, where the free pair is prepared
 
 
 def windows():
-    """Rows r0, kr, n0, kn, kwall: U = kr/2 (r - r0)^2 + kn/2 (n - n0)^2 + kwall/2 max(0, r - WALL)^2."""
-    w = [(0., 0., n, 150., KWALL) for n in np.arange(1.95, 5.86, .11)]
-    w += [(r, 15., 5.8, 150., 0.) for r in np.arange(5.6, 7.8, .35)]
-    w += [(r, 4., 5.8, 0., 0.) for r in np.arange(8.2, 15.1, .68)]
+    """Rows r0, kr, n0, kn, kwall, o0, ko: U = kr/2 (r-r0)^2 + kn/2 (n-n0)^2 + kwall/2 max(0, r-WALL)^2 + ko/2 (o-o0)^2."""
+    stiff = (2.6, 4.98, 5.06, 5.42, 5.49, 5.55, 5.6, 5.66)      # where a water comes or goes, neighbours met too rarely
+    n = sorted([*(v for v in np.arange(2.17, 5.86, .11) if not 5.44 < v < 5.6), *stiff])
+    w = [(0., 0., v, 400. if v in stiff else 150., KWALL, 0., 0.) for v in n]
+    w += [(r, 15., 5.8, 150., 0., 0., 0.) for r in np.arange(5.6, 7.8, .35)]
+    w += [(r, 4., 5.8, 0., 0., 0., 0.) for r in np.arange(8.2, 14.4, .68)]
+    d = sorted([*((v, 60.) for v in np.linspace(4.1, 2.1, 12)), (2.74, 150.)], reverse=True)
+    w += [(0., 0., 2.9, 100., KWALL, v, k) for v, k in d]
     return np.array(w)
 
 
+def links():
+    """Pairs of windows that swap: the main path in order, and the alcohol branch joined to it at three waters."""
+    w = windows()
+    m = next(i for i, v in enumerate(w) if v[6] > 0)
+    join = int(np.argmin(abs(w[:m, 2] - 2.83) + 9 * (w[:m, 1] > 0)))
+    return [(i, i + 1) for i in range(m - 1)] + [(join, m)] + [(i, i + 1) for i in range(m, len(w) - 1)]
+
+
 def bias_energy(w, x):
-    """In units of RT. w: windows (nw, 5), x: samples (ns, 2)."""
+    """In units of RT. w: windows (nw, 7), x: samples (ns, 3)."""
     w, x = np.atleast_2d(w), np.atleast_2d(x)
-    r, n = x[None, :, 0], x[None, :, 1]
+    r, n, o = x[None, :, 0], x[None, :, 1], x[None, :, 2]
     return (.5 * w[:, 1, None] * (r - w[:, 0, None])**2 + .5 * w[:, 3, None] * (n - w[:, 2, None])**2
-            + .5 * w[:, 4, None] * np.maximum(0, r - WALL)**2) / RT
+            + .5 * w[:, 4, None] * np.maximum(0, r - WALL)**2 + .5 * w[:, 6, None] * (o - w[:, 5, None])**2) / RT
 
 
 def build(folder, platform='CPU', precision='single', threads=1):
@@ -86,10 +101,13 @@ def build(folder, platform='CPU', precision='single', threads=1):
     dist = mm.CustomBondForce('r')
     dist.addBond(zn, cit['C3'])
     dist.setUsesPeriodicBoundaryConditions(True)
-    bias = mm.CustomCVForce(f'0.5*kr*(r-r0)^2 + 0.5*kn*(n-n0)^2 + 0.5*kw*max(0, r-{WALL / 10})^2')
-    bias.addCollectiveVariable('r', dist)
-    bias.addCollectiveVariable('n', count)
-    for name in ('kr', 'r0', 'kn', 'n0', 'kw'):
+    alc = mm.CustomBondForce('r')
+    alc.addBond(zn, cit['O7'])
+    alc.setUsesPeriodicBoundaryConditions(True)
+    bias = mm.CustomCVForce(f'0.5*kr*(r-r0)^2 + 0.5*kn*(n-n0)^2 + 0.5*kw*max(0, r-{WALL / 10})^2 + 0.5*ko*(o-o0)^2')
+    for name, cv in (('r', dist), ('n', count), ('o', alc)):
+        bias.addCollectiveVariable(name, cv)
+    for name in ('kr', 'r0', 'kn', 'n0', 'kw', 'ko', 'o0'):
         bias.addGlobalParameter(name, 0.)
     system.addForce(bias)
     system.addForce(mm.MonteCarloBarostat(1.01325, T, 50))
@@ -102,7 +120,8 @@ def build(folder, platform='CPU', precision='single', threads=1):
 
 
 def set_window(ctx, w):
-    for name, v in zip(('r0', 'kr', 'n0', 'kn', 'kw'), (w[0] / 10, w[1] * KJ * 100, w[2], w[3] * KJ, w[4] * KJ * 100)):
+    for name, v in zip(('r0', 'kr', 'n0', 'kn', 'kw', 'o0', 'ko'),
+                       (w[0] / 10, w[1] * KJ * 100, w[2], w[3] * KJ, w[4] * KJ * 100, w[5] / 10, w[6] * KJ * 100)):
         ctx.setParameter(name, v)
 
 
@@ -123,7 +142,7 @@ def prepare(job):
     """Free ion pair with six waters, settled box, then 0.2 ns at START so that each repeat meets citrate from its own side."""
     seed, = job
     sim = SIM[0]
-    set_window(sim.context, (START, 10., 5.8, 150., 0.))
+    set_window(sim.context, (START, 10., 5.8, 150., 0., 0., 0.))
     sim.minimizeEnergy(maxIterations=2000)
     sim.context.setVelocitiesToTemperature(T, seed)
     A.settle(sim)
@@ -151,8 +170,8 @@ def sample(job):
     d, g, v = [], [], []
     for _ in range(SAMPLES):
         sim.step(SWEEP // SAMPLES)
-        r, n = bias.getCollectiveVariableValues(sim.context)
-        d.append((r * 10, n))
+        r, n, o = bias.getCollectiveVariableValues(sim.context)
+        d.append((r * 10, n, o * 10))
         g.append(grip(sim.context, where))
         v.append(sim.context.getState().getPeriodicBoxVolume()._value)
     return d, g, v, A.snap(sim.context)
@@ -168,6 +187,9 @@ def run(water, repeat, ns, processes, platform, precision, tag=''):
         seeds.put(int(x))
     st, step = out / 'states.npz', SWEEP * .004e-3
     nb = next(i for i, v in enumerate(w) if v[1] > 0)           # first window outside the bound set
+    pairs = links()
+    m1 = next(j for i, j in pairs if j != i + 1)                # first window of the alcohol branch
+    join = next(i for i, j in pairs if j != i + 1)
     with mp.Pool(processes, start_worker, (folder, seeds, platform, precision)) as pool:
         if st.exists():
             z = np.load(st)
@@ -180,32 +202,36 @@ def run(water, repeat, ns, processes, platform, precision, tag=''):
         else:
             # two independent approaches per repeat: odd and even bound windows start from different pulls
             free = pool.map(prepare, [(int(s),) for s in rng.integers(1, 2**31 - 1, 2)], chunksize=1)
-            jobs = [(range(nb, len(w)), free[0], 1)] + [(range(nb - 1, -1, -1), f, int(s)) for f, s in zip(free, rng.integers(1, 2**31 - 1, 2))]
+            jobs = [(range(nb, m1), free[0], 1)] + [(range(nb - 1, -1, -1), f, int(s)) for f, s in zip(free, rng.integers(1, 2**31 - 1, 2))]
             far, a, b = pool.map(pull, jobs, chunksize=1)
             a, b = dict(a), dict(b)
-            cfg = [(a if i % 2 else b)[i] for i in range(nb)] + [c for _, c in far]
+            c, d = pool.map(pull, [(range(m1, len(w)), s[join], int(k)) for s, k in zip((a, b), rng.integers(1, 2**31 - 1, 2))], chunksize=1)
+            c, d = dict(c), dict(d)
+            cfg = [(a if i % 2 else b)[i] for i in range(nb)] + [v for _, v in far] + [(c if i % 2 else d)[i] for i in range(m1, len(w))]
             h = A.hole(folder, [c[0] for c in cfg], [c[2] for c in cfg])
             print(f'{out.name} starting shapes: largest hole {h.max():.3f} nm', flush=True)
             if h.max() > A.MAX_HOLE:
                 raise SystemExit('STOPPED: a starting box has a bubble')
             cv, gr, vol, walks = [], [], [], []
-            swaps, tries, walker = np.zeros(len(w) - 1, int), np.zeros(len(w) - 1, int), list(range(len(w)))
+            swaps, tries, walker = np.zeros(len(pairs), int), np.zeros(len(pairs), int), list(range(len(w)))
         m = sum(c.shape[1] for c in cv)
         m0, t0 = m, time.time()
         while m * step < ns - 1e-9:
             res = pool.map(sample, [(i, cfg[i]) for i in range(len(w))], chunksize=1)
-            cv.append(np.array([r[0] for r in res], 'f4')[:, None])          # window, sweep, sample, (r, n)
+            cv.append(np.array([r[0] for r in res], 'f4')[:, None])          # window, sweep, sample, (r, n, o)
             gr.append(np.array([r[1] for r in res], 'f4')[:, None])
             vol.append(np.array([r[2] for r in res], 'f4')[:, None])
             walks.append(np.array(walker, 'i2')[:, None])
             cfg = [r[3] for r in res]
             u = bias_energy(w, [r[0][-1] for r in res])
-            for i in range(m % 2, len(w) - 1, 2):
-                tries[i] += 1
-                if math.log(rng.random()) < u[i, i] + u[i + 1, i + 1] - u[i, i + 1] - u[i + 1, i]:
-                    cfg[i], cfg[i + 1] = cfg[i + 1], cfg[i]
-                    walker[i], walker[i + 1] = walker[i + 1], walker[i]
-                    swaps[i] += 1
+            at = list(range(len(w)))                                        # which sampled shape sits in each window
+            for k in [*range(m % 2, len(pairs), 2), *range(1 - m % 2, len(pairs), 2)]:
+                i, j = pairs[k]
+                tries[k] += 1
+                if math.log(rng.random()) < u[i, at[i]] + u[j, at[j]] - u[i, at[j]] - u[j, at[i]]:
+                    at[i], at[j] = at[j], at[i]
+                    swaps[k] += 1
+            cfg, walker = [cfg[k] for k in at], [walker[k] for k in at]
             m += 1
             if m % 25 == 0 or m * step >= ns - 1e-9:                        # every 50 ps
                 cv, gr, vol, walks = ([np.concatenate(k, 1)] for k in (cv, gr, vol, walks))
@@ -223,11 +249,11 @@ def run(water, repeat, ns, processes, platform, precision, tag=''):
 
 
 def mbar(cv):
-    """Unbiased weight of every sample. cv: (windows, samples, 2)."""
+    """Unbiased weight of every sample. cv: (windows, samples, 3)."""
     from scipy.optimize import minimize
     from scipy.special import logsumexp
     N = np.full(len(cv), cv.shape[1], float)
-    x = cv.reshape(-1, 2).astype(float)
+    x = cv.reshape(-1, 3).astype(float)
     u = bias_energy(windows(), x)
     logn = np.log(N)
 
@@ -251,11 +277,11 @@ def shell(eps, L, lo, hi, zz=6.):
     return np.trapezoid(4 * np.pi * g**2 * np.exp(332.0637 * zz / eps / RT * (1 / g + 2 * np.pi / 3 * g**2 / L**3)), g)
 
 
-def free_energy(cv, eps, L, R=8., plateau=(11., 14.5)):
+def free_energy(cv, eps, L, R=8., plateau=(10.5, 14.)):
     x, p = mbar(cv)
     r = x[:, 0]
     far = p[(r > plateau[0]) & (r < plateau[1])].sum() / shell(eps, L, *plateau)
-    edges = np.arange(2.4, 15.61, .1)
+    edges = np.arange(2.4, 14.81, .1)
     mid = (edges[1:] + edges[:-1]) / 2
     h = np.histogram(r, edges, weights=p)[0] / .1
     w = -RT * np.log(np.maximum(h, 1e-300) / (4 * np.pi * mid**2) / far)
@@ -288,7 +314,7 @@ def analyse(water, repeat, skip=.2, blocks=4, tag=''):
     a, eps, L = int(skip * n), A.EPS[water], float(z['volume'][:, int(skip * n):].mean())**(1 / 3) * 10
 
     def part(i, j):
-        return cv[:, i:j].reshape(len(cv), -1, 2)
+        return cv[:, i:j].reshape(len(cv), -1, 3)
     full, x, p = free_energy(part(a, n), eps, L)
     cut = np.linspace(a, n, blocks + 1).astype(int)
     b = [free_energy(part(i, j), eps, L)[0]['dG'] for i, j in zip(cut[:-1], cut[1:])]
@@ -297,7 +323,7 @@ def analyse(water, repeat, skip=.2, blocks=4, tag=''):
     full.update(water=water, repeat=repeat, ns_per_window=n * SWEEP * .004e-3, blocks=b, standard_error=float(np.std(b, ddof=1) / blocks**.5),
                 box_side=L, grips=shapes(g, p, x),
                 by_cutoff={str(R): free_energy(part(a, n), eps, L, R)[0]['dG'] for R in (6., 7., 9.)},
-                by_plateau={f'{q[0]}-{q[1]}': free_energy(part(a, n), eps, L, plateau=q)[0]['dG'] for q in ((9.5, 11.5), (11.5, 13.), (13., 14.8))},
+                by_plateau={f'{q[0]}-{q[1]}': free_energy(part(a, n), eps, L, plateau=q)[0]['dG'] for q in ((9.5, 11.), (11., 12.5), (12.5, 14.))},
                 swap_rates=(z['swaps'] / np.maximum(z['tries'], 1)).round(2).tolist(), weight_by_window=low.sum(1).round(5).tolist())
     (ROOT / 'results').mkdir(exist_ok=True)
     (ROOT / f'results/{water}_{repeat}{tag}.json').write_text(json.dumps(full) + '\n')

@@ -35,7 +35,7 @@ def main():
     p.add_argument('--alone', action='store_true')
     p.add_argument('--charges', type=Path, default=ROOT / 'inputs/citrate_charges.json')
     p.add_argument('--out', type=Path)
-    p.add_argument('--buffer', type=float, default=17., help='A of water around the solute')
+    p.add_argument('--buffer', type=float, default=13.5, help='A of water around the solute')
     args = p.parse_args()
     q = json.loads(args.charges.read_text())
     out = args.out or ROOT / 'inputs' / args.water

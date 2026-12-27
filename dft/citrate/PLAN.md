@@ -74,3 +74,13 @@ results**, so passing here with the two others is weaker evidence than passing w
 | Total | 648 ns | about 22 h, plus about 1 h for the test and the checks |
 
 To be updated after the short test. If the total passes 24 h, the project owner is asked first.
+
+## Changes after the plan (target, limits and water types unchanged)
+
+Made 2026-12-26 after short TIP3P tests of 0.10 to 0.25 ns per window, before the full runs. They change only how the simulation is steered, and MBAR removes all steering.
+
+- **Alcohol grip added:** in the first test citrate never held zinc through its alcohol oxygen, as it does in crystals. Thirteen extra windows bring that oxygen on and off zinc (4.1 to 2.1 Å) at three waters. A first version steered a smooth count, which gives no force at a distance and did nothing; it now steers the distance.
+- **Smaller box:** about 2,100 waters, side 4.0 nm, pulling to 14.3 Å instead of 15. The attraction left at 10.5 to 14 Å is corrected as before, now including the small effect of the box repeating itself. Reason: time.
+- **Finer steps** where a water joins or leaves zinc, because neighbouring windows there almost never swapped. Windows: 70 in total.
+- **Test results (TIP3P):** 0.25 ns per window, box volume 0.50% below expected, largest hole 0.38 nm. Energies on the processor and in double precision differ from the graphics chip by at most 0.018 kcal/mol; bound minus far 0.0007 on average, 0.009 in the worst window (`results/check_tip3p_energy.json`). The test gave −11.0 ± 0.6; it is far too short to count and is not used.
+- **Time:** 1,080 ns/day, so about 10 h per water type.
