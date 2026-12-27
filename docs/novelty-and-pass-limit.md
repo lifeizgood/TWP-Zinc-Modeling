@@ -103,7 +103,7 @@ Also relevant:
 
 **General web search:** 18 searches combining zinc, biochar, citrate, tire wear, root exudates, ternary, DFT, stability constants, 12-6-4, TIP3P, SPC/E, OPC and "chemical accuracy".
 
-**Added 27 December:** 9 web searches on low against high citric acid with biochar, biochar with organic acids in soil, and speciation or surface-binding models of zinc with citrate, including searches for the papers above by title.
+**Added 27 December:** 8 web searches on low against high citric acid with biochar, biochar with organic acids in soil, and speciation or surface-binding models of zinc with citrate, including searches for the papers above by title.
 
 </details>
 
