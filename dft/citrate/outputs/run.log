@@ -585,3 +585,296 @@ spce box check, spce_1 2.00 ns: volume -0.13% from expected (windows -0.35 to +0
   0.0
  ]
 }
+settled after 0.4 ns: volume by 0.1 ns [63.46 63.78 63.8 ]
+settled after 0.4 ns: volume by 0.1 ns [63.43 63.7  63.72]
+tip3p_2 starting shapes: largest hole 0.388 nm
+08:00 tip3p_2 0.050 ns per window, 290 ns/day total
+08:17 tip3p_2 0.100 ns per window, 291 ns/day total
+08:34 tip3p_2 0.150 ns per window, 291 ns/day total
+08:51 tip3p_2 0.200 ns per window, 292 ns/day total
+09:09 tip3p_2 0.250 ns per window, 292 ns/day total
+tip3p box check, tip3p_2 0.25 ns: volume -0.50% from expected (windows -0.70 to -0.30%), largest hole 0.388 nm
+09:23 tip3p_2 0.300 ns per window, 301 ns/day total
+09:27 tip3p_2 0.350 ns per window, 337 ns/day total
+09:31 tip3p_2 0.400 ns per window, 370 ns/day total
+09:35 tip3p_2 0.450 ns per window, 401 ns/day total
+09:40 tip3p_2 0.500 ns per window, 429 ns/day total
+tip3p box check, tip3p_2 0.50 ns: volume -0.49% from expected (windows -0.68 to -0.28%), largest hole 0.395 nm
+09:44 tip3p_2 0.550 ns per window, 455 ns/day total
+09:48 tip3p_2 0.600 ns per window, 480 ns/day total
+09:53 tip3p_2 0.650 ns per window, 503 ns/day total
+09:57 tip3p_2 0.700 ns per window, 524 ns/day total
+10:01 tip3p_2 0.750 ns per window, 544 ns/day total
+tip3p box check, tip3p_2 0.75 ns: volume -0.50% from expected (windows -0.70 to -0.29%), largest hole 0.380 nm
+10:06 tip3p_2 0.800 ns per window, 562 ns/day total
+10:10 tip3p_2 0.850 ns per window, 580 ns/day total
+10:14 tip3p_2 0.900 ns per window, 597 ns/day total
+10:19 tip3p_2 0.950 ns per window, 613 ns/day total
+10:23 tip3p_2 1.000 ns per window, 628 ns/day total
+tip3p box check, tip3p_2 1.00 ns: volume -0.49% from expected (windows -0.67 to -0.33%), largest hole 0.393 nm
+10:27 tip3p_2 1.050 ns per window, 642 ns/day total
+10:31 tip3p_2 1.100 ns per window, 655 ns/day total
+10:36 tip3p_2 1.150 ns per window, 668 ns/day total
+10:40 tip3p_2 1.200 ns per window, 681 ns/day total
+10:44 tip3p_2 1.250 ns per window, 692 ns/day total
+tip3p box check, tip3p_2 1.25 ns: volume -0.50% from expected (windows -0.80 to -0.30%), largest hole 0.382 nm
+10:49 tip3p_2 1.300 ns per window, 703 ns/day total
+10:53 tip3p_2 1.350 ns per window, 714 ns/day total
+10:57 tip3p_2 1.400 ns per window, 724 ns/day total
+11:02 tip3p_2 1.450 ns per window, 733 ns/day total
+11:06 tip3p_2 1.500 ns per window, 743 ns/day total
+tip3p box check, tip3p_2 1.50 ns: volume -0.50% from expected (windows -0.73 to -0.29%), largest hole 0.392 nm
+11:10 tip3p_2 1.550 ns per window, 751 ns/day total
+11:15 tip3p_2 1.600 ns per window, 760 ns/day total
+11:19 tip3p_2 1.650 ns per window, 768 ns/day total
+11:23 tip3p_2 1.700 ns per window, 776 ns/day total
+11:27 tip3p_2 1.750 ns per window, 784 ns/day total
+tip3p box check, tip3p_2 1.75 ns: volume -0.50% from expected (windows -0.70 to -0.32%), largest hole 0.405 nm
+11:32 tip3p_2 1.800 ns per window, 791 ns/day total
+11:36 tip3p_2 1.850 ns per window, 798 ns/day total
+11:40 tip3p_2 1.900 ns per window, 805 ns/day total
+11:44 tip3p_2 1.950 ns per window, 812 ns/day total
+11:49 tip3p_2 2.000 ns per window, 818 ns/day total
+tip3p box check, tip3p_2 2.00 ns: volume -0.50% from expected (windows -0.65 to -0.29%), largest hole 0.381 nm
+{
+ "dG": -12.502212079932532,
+ "waters_share": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  4e-05,
+  0.00038,
+  1e-05,
+  1e-05,
+  2e-05,
+  6e-05,
+  0.00021,
+  0.00089,
+  0.00623,
+  0.0935,
+  0.70197,
+  0.19659,
+  2e-05,
+  1e-05,
+  1e-05,
+  1e-05,
+  1e-05,
+  1e-05,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "water": "tip3p",
+ "repeat": 2,
+ "ns_per_window": 2.0,
+ "blocks": [
+  -10.233241095654177,
+  -13.605386535191059,
+  -13.381665133831746,
+  -12.943700413966331
+ ],
+ "standard_error": 0.7814279316055974,
+ "box_side": 39.95186977215297,
+ "grips": {
+  "alcohol 0, middle acid 2, end acids 00": 0.7886,
+  "alcohol 0, middle acid 0, end acids 10": 0.1096,
+  "alcohol 0, middle acid 0, end acids 20": 0.0985,
+  "alcohol 0, middle acid 1, end acids 00": 0.0029,
+  "alcohol 0, middle acid 1, end acids 10": 0.0003,
+  "alcohol 0, middle acid 2, end acids 10": 0.0001,
+  "alcohol 0, middle acid 0, end acids 00": 0.0,
+  "alcohol 0, middle acid 1, end acids 20": 0.0,
+  "alcohol 0, middle acid 2, end acids 20": 0.0,
+  "alcohol 1, middle acid 1, end acids 10": 0.0,
+  "alcohol 1, middle acid 1, end acids 20": 0.0
+ },
+ "by_cutoff": {
+  "6.0": -12.502211646398917,
+  "7.0": -12.502212016680994,
+  "9.0": -12.50221210461678
+ },
+ "by_plateau": {
+  "9.5-11.0": -12.532645084930916,
+  "11.0-12.5": -12.496633436766901,
+  "12.5-14.0": -12.493919320519485
+ },
+ "swap_rates": [
+  0.22,
+  0.22,
+  0.16,
+  0.49,
+  0.05,
+  0.42,
+  0.62,
+  0.52,
+  0.18,
+  0.19,
+  0.2,
+  0.19,
+  0.16,
+  0.18,
+  0.23,
+  0.46,
+  0.64,
+  0.23,
+  0.16,
+  0.2,
+  0.21,
+  0.17,
+  0.22,
+  0.39,
+  0.45,
+  0.48,
+  0.23,
+  0.51,
+  0.0,
+  0.24,
+  0.2,
+  0.22,
+  0.42,
+  0.26,
+  0.29,
+  0.35,
+  0.31,
+  0.49,
+  0.28,
+  0.49,
+  0.29,
+  0.22,
+  0.2,
+  0.21,
+  0.24,
+  0.18,
+  0.26,
+  0.23,
+  0.21,
+  0.2,
+  0.21,
+  0.19,
+  0.21,
+  0.24,
+  0.2,
+  0.2,
+  0.28,
+  0.24,
+  0.25,
+  0.27,
+  0.21,
+  0.2,
+  0.19,
+  0.03,
+  0.5,
+  0.03,
+  0.33,
+  0.43,
+  0.51
+ ],
+ "weight_by_window": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  2e-05,
+  9e-05,
+  0.00013,
+  0.00014,
+  6e-05,
+  5e-05,
+  0.00021,
+  0.00182,
+  0.03435,
+  0.16575,
+  0.26013,
+  0.24726,
+  0.16537,
+  0.02935,
+  0.08561,
+  5e-05,
+  0.00954,
+  1e-05,
+  1e-05,
+  1e-05,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ]
+}
