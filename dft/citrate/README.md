@@ -81,6 +81,8 @@ the rule needed 10 in both. The model also favours the middle acid held by both 
 conclusion stays the same: not ready for biochar. Details and the recommended next step:
 [grip_check/README_LARGER.md](grip_check/README_LARGER.md). R2 and R3 wait for the project owner's decision.
 
+A test of whether adjusting four zinc–oxygen numbers could fix this [failed](correction/README.md).
+
 ## Files
 
 - `results/{tip3p,spce}_{1,2,3}.json`: each repeat. `summary.json`, `structure.json`: combined results and grips.

@@ -1,6 +1,6 @@
 # Proposal: correct Model 3's zinc–oxygen rules from quantum chemistry
 
-**Status: proposal, not approved. Nothing in it has been run.** Written 2026-12-28 (Pacific). It changes the method, so the project owner
+**Status: stopped. Step 1 was approved and run on 2026-12-28, and it failed: [result](correction/README.md). Steps 2 to 7 were not approved or started.** Written 2026-12-28 (Pacific). It changes the method, so the project owner
 decides. If approved, the limits below are fixed in a commit before the first calculation.
 
 **Why.** Model 3 rates citrate's crystal grip too poorly and favours the middle acid held by both oxygens too much
