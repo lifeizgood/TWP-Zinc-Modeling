@@ -10,6 +10,10 @@ Written 2026-12-26, updated 19:00 UTC. The cloud run was stopped at 18:58 UTC, j
 > OPC −5.8 against −2.16, not a pass. Model 4 (CPCM −15.4, COSMO −16.5) also fails, so the plan stops here with a recommendation. The log in `dft/acetate/models/README.md` is current;
 > the state, time and "continue Model 3" sections below describe the morning before the move and are out of date.
 
+> **Update, 2026-12-27:** at the project owner's request, zinc + citrate (R1) was run with Model 3 in TIP3P and SPC/E, which replaces
+> the rule "no citrate until acetate passes" below. Results and conclusion: [`dft/citrate/README.md`](dft/citrate/README.md).
+> Next step is the owner's decision; do not start biochar (R2, R3).
+
 > **One place only.** Do not continue Model 3 anywhere until the project owner says OK *and* the last
 > cloud commit is named "Final cloud state of model 3". Two copies running would give two different results.
 

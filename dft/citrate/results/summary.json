@@ -1,0 +1,88 @@
+[
+ {
+  "water": "tip3p",
+  "repeats": [
+   -9.31,
+   -12.5,
+   -10.87
+  ],
+  "repeat_errors": [
+   0.55,
+   0.78,
+   1.11
+  ],
+  "dG": -10.89,
+  "standard_error": 0.92,
+  "spread": 3.2,
+  "miss": -1.91,
+  "log10_factor": 1.4,
+  "factor": 25.0,
+  "too": "strong",
+  "passes": {
+   "2.0": true,
+   "3.0": true
+  },
+  "uncertainty_crosses": {
+   "2.0": true,
+   "3.0": false
+  },
+  "inside_published_range": false,
+  "miss_exceeds_uncertainty": true,
+  "grips": {
+   "alcohol 0, middle acid 2, end acids 00": 0.5688,
+   "alcohol 0, middle acid 0, end acids 20": 0.2543,
+   "alcohol 0, middle acid 0, end acids 10": 0.173,
+   "alcohol 0, middle acid 1, end acids 00": 0.0032,
+   "alcohol 0, middle acid 1, end acids 10": 0.0004,
+   "alcohol 0, middle acid 0, end acids 00": 0.0002,
+   "alcohol 0, middle acid 2, end acids 10": 0.0001,
+   "alcohol 0, middle acid 1, end acids 20": 0.0
+  },
+  "acetate": -4.57,
+  "acetate_miss": -2.41,
+  "stronger_than_acetate_by": 6.32
+ },
+ {
+  "water": "spce",
+  "repeats": [
+   -11.96,
+   -10.61,
+   -11.0
+  ],
+  "repeat_errors": [
+   1.55,
+   0.37,
+   0.27
+  ],
+  "dG": -11.19,
+  "standard_error": 0.4,
+  "spread": 1.35,
+  "miss": -2.21,
+  "log10_factor": 1.62,
+  "factor": 42.0,
+  "too": "strong",
+  "passes": {
+   "2.0": false,
+   "3.0": true
+  },
+  "uncertainty_crosses": {
+   "2.0": true,
+   "3.0": false
+  },
+  "inside_published_range": false,
+  "miss_exceeds_uncertainty": true,
+  "grips": {
+   "alcohol 0, middle acid 0, end acids 10": 0.7483,
+   "alcohol 0, middle acid 2, end acids 00": 0.133,
+   "alcohol 0, middle acid 0, end acids 20": 0.0877,
+   "alcohol 0, middle acid 1, end acids 00": 0.0303,
+   "alcohol 0, middle acid 0, end acids 00": 0.0005,
+   "alcohol 0, middle acid 1, end acids 10": 0.0,
+   "alcohol 0, middle acid 2, end acids 10": 0.0,
+   "alcohol 0, middle acid 1, end acids 20": 0.0
+  },
+  "acetate": -3.72,
+  "acetate_miss": -1.56,
+  "stronger_than_acetate_by": 7.47
+ }
+]
