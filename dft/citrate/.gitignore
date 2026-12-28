@@ -1,3 +1,5 @@
 outputs/*/snapshots/
 __pycache__/
 *_test/
+!mace_test/
+*.model
