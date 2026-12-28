@@ -36,7 +36,7 @@ estimate), although today's distances already match the crystal.
 
 ## Did the allowed range cause the failure? (looked at afterwards, not used for pass or fail)
 
-- Twice the range for both kinds of number: still fails in both water types.
+- A wider range (C4 up to 4 times higher, Rmin within 0.6 Å): still fails in both water types.
 - No limit on C4: it would pass, but only if zinc's extra attraction to acid oxygens is turned into a repulsion. In the rough estimate, acid
   oxygens then no longer settle near their present distance. That is not physically reasonable.
 - A separate search over a dense grid found the same best fit, and the energy formula matches OpenMM on six shapes to 0.0001 kcal/mol.
