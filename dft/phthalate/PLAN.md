@@ -67,6 +67,9 @@ Made 2026-12-28, 11:30 Pacific, before the counted runs. TIP3P, 0.1 ns per windo
 - **Two of 69 neighbouring pairs never swapped:** where the sixth water leaves zinc, and where the second acid group lands on zinc. Two windows on the main path and seven on the side branch were moved or
   stiffened there. Still 70 windows. MBAR removes all steering, so this does not favour a result. If those pairs still do not swap early in the TIP3P run, it is stopped and
   started again with better positions, without looking at its binding energy.
+- **That happened once.** The first TIP3P run was stopped at 0.15 ns per window (11:55 Pacific): the water step now swapped, but two pairs of the side branch swapped 0 to 1% of the time.
+  The 13 side-branch windows were spaced again. Its binding energy was not calculated. One pair at two to three waters on zinc (windows 4 and 5) also did not swap; it was left as in citrate,
+  because the short test put those shapes more than 30 kcal/mol above the best ones.
 - **What the test showed:** ΔG −2.8, which is far too short to count and is not used. Box volume 0.40% below expected, largest hole 0.38 nm. Graphics chip against processor and double precision: `results/check_tip3p_energy_test.json`.
 - **Time:** 1,000 ns/day, so about 3.5 h per water type, 7 h in total.
 

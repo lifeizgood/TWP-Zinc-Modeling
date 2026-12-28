@@ -31,8 +31,8 @@ _main_path = sorted(((*v[:2], next((b for a, b in _MOVED.items() if abs(a - v[2]
 
 
 def windows():
-    d = [(5.4, 60.), (5.18, 60.), (4.96, 60.), (4.74, 60.), (4.52, 60.), (4.3, 60.), (4.08, 60.), (3.88, 150.), (3.76, 250.),
-         (3.66, 250.), (3.56, 250.), (3.4, 100.), (3.1, 60.)]                # stiffer where the second acid group lands on zinc
+    d = [(4.9, 60.), (4.68, 60.), (4.46, 60.), (4.27, 60.), (4.08, 60.), (3.95, 150.), (3.84, 250.), (3.76, 250.), (3.71, 300.),
+         (3.66, 250.), (3.6, 250.), (3.5, 150.), (3.35, 100.)]              # closer and stiffer where the second acid group lands on zinc
     return np.array([*_main_path, *((0., 0., 3.9, 100., C.KWALL, v, k) for v, k in d)])
 
 
