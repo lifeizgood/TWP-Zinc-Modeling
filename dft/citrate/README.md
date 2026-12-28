@@ -73,11 +73,12 @@ The errors are about the same size and direction, so they partly cancel when the
 - OPC was left out after we saw it fail for acetate, so this is weaker evidence than three waters would be.
 - The acetate values this method gives also differ by more than 3 kcal/mol from a 2024 paper that used similar unfitted parameters. The cause is not known.
 
-## Recommended next step (not started)
+## Follow-up: quantum-chemistry check of the grip (2026-12-28)
 
-Use quantum chemistry to compare two shapes of the same size: zinc held by citrate's alcohol and two acid groups, and zinc held by
-acid groups only. That tests whether the 15 to 23 kcal/mol penalty is a fault of the model. If it is, longer runs would not fix it, and
-biochar, which has the same kinds of oxygen groups, could inherit the fault. R2 and R3 wait for the project owner's decision.
+Quantum chemistry was used to test whether the 15 to 23 kcal/mol penalty is a fault of the model. **The answer is unclear:** in TIP3P it
+moves the crystal grip down by about 25 kcal/mol, in SPC/E by nothing measurable. The energies above do not change, and the conclusion
+stays the same: not ready for biochar. Details and the recommended next step: [grip_check/README.md](grip_check/README.md).
+R2 and R3 wait for the project owner's decision.
 
 ## Files
 

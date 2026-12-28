@@ -12,6 +12,7 @@ Written 2026-12-26, updated 19:00 UTC. The cloud run was stopped at 18:58 UTC, j
 
 > **Update, 2026-12-27:** at the project owner's request, zinc + citrate (R1) was run with Model 3 in TIP3P and SPC/E, which replaces
 > the rule "no citrate until acetate passes" below. Results and conclusion: [`dft/citrate/README.md`](dft/citrate/README.md).
+> A quantum-chemistry check of how citrate holds zinc (2026-12-28) came out unclear: [`dft/citrate/grip_check/README.md`](dft/citrate/grip_check/README.md).
 > Next step is the owner's decision; do not start biochar (R2, R3).
 
 > **One place only.** Do not continue Model 3 anywhere until the project owner says OK *and* the last
