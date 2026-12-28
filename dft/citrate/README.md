@@ -64,7 +64,7 @@ kcal/mol. Each value is the mean of three repeats.
 The errors are about the same size and direction, so they partly cancel when the two are compared.
 
 **Numerical checks: pass.**
-- Boxes: volume within 0.5% (TIP3P) and 0.15% (SPC/E) of expected, largest hole 0.40 nm, no bubbles.
+- Boxes: volume within 0.5% (TIP3P) and 0.15% (SPC/E) of expected, largest hole at any check 0.42 nm, no bubbles.
 - Energies: 420 saved shapes per water type, processor and double precision against the graphics chip. Largest difference 0.026 kcal/mol; bound minus far under 0.001 on average, 0.005 in the worst window ([TIP3P](results/check_tip3p_energy_final.json), [SPC/E](results/check_spce_energy_final.json)).
 - Changing the distance that counts as bound (6 to 9 Å) changes nothing, and changing the region that counts as free changes each repeat by at most 0.12.
 
