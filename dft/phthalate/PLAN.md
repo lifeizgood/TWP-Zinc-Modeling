@@ -60,5 +60,15 @@ After this check, nothing more is run until the project owner says so.
 
 About 3.1 h per run at citrate's speed (1,080 ns/day, 70 windows), plus setup and checks: 6 to 8 h. To be updated after the short test.
 
+## Changes after the short test (target, limits and comparison unchanged)
+
+Made 2026-12-28, 11:30 Pacific, before the counted runs. TIP3P, 0.1 ns per window.
+
+- **Two of 69 neighbouring pairs never swapped:** where the sixth water leaves zinc, and where the second acid group lands on zinc. Two windows on the main path and seven on the side branch were moved or
+  stiffened there. Still 70 windows. MBAR removes all steering, so this does not favour a result. If those pairs still do not swap early in the TIP3P run, it is stopped and
+  started again with better positions, without looking at its binding energy.
+- **What the test showed:** ΔG −2.8, which is far too short to count and is not used. Box volume 0.40% below expected, largest hole 0.38 nm. Graphics chip against processor and double precision: `results/check_tip3p_energy_test.json`.
+- **Time:** 1,000 ns/day, so about 3.5 h per water type, 7 h in total.
+
 1. [minteq.v4.dat](https://github.com/usgs-coupled/phreeqc3/blob/master/database/minteq.v4.dat)
 2. [`../citrate/PLAN.md`](../citrate/PLAN.md)
