@@ -83,6 +83,8 @@ conclusion stays the same: not ready for biochar. Details and the recommended ne
 
 A test of whether adjusting four zinc–oxygen numbers could fix this [failed](correction/README.md).
 
+A ready-made machine-learned model, MACE-POLAR-1, [ranks the grips within our limit but is far too slow on this Mac](mace_test/README.md) for full simulations.
+
 ## Files
 
 - `results/{tip3p,spce}_{1,2,3}.json`: each repeat. `summary.json`, `structure.json`: combined results and grips.

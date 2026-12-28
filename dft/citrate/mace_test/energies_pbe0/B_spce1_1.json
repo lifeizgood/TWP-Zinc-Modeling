@@ -1,0 +1,1 @@
+{"shape": "B_spce1_1", "method": "pbe0-d3bj/def2-tzvp", "surroundings": false, "energy_hartree": -2995.280925360196, "converged": true, "homo_lumo_gap_ev": 0.55, "seconds": 132, "basis_functions": 739}

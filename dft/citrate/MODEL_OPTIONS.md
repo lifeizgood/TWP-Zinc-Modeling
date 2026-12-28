@@ -1,5 +1,7 @@
 # Which kind of model could replace Model 3?
 
+> **Update, later on 2026-12-28:** the test of option A was approved and run. [It passed on accuracy but is far too slow on this Mac](mace_test/README.md). The text below was written before the test.
+
 **Status: comparison for the project owner to decide on. No calculation was run, nothing was installed, and Model 3 is unchanged.**
 Written 2026-12-28 (Pacific).
 
