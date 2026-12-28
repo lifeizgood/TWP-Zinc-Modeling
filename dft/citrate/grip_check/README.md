@@ -1,5 +1,7 @@
 # Grip check: result
 
+> **Newer result:** [README_LARGER.md](README_LARGER.md) repeats this with 4 times as many shapes and replaces the numbers below.
+
 Finished 2026-12-28 (Pacific). Question, shapes and rule were fixed in [PLAN.md](PLAN.md) before any comparison and were not changed.
 
 **Verdict by the rule: unclear.** The two water types give opposite answers, so this check neither confirms nor clears a fault in how
@@ -54,13 +56,12 @@ Averages of the two methods. Model 3's penalty is against all its preferred grip
 - Water beyond the nearest six is fixed point charges.
 - This check gives no new binding energy. The zinc + citrate results do not change.
 
-## Recommended next step (not started)
+## Next step: done
 
-Repeat the same check with all 8 saved times of each run instead of 2 (24 shapes per grip and water type instead of 6), with PBE0 only.
-That should roughly halve the uncertainty and takes about 1.5 hours on the Mac. It would not remove the limit about unrelaxed shapes.
+The same check was repeated with 4 times as many shapes: [README_LARGER.md](README_LARGER.md).
 
 ## Files
 
-- `shapes/*.npz`: the 36 shapes. The `.xyz` files there are from an abandoned first attempt and are not used.
-- `energies_*/`: DFT energies. `summary.json`: corrections and verdict.
+- `shapes/*.npz`: the shapes; this check used those numbered 1 and 2. The `.xyz` files there are from an abandoned first attempt and are not used.
+- `energies_*/`: DFT energies (PBE0 also holds the later ones). `summary.json`: corrections and verdict.
 - `../scripts/grip_shapes.py`, `grip_dft.py`, `grip_compare.py`: the three steps.

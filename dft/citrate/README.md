@@ -75,10 +75,11 @@ The errors are about the same size and direction, so they partly cancel when the
 
 ## Follow-up: quantum-chemistry check of the grip (2026-12-28)
 
-Quantum chemistry was used to test whether the 15 to 23 kcal/mol penalty is a fault of the model. **The answer is unclear:** in TIP3P it
-moves the crystal grip down by about 25 kcal/mol, in SPC/E by nothing measurable. The energies above do not change, and the conclusion
-stays the same: not ready for biochar. Details and the recommended next step: [grip_check/README.md](grip_check/README.md).
-R2 and R3 wait for the project owner's decision.
+Quantum chemistry was used to test whether the 15 to 23 kcal/mol penalty is a fault of the model. **The answer is "unclear" by the rule
+fixed beforehand, but close to the limit for a fault.** With 142 shapes, it makes the crystal grip 23 kcal/mol better in TIP3P and 9.7 in SPC/E;
+the rule needed 10 in both. The model also favours the middle acid held by both oxygens too much. The energies above do not change, and the
+conclusion stays the same: not ready for biochar. Details and the recommended next step:
+[grip_check/README_LARGER.md](grip_check/README_LARGER.md). R2 and R3 wait for the project owner's decision.
 
 ## Files
 
