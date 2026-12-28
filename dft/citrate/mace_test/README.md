@@ -67,7 +67,7 @@ Three repeats take three times as long. A tenth of the length would still take y
 
 Use the model as a teacher instead of as the simulator: Model 3 keeps doing the fast work, and a learned correction around zinc is trained on
 MACE-POLAR-1 energies and forces, checked against our own DFT (option B in [MODEL_OPTIONS.md](../MODEL_OPTIONS.md)). One 37-atom shape takes this model about 1 s against about
-60 s of machine time for PBE0. The open problem is how to include the surrounding water. This needs its own plan and the project owner's approval; nothing has been started.
+60 s of machine time for PBE0. The open problem is how to include the surrounding water. The plan is in [TEACHER_PLAN.md](../TEACHER_PLAN.md) and waits for the project owner; nothing has been started.
 Biochar still waits.
 
 ## Files

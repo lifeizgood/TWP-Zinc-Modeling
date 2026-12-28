@@ -16,6 +16,7 @@ Written 2026-12-26, updated 19:00 UTC. The cloud run was stopped at 18:58 UTC, j
 > Correcting Model 3 with four fitted zinc–oxygen numbers was tested and failed: [`dft/citrate/correction/README.md`](dft/citrate/correction/README.md).
 > Options for replacing Model 3, for the owner to decide: [`dft/citrate/MODEL_OPTIONS.md`](dft/citrate/MODEL_OPTIONS.md).
 > MACE-POLAR-1 was tested on the 142 shapes: accuracy passes, but full simulations would take decades on this Mac: [`dft/citrate/mace_test/README.md`](dft/citrate/mace_test/README.md).
+> Plan for using it to teach Model 3 a zinc correction, nothing run, for the owner to decide: [`dft/citrate/TEACHER_PLAN.md`](dft/citrate/TEACHER_PLAN.md).
 > Next step is the owner's decision; do not start biochar (R2, R3).
 
 > **One place only.** Do not continue Model 3 anywhere until the project owner says OK *and* the last
