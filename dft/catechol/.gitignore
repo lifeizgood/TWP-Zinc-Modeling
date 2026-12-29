@@ -1,0 +1,3 @@
+outputs/*/snapshots/
+__pycache__/
+outputs/*_test/
