@@ -288,3 +288,293 @@ tip3p box check, tip3p_1 2.00 ns: volume -0.42% from expected (windows -0.65 to 
   0.02261
  ]
 }
+settled after 0.4 ns: volume by 0.1 ns [69.77 69.69 69.74]
+settled after 0.4 ns: volume by 0.1 ns [70.01 69.88 69.96]
+spce_1 starting shapes: largest hole 0.379 nm
+15:50 spce_1 0.050 ns per window, 981 ns/day total
+15:55 spce_1 0.100 ns per window, 985 ns/day total
+16:00 spce_1 0.150 ns per window, 987 ns/day total
+16:05 spce_1 0.200 ns per window, 987 ns/day total
+16:11 spce_1 0.250 ns per window, 983 ns/day total
+/Users/maithili/claude-test/model3-timing/mamba/envs/md/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 9 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+19:08 spce_1 0.300 ns per window, 1068 ns/day total
+19:12 spce_1 0.350 ns per window, 1063 ns/day total
+19:17 spce_1 0.400 ns per window, 1058 ns/day total
+19:22 spce_1 0.450 ns per window, 1054 ns/day total
+19:27 spce_1 0.500 ns per window, 1052 ns/day total
+spce box check, spce_1 0.50 ns: volume -0.05% from expected (windows -0.21 to +0.10%), largest hole 0.384 nm
+19:32 spce_1 0.550 ns per window, 1045 ns/day total
+19:37 spce_1 0.600 ns per window, 1042 ns/day total
+19:42 spce_1 0.650 ns per window, 1038 ns/day total
+19:47 spce_1 0.700 ns per window, 1032 ns/day total
+19:52 spce_1 0.750 ns per window, 1027 ns/day total
+spce box check, spce_1 0.75 ns: volume -0.04% from expected (windows -0.25 to +0.19%), largest hole 0.372 nm
+19:57 spce_1 0.800 ns per window, 1023 ns/day total
+20:02 spce_1 0.850 ns per window, 1021 ns/day total
+20:07 spce_1 0.900 ns per window, 1020 ns/day total
+20:12 spce_1 0.950 ns per window, 1018 ns/day total
+20:17 spce_1 1.000 ns per window, 1017 ns/day total
+spce box check, spce_1 1.00 ns: volume -0.04% from expected (windows -0.21 to +0.16%), largest hole 0.368 nm
+20:22 spce_1 1.050 ns per window, 1015 ns/day total
+20:27 spce_1 1.100 ns per window, 1015 ns/day total
+20:32 spce_1 1.150 ns per window, 1014 ns/day total
+20:38 spce_1 1.200 ns per window, 1013 ns/day total
+20:43 spce_1 1.250 ns per window, 1012 ns/day total
+spce box check, spce_1 1.25 ns: volume -0.04% from expected (windows -0.18 to +0.11%), largest hole 0.374 nm
+20:48 spce_1 1.300 ns per window, 1010 ns/day total
+20:53 spce_1 1.350 ns per window, 1009 ns/day total
+20:58 spce_1 1.400 ns per window, 1008 ns/day total
+21:03 spce_1 1.450 ns per window, 1007 ns/day total
+21:08 spce_1 1.500 ns per window, 1006 ns/day total
+spce box check, spce_1 1.50 ns: volume -0.04% from expected (windows -0.18 to +0.13%), largest hole 0.391 nm
+21:13 spce_1 1.550 ns per window, 1005 ns/day total
+21:19 spce_1 1.600 ns per window, 1004 ns/day total
+21:24 spce_1 1.650 ns per window, 1004 ns/day total
+21:29 spce_1 1.700 ns per window, 1003 ns/day total
+21:34 spce_1 1.750 ns per window, 1002 ns/day total
+spce box check, spce_1 1.75 ns: volume -0.04% from expected (windows -0.18 to +0.11%), largest hole 0.375 nm
+21:39 spce_1 1.800 ns per window, 1001 ns/day total
+21:44 spce_1 1.850 ns per window, 1000 ns/day total
+21:49 spce_1 1.900 ns per window, 1000 ns/day total
+21:55 spce_1 1.950 ns per window, 999 ns/day total
+22:00 spce_1 2.000 ns per window, 999 ns/day total
+spce box check, spce_1 2.00 ns: volume -0.06% from expected (windows -0.25 to +0.13%), largest hole 0.375 nm
+{
+ "dG": -7.441917116204903,
+ "waters_share": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  1e-05,
+  3e-05,
+  0.00024,
+  0.00417,
+  0.18168,
+  0.80008,
+  1e-05,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  2e-05,
+  0.00791,
+  0.00585,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "water": "spce",
+ "repeat": 1,
+ "ns_per_window": 2.0,
+ "blocks": [
+  -6.2224284913293655,
+  -6.100296353021766,
+  -9.036470119659448,
+  -9.247046022698255
+ ],
+ "standard_error": 0.8617998346325273,
+ "second_half": -8.691192890878208,
+ "box_side": 41.20979382490575,
+ "grips": {
+  "1 + 0 acid oxygens": 0.9424,
+  "2 + 0 acid oxygens": 0.0438,
+  "0 + 0 acid oxygens": 0.0138,
+  "1 + 1 acid oxygens": 0.0,
+  "2 + 1 acid oxygens": 0.0
+ },
+ "acid_distance": 2.0369583251624523,
+ "by_cutoff": {
+  "6.0": -7.441323282214509,
+  "7.0": -7.441775101456001,
+  "9.0": -7.442007157854521
+ },
+ "by_plateau": {
+  "9.5-11.0": -7.295184498861606,
+  "11.0-12.5": -7.440487517689587,
+  "12.5-14.0": -7.470434399449562
+ },
+ "swap_rates": [
+  0.23,
+  0.19,
+  0.14,
+  0.49,
+  0.01,
+  0.62,
+  0.68,
+  0.58,
+  0.17,
+  0.18,
+  0.21,
+  0.19,
+  0.08,
+  0.17,
+  0.54,
+  0.62,
+  0.48,
+  0.12,
+  0.19,
+  0.2,
+  0.2,
+  0.15,
+  0.15,
+  0.35,
+  0.57,
+  0.2,
+  0.82,
+  0.68,
+  0.35,
+  0.15,
+  0.01,
+  0.17,
+  0.5,
+  0.18,
+  0.21,
+  0.3,
+  0.25,
+  0.32,
+  0.64,
+  0.16,
+  0.21,
+  0.23,
+  0.2,
+  0.19,
+  0.18,
+  0.21,
+  0.3,
+  0.2,
+  0.19,
+  0.24,
+  0.21,
+  0.19,
+  0.23,
+  0.19,
+  0.22,
+  0.2,
+  0.4,
+  0.12,
+  0.12,
+  0.22,
+  0.26,
+  0.07,
+  0.09,
+  0.2,
+  0.27,
+  0.18,
+  0.34,
+  0.03,
+  0.14
+ ],
+ "weight_by_window": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  1e-05,
+  0.00011,
+  0.00547,
+  0.1121,
+  0.24709,
+  0.26621,
+  0.10546,
+  0.07367,
+  0.04626,
+  0.01083,
+  0.11837,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  1e-05,
+  0.00022,
+  0.00153,
+  0.00394,
+  0.00516,
+  0.00135,
+  0.00065,
+  0.00039,
+  0.0002,
+  0.00012,
+  9e-05,
+  8e-05,
+  0.00011,
+  0.0001,
+  8e-05,
+  6e-05,
+  5e-05,
+  4e-05,
+  4e-05,
+  4e-05,
+  4e-05,
+  0.00012,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ]
+}
