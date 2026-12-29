@@ -98,3 +98,15 @@ About 3.5 h for the run at phthalate's speed, plus setup, test and checks.
 
 1. Vaidyan and Bhattacharya, Indian J. Chem. 33A, 1003 (1994), Table 1: [PDF](https://nopr.niscpr.res.in/bitstream/123456789/41149/1/IJCA%2033A(11)%201003-1007.pdf)
 2. Northover and others, Sci. Rep. 11, 16704 (2021), Table 1 and supplement Tables S2 and S4: [paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC8373983/)
+
+## Changes after the short test (measured value, limits and comparison unchanged)
+
+Made 2026-12-29, 1:10 PM Pacific, before the counted run. SPC/E, 0.1 ns per window. Neither test's binding energy was used; the first was meaningless because its windows were not connected.
+
+- **The first short test had gaps.** With phthalate's window positions, two pairs never swapped, one of them where the sixth water leaves zinc. Also, on the way from one oxygen to two, zinc slid onto the flat face of the ring in several windows
+  and stayed there. That spot lies about 9 kcal/mol above the two-oxygen grip at four waters (rough, from the test), so it hardly counts in the answer, but it blocked the path.
+- **Windows moved, still 70, same form of steering.** Twenty windows now bring the second oxygen on while one water leaves, both steered together. More and stiffer windows sit where the sixth water leaves.
+  Ten side windows cover fewer than four waters, in place of the 13 that followed the second oxygen alone. MBAR removes all steering, so this does not favour a result.
+- **Second short test:** every pair on the main path swaps (6 to 84% of tries), and the path runs from both oxygens, to one, to none. One pair in the side branch, near 2.7 waters, still did not swap; one of its windows was made stiffer.
+  Those shapes were more than 15 kcal/mol above the best ones in the first test, so they do not affect the answer.
+- **Checks:** zinc–oxygen terms are identical to phthalate's, the steering distances match an independent calculation, box volume −0.13% from expected, largest hole 0.37 nm.
