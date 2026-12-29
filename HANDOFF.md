@@ -17,6 +17,7 @@ Written 2026-12-26, updated 19:00 UTC. The cloud run was stopped at 18:58 UTC, j
 > Options for replacing Model 3, for the owner to decide: [`dft/citrate/MODEL_OPTIONS.md`](dft/citrate/MODEL_OPTIONS.md).
 > MACE-POLAR-1 was tested on the 142 shapes: accuracy passes, but full simulations would take decades on this Mac: [`dft/citrate/mace_test/README.md`](dft/citrate/mace_test/README.md).
 > Plan for using it to teach Model 3 a zinc correction, nothing run, for the owner to decide: [`dft/citrate/TEACHER_PLAN.md`](dft/citrate/TEACHER_PLAN.md).
+> Zinc + phthalate, a stand-in for a biochar acid site (2026-12-28, one run per water type): no big miss in the citrate–phthalate gap, not yet a pass: [`dft/phthalate/README.md`](dft/phthalate/README.md).
 > Next step is the owner's decision; do not start biochar (R2, R3).
 
 > **One place only.** Do not continue Model 3 anywhere until the project owner says OK *and* the last
