@@ -22,12 +22,19 @@ def sampling(run):
     cv = cv.reshape(len(cv), -1, 3).astype(float)
     u, logn = C.bias_energy(w, cv.reshape(-1, 3)), np.log(cv.shape[1])
     f = np.zeros(len(w))
-    for _ in range(3000):
-        g = -logsumexp(-u - logsumexp(logn + f[:, None] - u, 0), 1)
-        g -= g[0]
-        done, f = abs(g - f).max() < 1e-7, g
-        if done:
+    for _ in range(400):                                           # same equations as there, with the exponentials kept between steps (much faster)
+        k = f[:, None] - u
+        k = np.exp(k - k.max(0))
+        x = np.ones(len(w))
+        for _ in range(100):
+            y = 1 / (k @ (1 / (x @ k)))
+            y /= y[0]
+            step, x = abs(np.log(y / x)).max(), y
+        f = f + np.log(x)
+        if step < 1e-7:
             break
+    else:
+        raise RuntimeError('window weights did not settle')
     q = logn + f[:, None] - u
     p = np.exp(q - logsumexp(q, 0))
     O = p @ p.T / cv.shape[1]
