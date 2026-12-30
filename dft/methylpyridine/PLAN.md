@@ -72,3 +72,14 @@ The same subtraction is applied to the computed ΔG. Zinc binding hydroxide is l
 About 3.5 h for the run at the earlier speed, plus setup, test and checks.
 
 1. [minteq.v4.dat](https://github.com/usgs-coupled/phreeqc3/blob/master/database/minteq.v4.dat), entries `Four_picoline`
+
+## After the short test (target, limits and comparison unchanged)
+
+Written 2026-12-29, 5:45 PM Pacific, before the counted run. SPC/E, 0.1 ns per window.
+
+- **Windows:** all 69 neighbouring pairs swapped, but one, where the nitrogen has just left zinc, only 2% of the time. The five windows beyond it were moved closer and stiffened slightly. Still 70 windows. MBAR removes all steering.
+- **Setup checks:** atom types match those antechamber assigns. The zinc–water and zinc–carbon terms are identical to catechol's. The zinc–nitrogen C4 term is 174.5 kcal/mol·Å⁴ against 231.2 for water, the unadjusted default.
+- **A weakness in the limits, noticed only now.** Two particles that ignore each other give about −0.15 by the "within 8 Å" definition. That is an error of +1.8 against the target, just inside the limit of 1.9, so a model whose
+  nitrogen never touches zinc could still pass. The short test showed the nitrogen hardly touching zinc. **The limits stay as written,** because changing them after seeing any result would not be fair.
+  The write-up will give the verdict by the written limits, and beside it the binding energy with the nitrogen on zinc, the form the measurement is about. If those two disagree, it will say so first.
+- **Known beforehand:** a published study found that default 12-6-4 settings bind imidazole, another ring nitrogen, clearly too weakly ([Li 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11325557/)).
