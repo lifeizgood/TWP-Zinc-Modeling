@@ -103,3 +103,8 @@ SPC/E, 0.1 ns per window. The tests' binding energies are not used.
 - Setup checks pass: zinc's terms with the acid oxygens, carbons, hydrogens and water are identical to phthalate's, and those with salicylate's OH to citrate's alcohol. Atom types match those Amber's own tool assigns.
   The steering matches an independent calculation. Box volume −0.05% from expected, largest hole 0.37 nm.
 - Speed is about 1,270 ns/day, so about 2.7 h per molecule.
+
+**Salicylate,** written while benzoate was running, before the counted salicylate run and before any benzoate result:
+- The main path swaps everywhere (10 to 74%). The side branch did not: four pairs swapped 0 to 2% where the second acid oxygen lands on zinc, and one pair never where the OH lands.
+- The side branch now has 22 windows instead of 18, closer together at those two places. To stay at 70, the main path has 48 instead of 52, thinned only where neighbours swapped most. A short check of the side branch alone showed swaps along it except at the OH step, where the windows were moved once more.
+  If that step still does not swap early in the counted run, the run is stopped and restarted with better positions, without looking at its binding energy, as was done for phthalate.
