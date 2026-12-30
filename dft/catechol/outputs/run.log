@@ -1,0 +1,287 @@
+settled after 0.4 ns: volume by 0.1 ns [67.68 67.86 67.62]
+settled after 0.4 ns: volume by 0.1 ns [67.62 67.81 67.58]
+spce_1 starting shapes: largest hole 0.377 nm
+13:19 spce_1 0.050 ns per window, 1039 ns/day total
+13:24 spce_1 0.100 ns per window, 1042 ns/day total
+13:28 spce_1 0.150 ns per window, 1044 ns/day total
+13:33 spce_1 0.200 ns per window, 1046 ns/day total
+13:38 spce_1 0.250 ns per window, 1046 ns/day total
+spce box check, spce_1 0.25 ns: volume -0.17% from expected (windows -0.33 to -0.02%), largest hole 0.385 nm
+13:43 spce_1 0.300 ns per window, 1044 ns/day total
+13:48 spce_1 0.350 ns per window, 1045 ns/day total
+13:53 spce_1 0.400 ns per window, 1046 ns/day total
+13:57 spce_1 0.450 ns per window, 1046 ns/day total
+14:02 spce_1 0.500 ns per window, 1046 ns/day total
+spce box check, spce_1 0.50 ns: volume -0.16% from expected (windows -0.34 to -0.01%), largest hole 0.368 nm
+14:07 spce_1 0.550 ns per window, 1045 ns/day total
+14:12 spce_1 0.600 ns per window, 1045 ns/day total
+14:17 spce_1 0.650 ns per window, 1046 ns/day total
+14:21 spce_1 0.700 ns per window, 1046 ns/day total
+14:26 spce_1 0.750 ns per window, 1046 ns/day total
+spce box check, spce_1 0.75 ns: volume -0.17% from expected (windows -0.33 to -0.01%), largest hole 0.389 nm
+14:31 spce_1 0.800 ns per window, 1045 ns/day total
+14:36 spce_1 0.850 ns per window, 1045 ns/day total
+14:41 spce_1 0.900 ns per window, 1045 ns/day total
+14:46 spce_1 0.950 ns per window, 1044 ns/day total
+14:51 spce_1 1.000 ns per window, 1043 ns/day total
+spce box check, spce_1 1.00 ns: volume -0.15% from expected (windows -0.35 to +0.01%), largest hole 0.380 nm
+14:56 spce_1 1.050 ns per window, 1041 ns/day total
+15:01 spce_1 1.100 ns per window, 1039 ns/day total
+15:06 spce_1 1.150 ns per window, 1039 ns/day total
+15:11 spce_1 1.200 ns per window, 1038 ns/day total
+15:15 spce_1 1.250 ns per window, 1037 ns/day total
+spce box check, spce_1 1.25 ns: volume -0.14% from expected (windows -0.34 to +0.03%), largest hole 0.377 nm
+15:21 spce_1 1.300 ns per window, 1036 ns/day total
+15:26 spce_1 1.350 ns per window, 1034 ns/day total
+15:31 spce_1 1.400 ns per window, 1033 ns/day total
+15:36 spce_1 1.450 ns per window, 1031 ns/day total
+15:41 spce_1 1.500 ns per window, 1030 ns/day total
+spce box check, spce_1 1.50 ns: volume -0.17% from expected (windows -0.29 to +0.04%), largest hole 0.422 nm
+15:46 spce_1 1.550 ns per window, 1029 ns/day total
+15:51 spce_1 1.600 ns per window, 1028 ns/day total
+15:56 spce_1 1.650 ns per window, 1028 ns/day total
+16:01 spce_1 1.700 ns per window, 1026 ns/day total
+16:06 spce_1 1.750 ns per window, 1026 ns/day total
+spce box check, spce_1 1.75 ns: volume -0.16% from expected (windows -0.34 to -0.02%), largest hole 0.380 nm
+16:11 spce_1 1.800 ns per window, 1025 ns/day total
+16:16 spce_1 1.850 ns per window, 1024 ns/day total
+16:21 spce_1 1.900 ns per window, 1023 ns/day total
+16:26 spce_1 1.950 ns per window, 1022 ns/day total
+16:31 spce_1 2.000 ns per window, 1022 ns/day total
+spce box check, spce_1 2.00 ns: volume -0.15% from expected (windows -0.33 to -0.04%), largest hole 0.391 nm
+{
+ "dG": -10.798894964094487,
+ "waters_share": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  3e-05,
+  0.01471,
+  0.96986,
+  0.00834,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.00146,
+  0.00546,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  9e-05,
+  6e-05,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "water": "spce",
+ "repeat": 1,
+ "ns_per_window": 2.0,
+ "blocks": [
+  -9.402784496943967,
+  -11.725808948714691,
+  -11.074841799658712,
+  -11.010555081877557
+ ],
+ "standard_error": 0.49406105362686653,
+ "second_half": -11.459128264302624,
+ "box_side": 40.77216410915411,
+ "grips": {
+  "2 oxygens": 0.9929,
+  "1 oxygens": 0.0069,
+  "0 oxygens": 0.0002
+ },
+ "oxygen_distance": 2.0368080940810085,
+ "by_cutoff": {
+  "6.0": -10.798893867102638,
+  "7.0": -10.79889458185205,
+  "9.0": -10.798895128352726
+ },
+ "by_plateau": {
+  "9.5-11.0": -10.79211989534807,
+  "11.0-12.5": -10.804348149417049,
+  "12.5-14.0": -10.79902966835937
+ },
+ "swap_rates": [
+  0.54,
+  0.64,
+  0.71,
+  0.7,
+  0.41,
+  0.34,
+  0.28,
+  0.03,
+  0.11,
+  0.12,
+  0.12,
+  0.14,
+  0.14,
+  0.16,
+  0.16,
+  0.15,
+  0.14,
+  0.17,
+  0.21,
+  0.21,
+  0.24,
+  0.23,
+  0.24,
+  0.21,
+  0.68,
+  0.36,
+  0.72,
+  0.18,
+  0.4,
+  0.43,
+  0.46,
+  0.47,
+  0.47,
+  0.32,
+  0.36,
+  0.27,
+  0.18,
+  0.26,
+  0.15,
+  0.32,
+  0.32,
+  0.66,
+  0.06,
+  0.21,
+  0.22,
+  0.16,
+  0.2,
+  0.24,
+  0.22,
+  0.31,
+  0.21,
+  0.19,
+  0.22,
+  0.23,
+  0.21,
+  0.2,
+  0.19,
+  0.2,
+  0.23,
+  0.25,
+  0.08,
+  0.19,
+  0.23,
+  0.21,
+  0.25,
+  0.36,
+  0.0,
+  0.01,
+  0.55
+ ],
+ "weight_by_window": [
+  0.10395,
+  0.16291,
+  0.19722,
+  0.20708,
+  0.17554,
+  0.0965,
+  0.02789,
+  0.00331,
+  1e-05,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  1e-05,
+  5e-05,
+  0.00015,
+  0.0003,
+  0.00052,
+  0.00068,
+  0.00072,
+  0.00075,
+  0.00145,
+  0.0012,
+  0.00061,
+  0.00042,
+  6e-05,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  2e-05,
+  5e-05,
+  7e-05,
+  1e-05,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0185,
+  1e-05,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ]
+}
