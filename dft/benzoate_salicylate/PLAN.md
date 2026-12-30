@@ -93,3 +93,13 @@ After both runs, nothing more is started until the project owner says so.
 1. NIST Standard Reference Database 46, version 8, [doi 10.18434/M32154](https://doi.org/10.18434/M32154) (SQL copy, made by an outside group; NIST does not vouch for the copy)
 2. [minteq.v4.dat](https://github.com/usgs-coupled/phreeqc3/blob/master/database/minteq.v4.dat), entries `Zn(Benzoate)+`, `ZnH(Salicylate)+`, `H(Salicylate)-`
 3. Singh and others, Z. Phys. Chem. (Leipzig) 264, 464 (1983), [abstract](https://www.osti.gov/etdeweb/biblio/5684398)
+
+## After the short tests (targets, limits and comparison unchanged)
+
+SPC/E, 0.1 ns per window. The tests' binding energies are not used.
+
+**Benzoate,** written 2026-12-30, before its counted run:
+- Every neighbouring pair on the main path swaps (12 to 66% of tries). One pair in the side branch swapped 2% of the time, near 4.5 waters. The first side windows there were stiffened and moved closer. Still 70 windows, and MBAR removes all steering.
+- Setup checks pass: zinc's terms with the acid oxygens, carbons, hydrogens and water are identical to phthalate's, and those with salicylate's OH to citrate's alcohol. Atom types match those Amber's own tool assigns.
+  The steering matches an independent calculation. Box volume −0.05% from expected, largest hole 0.37 nm.
+- Speed is about 1,270 ns/day, so about 2.7 h per molecule.
