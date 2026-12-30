@@ -12,7 +12,7 @@ import sys
 import time
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parents[1]
+OUT = Path(os.environ.get('DIAG_OUT', Path(__file__).resolve().parents[1]))       # the distance curves use ../curves
 METHODS = {'pbe0': ('pbe0', 'd3bj', 'def2-tzvp'), 'wb97m-v': ('wb97m-v', None, 'def2-tzvp'),
            'wb97m-v-large': ('wb97m-v', None, 'def2-tzvpd')}
 

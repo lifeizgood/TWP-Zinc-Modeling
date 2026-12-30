@@ -1,0 +1,607 @@
+{
+ "checks": [
+  {
+   "system": "acetate",
+   "check": "made-up system with a known answer",
+   "ok": true,
+   "detail": "analysis -5.946, exact -5.992 kcal/mol"
+  },
+  {
+   "system": "acetate tip3p",
+   "check": "steering energy in the analysis = steering in the run",
+   "ok": true,
+   "detail": "largest relative difference 3e-15"
+  },
+  {
+   "system": "acetate tip3p",
+   "check": "MBAR equations solved",
+   "ok": true,
+   "detail": "second solver leaves 1e-10"
+  },
+  {
+   "system": "acetate tip3p",
+   "check": "reported binding energy reproduced",
+   "ok": true,
+   "detail": "second analysis -4.566, reported -4.566; project solver on the same weights -4.566"
+  },
+  {
+   "system": "acetate tip3p",
+   "check": "overlap of neighbouring windows above 0.03",
+   "ok": true,
+   "detail": "smallest 0.119 (windows 1-2); second eigenvalue 0.99812; effective samples, bound 5378 of 51295"
+  },
+  {
+   "system": "acetate spce",
+   "check": "steering energy in the analysis = steering in the run",
+   "ok": true,
+   "detail": "largest relative difference 2e-15"
+  },
+  {
+   "system": "acetate spce",
+   "check": "MBAR equations solved",
+   "ok": true,
+   "detail": "second solver leaves 2e-15"
+  },
+  {
+   "system": "acetate spce",
+   "check": "reported binding energy reproduced",
+   "ok": true,
+   "detail": "second analysis -3.723, reported -3.723; project solver on the same weights -3.723"
+  },
+  {
+   "system": "acetate spce",
+   "check": "overlap of neighbouring windows above 0.03",
+   "ok": true,
+   "detail": "smallest 0.107 (windows 11-12); second eigenvalue 0.99813; effective samples, bound 5477 of 51397"
+  },
+  {
+   "system": "acetate opc",
+   "check": "steering energy in the analysis = steering in the run",
+   "ok": true,
+   "detail": "largest relative difference 9e-15"
+  },
+  {
+   "system": "acetate opc",
+   "check": "MBAR equations solved",
+   "ok": true,
+   "detail": "second solver leaves 6e-11"
+  },
+  {
+   "system": "acetate opc",
+   "check": "reported binding energy reproduced",
+   "ok": true,
+   "detail": "second analysis -5.752, reported -5.752; project solver on the same weights -5.752"
+  },
+  {
+   "system": "acetate opc",
+   "check": "overlap of neighbouring windows above 0.03",
+   "ok": true,
+   "detail": "smallest 0.106 (windows 11-12); second eigenvalue 0.99815; effective samples, bound 5267 of 51382"
+  },
+  {
+   "system": "citrate",
+   "check": "made-up system with a known answer",
+   "ok": true,
+   "detail": "analysis -10.422, exact -10.321 kcal/mol"
+  },
+  {
+   "system": "citrate tip3p_1",
+   "check": "steering energy in the analysis = steering in the run",
+   "ok": true,
+   "detail": "largest relative difference 2e-15"
+  },
+  {
+   "system": "citrate tip3p_1",
+   "check": "MBAR equations solved",
+   "ok": true,
+   "detail": "second solver leaves 4e-11"
+  },
+  {
+   "system": "citrate tip3p_1",
+   "check": "reported binding energy reproduced",
+   "ok": true,
+   "detail": "second analysis -9.305, reported -9.305; project solver on the same weights -9.305"
+  },
+  {
+   "system": "citrate tip3p_1",
+   "check": "overlap of neighbouring windows above 0.03",
+   "ok": false,
+   "detail": "smallest 0.009 (windows 28-29); second eigenvalue 0.99910; effective samples, bound 6592 of 96592"
+  },
+  {
+   "system": "citrate tip3p_1",
+   "check": "at least 10 one-way trips between held (under 5.2 waters) and far",
+   "ok": false,
+   "detail": "3 trips by 3 of 70 copies"
+  },
+  {
+   "system": "citrate tip3p_2",
+   "check": "steering energy in the analysis = steering in the run",
+   "ok": true,
+   "detail": "largest relative difference 2e-15"
+  },
+  {
+   "system": "citrate tip3p_2",
+   "check": "MBAR equations solved",
+   "ok": true,
+   "detail": "second solver leaves 1e-11"
+  },
+  {
+   "system": "citrate tip3p_2",
+   "check": "reported binding energy reproduced",
+   "ok": true,
+   "detail": "second analysis -12.502, reported -12.502; project solver on the same weights -12.502"
+  },
+  {
+   "system": "citrate tip3p_2",
+   "check": "overlap of neighbouring windows above 0.03",
+   "ok": false,
+   "detail": "smallest 0.008 (windows 28-29); second eigenvalue 0.99905; effective samples, bound 6624 of 96604"
+  },
+  {
+   "system": "citrate tip3p_2",
+   "check": "at least 10 one-way trips between held (under 5.2 waters) and far",
+   "ok": false,
+   "detail": "0 trips by 0 of 70 copies"
+  },
+  {
+   "system": "citrate tip3p_3",
+   "check": "steering energy in the analysis = steering in the run",
+   "ok": true,
+   "detail": "largest relative difference 2e-15"
+  },
+  {
+   "system": "citrate tip3p_3",
+   "check": "MBAR equations solved",
+   "ok": true,
+   "detail": "second solver leaves 1e-12"
+  },
+  {
+   "system": "citrate tip3p_3",
+   "check": "reported binding energy reproduced",
+   "ok": true,
+   "detail": "second analysis -10.866, reported -10.866; project solver on the same weights -10.866"
+  },
+  {
+   "system": "citrate tip3p_3",
+   "check": "overlap of neighbouring windows above 0.03",
+   "ok": false,
+   "detail": "smallest 0.007 (windows 28-29); second eigenvalue 0.99904; effective samples, bound 6979 of 96590"
+  },
+  {
+   "system": "citrate tip3p_3",
+   "check": "at least 10 one-way trips between held (under 5.2 waters) and far",
+   "ok": false,
+   "detail": "1 trips by 1 of 70 copies"
+  },
+  {
+   "system": "citrate spce_1",
+   "check": "steering energy in the analysis = steering in the run",
+   "ok": true,
+   "detail": "largest relative difference 1e-15"
+  },
+  {
+   "system": "citrate spce_1",
+   "check": "MBAR equations solved",
+   "ok": true,
+   "detail": "second solver leaves 3e-15"
+  },
+  {
+   "system": "citrate spce_1",
+   "check": "reported binding energy reproduced",
+   "ok": true,
+   "detail": "second analysis -11.962, reported -11.962; project solver on the same weights -11.962"
+  },
+  {
+   "system": "citrate spce_1",
+   "check": "overlap of neighbouring windows above 0.03",
+   "ok": false,
+   "detail": "smallest 0.027 (windows 4-5); second eigenvalue 0.99913; effective samples, bound 7752 of 96596"
+  },
+  {
+   "system": "citrate spce_1",
+   "check": "at least 10 one-way trips between held (under 5.2 waters) and far",
+   "ok": false,
+   "detail": "0 trips by 0 of 70 copies"
+  },
+  {
+   "system": "citrate spce_2",
+   "check": "steering energy in the analysis = steering in the run",
+   "ok": true,
+   "detail": "largest relative difference 1e-15"
+  },
+  {
+   "system": "citrate spce_2",
+   "check": "MBAR equations solved",
+   "ok": true,
+   "detail": "second solver leaves 8e-12"
+  },
+  {
+   "system": "citrate spce_2",
+   "check": "reported binding energy reproduced",
+   "ok": true,
+   "detail": "second analysis -10.610, reported -10.610; project solver on the same weights -10.610"
+  },
+  {
+   "system": "citrate spce_2",
+   "check": "overlap of neighbouring windows above 0.03",
+   "ok": false,
+   "detail": "smallest 0.014 (windows 28-29); second eigenvalue 0.99910; effective samples, bound 7807 of 96595"
+  },
+  {
+   "system": "citrate spce_2",
+   "check": "at least 10 one-way trips between held (under 5.2 waters) and far",
+   "ok": false,
+   "detail": "0 trips by 0 of 70 copies"
+  },
+  {
+   "system": "citrate spce_3",
+   "check": "steering energy in the analysis = steering in the run",
+   "ok": true,
+   "detail": "largest relative difference 1e-15"
+  },
+  {
+   "system": "citrate spce_3",
+   "check": "MBAR equations solved",
+   "ok": true,
+   "detail": "second solver leaves 4e-12"
+  },
+  {
+   "system": "citrate spce_3",
+   "check": "reported binding energy reproduced",
+   "ok": true,
+   "detail": "second analysis -10.997, reported -10.997; project solver on the same weights -10.997"
+  },
+  {
+   "system": "citrate spce_3",
+   "check": "overlap of neighbouring windows above 0.03",
+   "ok": false,
+   "detail": "smallest 0.022 (windows 28-29); second eigenvalue 0.99912; effective samples, bound 7849 of 96724"
+  },
+  {
+   "system": "citrate spce_3",
+   "check": "at least 10 one-way trips between held (under 5.2 waters) and far",
+   "ok": false,
+   "detail": "1 trips by 1 of 70 copies"
+  },
+  {
+   "system": "phthalate",
+   "check": "made-up system with a known answer",
+   "ok": true,
+   "detail": "analysis -7.981, exact -7.981 kcal/mol"
+  },
+  {
+   "system": "phthalate tip3p_1",
+   "check": "steering energy in the analysis = steering in the run",
+   "ok": true,
+   "detail": "largest relative difference 7e-16"
+  },
+  {
+   "system": "phthalate tip3p_1",
+   "check": "MBAR equations solved",
+   "ok": true,
+   "detail": "second solver leaves 3e-15"
+  },
+  {
+   "system": "phthalate tip3p_1",
+   "check": "reported binding energy reproduced",
+   "ok": true,
+   "detail": "second analysis -6.478, reported -6.478; project solver on the same weights -6.478"
+  },
+  {
+   "system": "phthalate tip3p_1",
+   "check": "overlap of neighbouring windows above 0.03",
+   "ok": false,
+   "detail": "smallest 0.000 (windows 17-57); second eigenvalue 0.99876; effective samples, bound 7739 of 96458"
+  },
+  {
+   "system": "phthalate tip3p_1",
+   "check": "at least 10 one-way trips between held (under 5.2 waters) and far",
+   "ok": false,
+   "detail": "1 trips by 1 of 70 copies"
+  },
+  {
+   "system": "phthalate spce_1",
+   "check": "steering energy in the analysis = steering in the run",
+   "ok": true,
+   "detail": "largest relative difference 3e-15"
+  },
+  {
+   "system": "phthalate spce_1",
+   "check": "MBAR equations solved",
+   "ok": true,
+   "detail": "second solver leaves 3e-15"
+  },
+  {
+   "system": "phthalate spce_1",
+   "check": "reported binding energy reproduced",
+   "ok": true,
+   "detail": "second analysis -7.442, reported -7.442; project solver on the same weights -7.442"
+  },
+  {
+   "system": "phthalate spce_1",
+   "check": "overlap of neighbouring windows above 0.03",
+   "ok": false,
+   "detail": "smallest 0.015 (windows 4-5); second eigenvalue 0.99892; effective samples, bound 6317 of 96540"
+  },
+  {
+   "system": "phthalate spce_1",
+   "check": "at least 10 one-way trips between held (under 5.2 waters) and far",
+   "ok": false,
+   "detail": "2 trips by 2 of 70 copies"
+  },
+  {
+   "system": "catechol",
+   "check": "made-up system with a known answer",
+   "ok": false,
+   "detail": "analysis -7.698, exact -7.981 kcal/mol"
+  },
+  {
+   "system": "catechol spce_1",
+   "check": "steering energy in the analysis = steering in the run",
+   "ok": true,
+   "detail": "largest relative difference 4e-15"
+  },
+  {
+   "system": "catechol spce_1",
+   "check": "MBAR equations solved",
+   "ok": true,
+   "detail": "second solver leaves 2e-15"
+  },
+  {
+   "system": "catechol spce_1",
+   "check": "reported binding energy reproduced",
+   "ok": true,
+   "detail": "second analysis -10.799, reported -10.799; project solver on the same weights -10.799"
+  },
+  {
+   "system": "catechol spce_1",
+   "check": "overlap of neighbouring windows above 0.03",
+   "ok": true,
+   "detail": "smallest 0.031 (windows 66-67); second eigenvalue 0.99916; effective samples, bound 8113 of 96625"
+  },
+  {
+   "system": "catechol spce_1",
+   "check": "at least 10 one-way trips between held (under 5.2 waters) and far",
+   "ok": false,
+   "detail": "0 trips by 0 of 70 copies"
+  },
+  {
+   "system": "methylpyridine",
+   "check": "made-up system with a known answer",
+   "ok": true,
+   "detail": "analysis -3.298, exact -3.303 kcal/mol"
+  },
+  {
+   "system": "methylpyridine spce_1",
+   "check": "steering energy in the analysis = steering in the run",
+   "ok": true,
+   "detail": "largest relative difference 2e-15"
+  },
+  {
+   "system": "methylpyridine spce_1",
+   "check": "MBAR equations solved",
+   "ok": true,
+   "detail": "second solver leaves 4e-15"
+  },
+  {
+   "system": "methylpyridine spce_1",
+   "check": "reported binding energy reproduced",
+   "ok": true,
+   "detail": "second analysis -0.305, reported -0.305; project solver on the same weights -0.305"
+  },
+  {
+   "system": "methylpyridine spce_1",
+   "check": "overlap of neighbouring windows above 0.03",
+   "ok": true,
+   "detail": "smallest 0.106 (windows 62-63); second eigenvalue 0.99905; effective samples, bound 18137 of 96337"
+  },
+  {
+   "system": "methylpyridine spce_1",
+   "check": "at least 10 one-way trips between held (under 5.2 waters) and far",
+   "ok": false,
+   "detail": "5 trips by 4 of 70 copies"
+  }
+ ],
+ "runs": {
+  "acetate tip3p": {
+   "ess_bound": 5377.771984138448,
+   "smallest_overlap": 0.11880859333180048,
+   "second_eigenvalue": 0.9981193642024824,
+   "dG": -4.565797502244769,
+   "by_cutoff": {
+    "3.6": -4.563468029475638,
+    "4.5": -4.56400135644702,
+    "5.5": -4.56541275103461,
+    "6.5": -4.565797502244769,
+    "8.0": -4.566602522379689
+   }
+  },
+  "acetate spce": {
+   "ess_bound": 5476.911158197064,
+   "smallest_overlap": 0.10742901692534225,
+   "second_eigenvalue": 0.9981305248496438,
+   "dG": -3.723484226945104,
+   "by_cutoff": {
+    "3.6": -3.6825645314595805,
+    "4.5": -3.696076522799369,
+    "5.5": -3.7188423525314223,
+    "6.5": -3.723484226945104,
+    "8.0": -3.730477239279267
+   }
+  },
+  "acetate opc": {
+   "ess_bound": 5266.620022102295,
+   "smallest_overlap": 0.10603520460564118,
+   "second_eigenvalue": 0.9981516044445728,
+   "dG": -5.752131827696612,
+   "by_cutoff": {
+    "3.6": -5.751684654358525,
+    "4.5": -5.751756056439904,
+    "5.5": -5.752035344471368,
+    "6.5": -5.752131827696612,
+    "8.0": -5.752301517085196
+   }
+  },
+  "citrate tip3p_1": {
+   "ess_bound": 6592.223016334221,
+   "smallest_overlap": 0.009291108830344053,
+   "second_eigenvalue": 0.9990952633748461,
+   "dG": -9.305255283421577,
+   "by_cutoff": {
+    "4.0": -7.459999484087589,
+    "5.0": -9.30022705499078,
+    "6.0": -9.30516307877922,
+    "7.0": -9.305239058115173,
+    "8.0": -9.305255283421577,
+    "9.0": -9.305261303856105
+   },
+   "copies_making_trips": 3,
+   "trips": 3
+  },
+  "citrate tip3p_2": {
+   "ess_bound": 6624.454925156647,
+   "smallest_overlap": 0.008377631584736454,
+   "second_eigenvalue": 0.9990493979889309,
+   "dG": -12.502212007702788,
+   "by_cutoff": {
+    "4.0": -10.52491154553816,
+    "5.0": -12.486629404192247,
+    "6.0": -12.50221157416915,
+    "7.0": -12.50221194445121,
+    "8.0": -12.502212007702788,
+    "9.0": -12.50221203238706
+   },
+   "copies_making_trips": 0,
+   "trips": 0
+  },
+  "citrate tip3p_3": {
+   "ess_bound": 6978.984254562459,
+   "smallest_overlap": 0.007386760499118751,
+   "second_eigenvalue": 0.9990386956802111,
+   "dG": -10.865688110848813,
+   "by_cutoff": {
+    "4.0": -7.131521995072472,
+    "5.0": -10.7497969107271,
+    "6.0": -10.865676294631166,
+    "7.0": -10.865687005513328,
+    "8.0": -10.865688110848813,
+    "9.0": -10.865688520463223
+   },
+   "copies_making_trips": 1,
+   "trips": 1
+  },
+  "citrate spce_1": {
+   "ess_bound": 7751.755076331798,
+   "smallest_overlap": 0.026586813315464208,
+   "second_eigenvalue": 0.9991304516650549,
+   "dG": -11.962038467638598,
+   "by_cutoff": {
+    "4.0": -9.404364944524433,
+    "5.0": -11.942488539101165,
+    "6.0": -11.96203489693041,
+    "7.0": -11.96203797873812,
+    "8.0": -11.962038467638598,
+    "9.0": -11.962038652560699
+   },
+   "copies_making_trips": 0,
+   "trips": 0
+  },
+  "citrate spce_2": {
+   "ess_bound": 7806.742767755999,
+   "smallest_overlap": 0.013905761121739761,
+   "second_eigenvalue": 0.9990993582170044,
+   "dG": -10.609741864683418,
+   "by_cutoff": {
+    "4.0": -6.108975539777809,
+    "5.0": -10.544924865847852,
+    "6.0": -10.609624901185136,
+    "7.0": -10.609728911278639,
+    "8.0": -10.609741864683418,
+    "9.0": -10.60974574209049
+   },
+   "copies_making_trips": 0,
+   "trips": 0
+  },
+  "citrate spce_3": {
+   "ess_bound": 7849.33708106911,
+   "smallest_overlap": 0.022288170527883497,
+   "second_eigenvalue": 0.9991225704856843,
+   "dG": -10.996915626970637,
+   "by_cutoff": {
+    "4.0": -6.752198510896662,
+    "5.0": -10.956248935603723,
+    "6.0": -10.996841371666681,
+    "7.0": -10.996909221980118,
+    "8.0": -10.996915626970637,
+    "9.0": -10.996917177344013
+   },
+   "copies_making_trips": 1,
+   "trips": 1
+  },
+  "phthalate tip3p_1": {
+   "ess_bound": 7738.563034242418,
+   "smallest_overlap": 2.754763184843298e-06,
+   "second_eigenvalue": 0.9987564291072615,
+   "dG": -6.478470657429344,
+   "by_cutoff": {
+    "4.0": -6.445498327397783,
+    "5.0": -6.476773172128642,
+    "6.0": -6.477876538762401,
+    "7.0": -6.478250099997706,
+    "8.0": -6.478470657429344,
+    "9.0": -6.4786508812362715
+   },
+   "copies_making_trips": 1,
+   "trips": 1
+  },
+  "phthalate spce_1": {
+   "ess_bound": 6316.633928912426,
+   "smallest_overlap": 0.015232928374665087,
+   "second_eigenvalue": 0.9989233481392746,
+   "dG": -7.441917000541669,
+   "by_cutoff": {
+    "4.0": -7.419237436495362,
+    "5.0": -7.439369235729444,
+    "6.0": -7.441323166602021,
+    "7.0": -7.441774985681527,
+    "8.0": -7.441917000541669,
+    "9.0": -7.442007042388443
+   },
+   "copies_making_trips": 2,
+   "trips": 2
+  },
+  "catechol spce_1": {
+   "ess_bound": 8113.385173495013,
+   "smallest_overlap": 0.03115640119369019,
+   "second_eigenvalue": 0.9991622153703664,
+   "dG": -10.798894738297982,
+   "by_cutoff": {
+    "4.0": -10.798815966466096,
+    "5.0": -10.798882797897003,
+    "6.0": -10.798893641305659,
+    "7.0": -10.798894356055694,
+    "8.0": -10.798894738297982,
+    "9.0": -10.798894902556205
+   },
+   "copies_making_trips": 0,
+   "trips": 0
+  },
+  "methylpyridine spce_1": {
+   "ess_bound": 18136.551832154553,
+   "smallest_overlap": 0.10552202139968271,
+   "second_eigenvalue": 0.9990521555789045,
+   "dG": -0.30485277971651925,
+   "by_cutoff": {
+    "4.0": 2.0862645680673375,
+    "5.0": 0.5248864940250577,
+    "6.0": 0.16709794053423244,
+    "7.0": -0.10065222461887009,
+    "8.0": -0.30485277971651925,
+    "9.0": -0.49536799156325767
+   },
+   "copies_making_trips": 4,
+   "trips": 5
+  }
+ }
+}
