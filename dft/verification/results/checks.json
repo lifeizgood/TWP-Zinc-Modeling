@@ -1,0 +1,1172 @@
+[
+ {
+  "system": "methylpyridine",
+  "check": "bond list matches the shape",
+  "ok": true,
+  "detail": "14 close pairs, 14 bonds; ring flat to 0.010 A"
+ },
+ {
+  "system": "catechol",
+  "check": "bond list matches the shape",
+  "ok": true,
+  "detail": "12 close pairs, 12 bonds; ring flat to 0.013 A"
+ },
+ {
+  "system": "methylpyridine",
+  "check": "atom types equal antechamber's",
+  "ok": true,
+  "detail": "nb ring nitrogen, ca ring carbons, c3 methyl, h4 next to N, ha other ring H, hc methyl H"
+ },
+ {
+  "system": "catechol",
+  "check": "oxygen and hydrogen types equal antechamber's",
+  "ok": true,
+  "detail": "O o/o, H ha/ha"
+ },
+ {
+  "system": "catechol",
+  "check": "ring carbons typed aromatic (ca), not quinone",
+  "ok": true,
+  "detail": "antechamber gives {'C1': 'c', 'C2': 'c', 'C3': 'cc', 'C4': 'cd', 'C5': 'cd', 'C6': 'cc'}; Lennard-Jones and C4 the same either way: True"
+ },
+ {
+  "system": "acetate spce",
+  "check": "ligand charges = fitted charges",
+  "ok": true,
+  "detail": "largest difference 1.8e-09 e, sum -1.00000"
+ },
+ {
+  "system": "acetate spce",
+  "check": "zinc 2+, water charges published, all waters alike",
+  "ok": true,
+  "detail": "O -0.8476, H 0.4238, 635 waters"
+ },
+ {
+  "system": "acetate spce",
+  "check": "Lennard-Jones = published",
+  "ok": true,
+  "detail": "largest difference 3.0e-10"
+ },
+ {
+  "system": "acetate spce",
+  "check": "zinc pairs follow the Lorentz-Berthelot rule",
+  "ok": true,
+  "detail": "largest relative difference 3.9e-09"
+ },
+ {
+  "system": "acetate spce",
+  "check": "C4 = zinc-water C4 x polarisability ratio, each atom",
+  "ok": true,
+  "detail": "largest difference 3.3e-07; water 231.2, CT 169.9, C 216.5, O2 91.1, HC 62.0"
+ },
+ {
+  "system": "acetate spce",
+  "check": "C4 zero for every pair without zinc",
+  "ok": true,
+  "detail": "36 type pairs"
+ },
+ {
+  "system": "acetate spce",
+  "check": "ligand bonds and angles = published",
+  "ok": true,
+  "detail": "6 bonds, 9 angles"
+ },
+ {
+  "system": "acetate spce",
+  "check": "one 12-6 + Coulomb force and one C4 force",
+  "ok": true,
+  "detail": "CMMotionRemover, CustomCVForce, CustomNonbondedForce, HarmonicAngleForce, HarmonicBondForce, MonteCarloBarostat, NonbondedForce, PeriodicTorsionForce"
+ },
+ {
+  "system": "acetate spce",
+  "check": "atom order equals the file, zinc found",
+  "ok": true,
+  "detail": "1913 atoms, zinc is number 7"
+ },
+ {
+  "system": "acetate spce",
+  "check": "charge, sigma, epsilon in OpenMM units",
+  "ok": true,
+  "detail": "largest difference 0e+00 e, 6e-17 nm, 0e+00 kJ/mol"
+ },
+ {
+  "system": "acetate spce",
+  "check": "C4 per atom, kcal A^4 to kJ nm^4",
+  "ok": true,
+  "detail": "largest difference 0e+00 kJ nm^4"
+ },
+ {
+  "system": "acetate spce",
+  "check": "C4 group: zinc with every other atom, once",
+  "ok": true,
+  "detail": "1 group, 1 x 1912"
+ },
+ {
+  "system": "acetate spce",
+  "check": "exclusions = pairs within 3 bonds; 1-4 scaled 1/1.2 and 1/2",
+  "ok": true,
+  "detail": "1926 pairs, 6 of them 1-4; mismatches 0"
+ },
+ {
+  "system": "acetate spce",
+  "check": "zinc excluded from nothing",
+  "ok": true,
+  "detail": "both forces share one exclusion list"
+ },
+ {
+  "system": "acetate spce",
+  "check": "water geometry",
+  "ok": true,
+  "detail": "O-H 1.0000 1.0000, H-H 1.6330 A"
+ },
+ {
+  "system": "acetate spce",
+  "check": "cutoffs 10 A and particle-mesh Ewald",
+  "ok": true,
+  "detail": "Ewald tolerance 0.0005"
+ },
+ {
+  "system": "acetate spce",
+  "check": "zinc-ligand energy at 8 distances",
+  "ok": true,
+  "detail": "largest difference 0.0000 kcal/mol, 0.0055 with the run's Ewald setting; at 2.0 A -190.94 against -190.94"
+ },
+ {
+  "system": "acetate spce",
+  "check": "zinc-water energy at 8 distances",
+  "ok": true,
+  "detail": "largest difference 0.0000 kcal/mol, 0.0026 with the run's Ewald setting; at 2.0 A -66.32 against -66.32"
+ },
+ {
+  "system": "acetate spce",
+  "check": "C4 energy of the whole box",
+  "ok": true,
+  "detail": "largest difference 4.1e-05 kcal/mol, 3 shapes"
+ },
+ {
+  "system": "acetate spce",
+  "check": "steered distance and water count",
+  "ok": true,
+  "detail": "largest difference 2.6e-07"
+ },
+ {
+  "system": "acetate spce",
+  "check": "total energy against Amber's own engine (sander)",
+  "ok": true,
+  "detail": "OpenMM minus sander [-0.023, -0.024, -0.023] kcal/mol of about -7780"
+ },
+ {
+  "system": "acetate tip3p",
+  "check": "ligand charges = fitted charges",
+  "ok": true,
+  "detail": "largest difference 1.8e-09 e, sum -1.00000"
+ },
+ {
+  "system": "acetate tip3p",
+  "check": "zinc 2+, water charges published, all waters alike",
+  "ok": true,
+  "detail": "O -0.8340, H 0.4170, 635 waters"
+ },
+ {
+  "system": "acetate tip3p",
+  "check": "Lennard-Jones = published",
+  "ok": true,
+  "detail": "largest difference 3.1e-10"
+ },
+ {
+  "system": "acetate tip3p",
+  "check": "zinc pairs follow the Lorentz-Berthelot rule",
+  "ok": true,
+  "detail": "largest relative difference 3.3e-09"
+ },
+ {
+  "system": "acetate tip3p",
+  "check": "C4 = zinc-water C4 x polarisability ratio, each atom",
+  "ok": true,
+  "detail": "largest difference 3.3e-07; water 231.6, CT 170.2, C 216.8, O2 91.3, HC 62.1"
+ },
+ {
+  "system": "acetate tip3p",
+  "check": "C4 zero for every pair without zinc",
+  "ok": true,
+  "detail": "36 type pairs"
+ },
+ {
+  "system": "acetate tip3p",
+  "check": "ligand bonds and angles = published",
+  "ok": true,
+  "detail": "6 bonds, 9 angles"
+ },
+ {
+  "system": "acetate tip3p",
+  "check": "one 12-6 + Coulomb force and one C4 force",
+  "ok": true,
+  "detail": "CMMotionRemover, CustomCVForce, CustomNonbondedForce, HarmonicAngleForce, HarmonicBondForce, MonteCarloBarostat, NonbondedForce, PeriodicTorsionForce"
+ },
+ {
+  "system": "acetate tip3p",
+  "check": "atom order equals the file, zinc found",
+  "ok": true,
+  "detail": "1913 atoms, zinc is number 7"
+ },
+ {
+  "system": "acetate tip3p",
+  "check": "charge, sigma, epsilon in OpenMM units",
+  "ok": true,
+  "detail": "largest difference 0e+00 e, 6e-17 nm, 0e+00 kJ/mol"
+ },
+ {
+  "system": "acetate tip3p",
+  "check": "C4 per atom, kcal A^4 to kJ nm^4",
+  "ok": true,
+  "detail": "largest difference 0e+00 kJ nm^4"
+ },
+ {
+  "system": "acetate tip3p",
+  "check": "C4 group: zinc with every other atom, once",
+  "ok": true,
+  "detail": "1 group, 1 x 1912"
+ },
+ {
+  "system": "acetate tip3p",
+  "check": "exclusions = pairs within 3 bonds; 1-4 scaled 1/1.2 and 1/2",
+  "ok": true,
+  "detail": "1926 pairs, 6 of them 1-4; mismatches 0"
+ },
+ {
+  "system": "acetate tip3p",
+  "check": "zinc excluded from nothing",
+  "ok": true,
+  "detail": "both forces share one exclusion list"
+ },
+ {
+  "system": "acetate tip3p",
+  "check": "water geometry",
+  "ok": true,
+  "detail": "O-H 0.9572 0.9572, H-H 1.5136 A"
+ },
+ {
+  "system": "acetate tip3p",
+  "check": "cutoffs 10 A and particle-mesh Ewald",
+  "ok": true,
+  "detail": "Ewald tolerance 0.0005"
+ },
+ {
+  "system": "acetate tip3p",
+  "check": "zinc-ligand energy at 8 distances",
+  "ok": true,
+  "detail": "largest difference 0.0000 kcal/mol, 0.0054 with the run's Ewald setting; at 2.0 A -194.33 against -194.33"
+ },
+ {
+  "system": "acetate tip3p",
+  "check": "zinc-water energy at 8 distances",
+  "ok": true,
+  "detail": "largest difference 0.0000 kcal/mol, 0.0012 with the run's Ewald setting; at 2.0 A -65.25 against -65.25"
+ },
+ {
+  "system": "acetate tip3p",
+  "check": "C4 energy of the whole box",
+  "ok": true,
+  "detail": "largest difference 3.2e-05 kcal/mol, 3 shapes"
+ },
+ {
+  "system": "acetate tip3p",
+  "check": "steered distance and water count",
+  "ok": true,
+  "detail": "largest difference 1.6e-07"
+ },
+ {
+  "system": "acetate tip3p",
+  "check": "total energy against Amber's own engine (sander)",
+  "ok": true,
+  "detail": "OpenMM minus sander [-0.017, -0.018, -0.017] kcal/mol of about -6733"
+ },
+ {
+  "system": "acetate opc",
+  "check": "ligand charges = fitted charges",
+  "ok": true,
+  "detail": "largest difference 1.8e-09 e, sum -1.00000"
+ },
+ {
+  "system": "acetate opc",
+  "check": "zinc 2+, water charges published, all waters alike",
+  "ok": true,
+  "detail": "O 0.0000, H 0.6791, 630 waters"
+ },
+ {
+  "system": "acetate opc",
+  "check": "Lennard-Jones = published",
+  "ok": true,
+  "detail": "largest difference 4.7e-10"
+ },
+ {
+  "system": "acetate opc",
+  "check": "zinc pairs follow the Lorentz-Berthelot rule",
+  "ok": true,
+  "detail": "largest relative difference 1.6e-09"
+ },
+ {
+  "system": "acetate opc",
+  "check": "C4 = zinc-water C4 x polarisability ratio, each atom",
+  "ok": true,
+  "detail": "largest difference 1.6e-07; water 225.0, CT 165.3, C 210.7, O2 88.7, HC 60.3"
+ },
+ {
+  "system": "acetate opc",
+  "check": "C4 zero for every pair without zinc",
+  "ok": true,
+  "detail": "49 type pairs"
+ },
+ {
+  "system": "acetate opc",
+  "check": "ligand bonds and angles = published",
+  "ok": true,
+  "detail": "6 bonds, 9 angles"
+ },
+ {
+  "system": "acetate opc",
+  "check": "one 12-6 + Coulomb force and one C4 force",
+  "ok": true,
+  "detail": "CMMotionRemover, CustomCVForce, CustomNonbondedForce, HarmonicAngleForce, HarmonicBondForce, MonteCarloBarostat, NonbondedForce, PeriodicTorsionForce"
+ },
+ {
+  "system": "acetate opc",
+  "check": "atom order equals the file, zinc found",
+  "ok": true,
+  "detail": "2528 atoms, zinc is number 7"
+ },
+ {
+  "system": "acetate opc",
+  "check": "charge, sigma, epsilon in OpenMM units",
+  "ok": true,
+  "detail": "largest difference 0e+00 e, 6e-17 nm, 0e+00 kJ/mol"
+ },
+ {
+  "system": "acetate opc",
+  "check": "C4 per atom, kcal A^4 to kJ nm^4",
+  "ok": true,
+  "detail": "largest difference 0e+00 kJ nm^4"
+ },
+ {
+  "system": "acetate opc",
+  "check": "C4 group: zinc with every other atom, once",
+  "ok": true,
+  "detail": "1 group, 1 x 2527"
+ },
+ {
+  "system": "acetate opc",
+  "check": "exclusions = pairs within 3 bonds; 1-4 scaled 1/1.2 and 1/2",
+  "ok": true,
+  "detail": "3801 pairs, 6 of them 1-4; mismatches 0"
+ },
+ {
+  "system": "acetate opc",
+  "check": "zinc excluded from nothing",
+  "ok": true,
+  "detail": "both forces share one exclusion list"
+ },
+ {
+  "system": "acetate opc",
+  "check": "water geometry",
+  "ok": true,
+  "detail": "O-H 0.8724 0.8724, H-H 1.3712 A"
+ },
+ {
+  "system": "acetate opc",
+  "check": "cutoffs 10 A and particle-mesh Ewald",
+  "ok": true,
+  "detail": "Ewald tolerance 0.0005"
+ },
+ {
+  "system": "acetate opc",
+  "check": "zinc-ligand energy at 8 distances",
+  "ok": true,
+  "detail": "largest difference 0.0000 kcal/mol, 0.0078 with the run's Ewald setting; at 2.0 A -192.85 against -192.85"
+ },
+ {
+  "system": "acetate opc",
+  "check": "zinc-water energy at 8 distances",
+  "ok": true,
+  "detail": "largest difference 0.0000 kcal/mol, 0.0028 with the run's Ewald setting; at 2.0 A -69.29 against -69.29"
+ },
+ {
+  "system": "acetate opc",
+  "check": "C4 energy of the whole box",
+  "ok": true,
+  "detail": "largest difference 1.7e-05 kcal/mol, 3 shapes"
+ },
+ {
+  "system": "acetate opc",
+  "check": "steered distance and water count",
+  "ok": true,
+  "detail": "largest difference 2.8e-07"
+ },
+ {
+  "system": "acetate opc",
+  "check": "total energy against Amber's own engine (sander)",
+  "ok": true,
+  "detail": "OpenMM minus sander [-0.033, -0.042, -0.04] kcal/mol of about -8393"
+ },
+ {
+  "system": "citrate spce",
+  "check": "ligand charges = fitted charges",
+  "ok": true,
+  "detail": "largest difference 2.6e-09 e, sum -3.00000"
+ },
+ {
+  "system": "citrate spce",
+  "check": "zinc 2+, water charges published, all waters alike",
+  "ok": true,
+  "detail": "O -0.8476, H 0.4238, 2102 waters"
+ },
+ {
+  "system": "citrate spce",
+  "check": "Lennard-Jones = published",
+  "ok": true,
+  "detail": "largest difference 3.0e-10"
+ },
+ {
+  "system": "citrate spce",
+  "check": "zinc pairs follow the Lorentz-Berthelot rule",
+  "ok": true,
+  "detail": "largest relative difference 3.9e-09"
+ },
+ {
+  "system": "citrate spce",
+  "check": "C4 = zinc-water C4 x polarisability ratio, each atom",
+  "ok": true,
+  "detail": "largest difference 3.3e-07; water 231.2, oh 102.0, o 91.1, c3 169.9, c 216.5, hc 62.0, ho 0.0"
+ },
+ {
+  "system": "citrate spce",
+  "check": "C4 zero for every pair without zinc",
+  "ok": true,
+  "detail": "49 type pairs"
+ },
+ {
+  "system": "citrate spce",
+  "check": "ligand bonds and angles = published",
+  "ok": true,
+  "detail": "17 bonds, 28 angles"
+ },
+ {
+  "system": "citrate spce",
+  "check": "one 12-6 + Coulomb force and one C4 force",
+  "ok": true,
+  "detail": "CMMotionRemover, CustomCVForce, CustomNonbondedForce, HarmonicAngleForce, HarmonicBondForce, MonteCarloBarostat, NonbondedForce, PeriodicTorsionForce"
+ },
+ {
+  "system": "citrate spce",
+  "check": "atom order equals the file, zinc found",
+  "ok": true,
+  "detail": "6325 atoms, zinc is number 18"
+ },
+ {
+  "system": "citrate spce",
+  "check": "charge, sigma, epsilon in OpenMM units",
+  "ok": true,
+  "detail": "largest difference 0e+00 e, 6e-17 nm, 0e+00 kJ/mol"
+ },
+ {
+  "system": "citrate spce",
+  "check": "C4 per atom, kcal A^4 to kJ nm^4",
+  "ok": true,
+  "detail": "largest difference 0e+00 kJ nm^4"
+ },
+ {
+  "system": "citrate spce",
+  "check": "C4 group: zinc with every other atom, once",
+  "ok": true,
+  "detail": "1 group, 1 x 6324"
+ },
+ {
+  "system": "citrate spce",
+  "check": "exclusions = pairs within 3 bonds; 1-4 scaled 1/1.2 and 1/2",
+  "ok": true,
+  "detail": "6390 pairs, 39 of them 1-4; mismatches 0"
+ },
+ {
+  "system": "citrate spce",
+  "check": "zinc excluded from nothing",
+  "ok": true,
+  "detail": "both forces share one exclusion list"
+ },
+ {
+  "system": "citrate spce",
+  "check": "water geometry",
+  "ok": true,
+  "detail": "O-H 1.0000 1.0000, H-H 1.6330 A"
+ },
+ {
+  "system": "citrate spce",
+  "check": "cutoffs 10 A and particle-mesh Ewald",
+  "ok": true,
+  "detail": "Ewald tolerance 0.0005"
+ },
+ {
+  "system": "citrate spce",
+  "check": "zinc-ligand energy at 8 distances",
+  "ok": true,
+  "detail": "largest difference 0.0000 kcal/mol, 0.0109 with the run's Ewald setting; at 2.0 A -258.06 against -258.06"
+ },
+ {
+  "system": "citrate spce",
+  "check": "zinc-water energy at 8 distances",
+  "ok": true,
+  "detail": "largest difference 0.0000 kcal/mol, 0.0008 with the run's Ewald setting; at 2.0 A -65.88 against -65.88"
+ },
+ {
+  "system": "citrate spce",
+  "check": "C4 energy of the whole box",
+  "ok": true,
+  "detail": "largest difference 3.0e-06 kcal/mol, 3 shapes"
+ },
+ {
+  "system": "citrate spce",
+  "check": "steered distance and water count",
+  "ok": true,
+  "detail": "largest difference 3.0e-08"
+ },
+ {
+  "system": "citrate spce",
+  "check": "total energy against Amber's own engine (sander)",
+  "ok": true,
+  "detail": "OpenMM minus sander [-0.007, -0.007, -0.006] kcal/mol of about -24219"
+ },
+ {
+  "system": "citrate tip3p",
+  "check": "ligand charges = fitted charges",
+  "ok": true,
+  "detail": "largest difference 2.6e-09 e, sum -3.00000"
+ },
+ {
+  "system": "citrate tip3p",
+  "check": "zinc 2+, water charges published, all waters alike",
+  "ok": true,
+  "detail": "O -0.8340, H 0.4170, 2103 waters"
+ },
+ {
+  "system": "citrate tip3p",
+  "check": "Lennard-Jones = published",
+  "ok": true,
+  "detail": "largest difference 3.1e-10"
+ },
+ {
+  "system": "citrate tip3p",
+  "check": "zinc pairs follow the Lorentz-Berthelot rule",
+  "ok": true,
+  "detail": "largest relative difference 3.3e-09"
+ },
+ {
+  "system": "citrate tip3p",
+  "check": "C4 = zinc-water C4 x polarisability ratio, each atom",
+  "ok": true,
+  "detail": "largest difference 3.3e-07; water 231.6, oh 102.2, o 91.3, c3 170.2, c 216.8, hc 62.1, ho 0.0"
+ },
+ {
+  "system": "citrate tip3p",
+  "check": "C4 zero for every pair without zinc",
+  "ok": true,
+  "detail": "49 type pairs"
+ },
+ {
+  "system": "citrate tip3p",
+  "check": "ligand bonds and angles = published",
+  "ok": true,
+  "detail": "17 bonds, 28 angles"
+ },
+ {
+  "system": "citrate tip3p",
+  "check": "one 12-6 + Coulomb force and one C4 force",
+  "ok": true,
+  "detail": "CMMotionRemover, CustomCVForce, CustomNonbondedForce, HarmonicAngleForce, HarmonicBondForce, MonteCarloBarostat, NonbondedForce, PeriodicTorsionForce"
+ },
+ {
+  "system": "citrate tip3p",
+  "check": "atom order equals the file, zinc found",
+  "ok": true,
+  "detail": "6328 atoms, zinc is number 18"
+ },
+ {
+  "system": "citrate tip3p",
+  "check": "charge, sigma, epsilon in OpenMM units",
+  "ok": true,
+  "detail": "largest difference 0e+00 e, 6e-17 nm, 0e+00 kJ/mol"
+ },
+ {
+  "system": "citrate tip3p",
+  "check": "C4 per atom, kcal A^4 to kJ nm^4",
+  "ok": true,
+  "detail": "largest difference 0e+00 kJ nm^4"
+ },
+ {
+  "system": "citrate tip3p",
+  "check": "C4 group: zinc with every other atom, once",
+  "ok": true,
+  "detail": "1 group, 1 x 6327"
+ },
+ {
+  "system": "citrate tip3p",
+  "check": "exclusions = pairs within 3 bonds; 1-4 scaled 1/1.2 and 1/2",
+  "ok": true,
+  "detail": "6393 pairs, 39 of them 1-4; mismatches 0"
+ },
+ {
+  "system": "citrate tip3p",
+  "check": "zinc excluded from nothing",
+  "ok": true,
+  "detail": "both forces share one exclusion list"
+ },
+ {
+  "system": "citrate tip3p",
+  "check": "water geometry",
+  "ok": true,
+  "detail": "O-H 0.9572 0.9572, H-H 1.5136 A"
+ },
+ {
+  "system": "citrate tip3p",
+  "check": "cutoffs 10 A and particle-mesh Ewald",
+  "ok": true,
+  "detail": "Ewald tolerance 0.0005"
+ },
+ {
+  "system": "citrate tip3p",
+  "check": "zinc-ligand energy at 8 distances",
+  "ok": true,
+  "detail": "largest difference 0.0000 kcal/mol, 0.0109 with the run's Ewald setting; at 2.0 A -260.17 against -260.17"
+ },
+ {
+  "system": "citrate tip3p",
+  "check": "zinc-water energy at 8 distances",
+  "ok": true,
+  "detail": "largest difference 0.0000 kcal/mol, 0.0025 with the run's Ewald setting; at 2.0 A -64.71 against -64.71"
+ },
+ {
+  "system": "citrate tip3p",
+  "check": "C4 energy of the whole box",
+  "ok": true,
+  "detail": "largest difference 4.0e-05 kcal/mol, 3 shapes"
+ },
+ {
+  "system": "citrate tip3p",
+  "check": "steered distance and water count",
+  "ok": true,
+  "detail": "largest difference 3.9e-07"
+ },
+ {
+  "system": "citrate tip3p",
+  "check": "total energy against Amber's own engine (sander)",
+  "ok": true,
+  "detail": "OpenMM minus sander [0.006, 0.004, 0.008] kcal/mol of about -20902"
+ },
+ {
+  "system": "phthalate spce",
+  "check": "ligand charges = fitted charges",
+  "ok": true,
+  "detail": "largest difference 1.9e-09 e, sum -2.00000"
+ },
+ {
+  "system": "phthalate spce",
+  "check": "zinc 2+, water charges published, all waters alike",
+  "ok": true,
+  "detail": "O -0.8476, H 0.4238, 2335 waters"
+ },
+ {
+  "system": "phthalate spce",
+  "check": "Lennard-Jones = published",
+  "ok": true,
+  "detail": "largest difference 4.5e-10"
+ },
+ {
+  "system": "phthalate spce",
+  "check": "zinc pairs follow the Lorentz-Berthelot rule",
+  "ok": true,
+  "detail": "largest relative difference 3.4e-09"
+ },
+ {
+  "system": "phthalate spce",
+  "check": "C4 = zinc-water C4 x polarisability ratio, each atom",
+  "ok": true,
+  "detail": "largest difference 9.4e-08; water 231.2, o 91.1, c 216.5, ca 216.5, ha 62.0"
+ },
+ {
+  "system": "phthalate spce",
+  "check": "C4 zero for every pair without zinc",
+  "ok": true,
+  "detail": "25 type pairs"
+ },
+ {
+  "system": "phthalate spce",
+  "check": "ligand bonds and angles = published",
+  "ok": true,
+  "detail": "16 bonds, 24 angles"
+ },
+ {
+  "system": "phthalate spce",
+  "check": "one 12-6 + Coulomb force and one C4 force",
+  "ok": true,
+  "detail": "CMMotionRemover, CustomCVForce, CustomNonbondedForce, HarmonicAngleForce, HarmonicBondForce, MonteCarloBarostat, NonbondedForce, PeriodicTorsionForce"
+ },
+ {
+  "system": "phthalate spce",
+  "check": "atom order equals the file, zinc found",
+  "ok": true,
+  "detail": "7022 atoms, zinc is number 16"
+ },
+ {
+  "system": "phthalate spce",
+  "check": "charge, sigma, epsilon in OpenMM units",
+  "ok": true,
+  "detail": "largest difference 0e+00 e, 6e-17 nm, 0e+00 kJ/mol"
+ },
+ {
+  "system": "phthalate spce",
+  "check": "C4 per atom, kcal A^4 to kJ nm^4",
+  "ok": true,
+  "detail": "largest difference 0e+00 kJ nm^4"
+ },
+ {
+  "system": "phthalate spce",
+  "check": "C4 group: zinc with every other atom, once",
+  "ok": true,
+  "detail": "1 group, 1 x 7021"
+ },
+ {
+  "system": "phthalate spce",
+  "check": "exclusions = pairs within 3 bonds; 1-4 scaled 1/1.2 and 1/2",
+  "ok": true,
+  "detail": "7074 pairs, 29 of them 1-4; mismatches 0"
+ },
+ {
+  "system": "phthalate spce",
+  "check": "zinc excluded from nothing",
+  "ok": true,
+  "detail": "both forces share one exclusion list"
+ },
+ {
+  "system": "phthalate spce",
+  "check": "water geometry",
+  "ok": true,
+  "detail": "O-H 1.0000 1.0000, H-H 1.6330 A"
+ },
+ {
+  "system": "phthalate spce",
+  "check": "cutoffs 10 A and particle-mesh Ewald",
+  "ok": true,
+  "detail": "Ewald tolerance 0.0005"
+ },
+ {
+  "system": "phthalate spce",
+  "check": "zinc-ligand energy at 8 distances",
+  "ok": true,
+  "detail": "largest difference 0.0000 kcal/mol, 0.0099 with the run's Ewald setting; at 2.0 A -305.86 against -305.86"
+ },
+ {
+  "system": "phthalate spce",
+  "check": "zinc-water energy at 8 distances",
+  "ok": true,
+  "detail": "largest difference 0.0000 kcal/mol, 0.0013 with the run's Ewald setting; at 2.0 A -65.87 against -65.87"
+ },
+ {
+  "system": "phthalate spce",
+  "check": "C4 energy of the whole box",
+  "ok": true,
+  "detail": "largest difference 1.3e-05 kcal/mol, 3 shapes"
+ },
+ {
+  "system": "phthalate spce",
+  "check": "steered distance and water count",
+  "ok": true,
+  "detail": "largest difference 7.5e-08"
+ },
+ {
+  "system": "phthalate spce",
+  "check": "total energy against Amber's own engine (sander)",
+  "ok": true,
+  "detail": "OpenMM minus sander [-0.004, -0.004, -0.004] kcal/mol of about -26595"
+ },
+ {
+  "system": "phthalate tip3p",
+  "check": "ligand charges = fitted charges",
+  "ok": true,
+  "detail": "largest difference 1.9e-09 e, sum -2.00000"
+ },
+ {
+  "system": "phthalate tip3p",
+  "check": "zinc 2+, water charges published, all waters alike",
+  "ok": true,
+  "detail": "O -0.8340, H 0.4170, 2335 waters"
+ },
+ {
+  "system": "phthalate tip3p",
+  "check": "Lennard-Jones = published",
+  "ok": true,
+  "detail": "largest difference 4.5e-10"
+ },
+ {
+  "system": "phthalate tip3p",
+  "check": "zinc pairs follow the Lorentz-Berthelot rule",
+  "ok": true,
+  "detail": "largest relative difference 3.7e-09"
+ },
+ {
+  "system": "phthalate tip3p",
+  "check": "C4 = zinc-water C4 x polarisability ratio, each atom",
+  "ok": true,
+  "detail": "largest difference 3.3e-07; water 231.6, o 91.3, c 216.8, ca 216.8, ha 62.1"
+ },
+ {
+  "system": "phthalate tip3p",
+  "check": "C4 zero for every pair without zinc",
+  "ok": true,
+  "detail": "25 type pairs"
+ },
+ {
+  "system": "phthalate tip3p",
+  "check": "ligand bonds and angles = published",
+  "ok": true,
+  "detail": "16 bonds, 24 angles"
+ },
+ {
+  "system": "phthalate tip3p",
+  "check": "one 12-6 + Coulomb force and one C4 force",
+  "ok": true,
+  "detail": "CMMotionRemover, CustomCVForce, CustomNonbondedForce, HarmonicAngleForce, HarmonicBondForce, MonteCarloBarostat, NonbondedForce, PeriodicTorsionForce"
+ },
+ {
+  "system": "phthalate tip3p",
+  "check": "atom order equals the file, zinc found",
+  "ok": true,
+  "detail": "7022 atoms, zinc is number 16"
+ },
+ {
+  "system": "phthalate tip3p",
+  "check": "charge, sigma, epsilon in OpenMM units",
+  "ok": true,
+  "detail": "largest difference 0e+00 e, 6e-17 nm, 0e+00 kJ/mol"
+ },
+ {
+  "system": "phthalate tip3p",
+  "check": "C4 per atom, kcal A^4 to kJ nm^4",
+  "ok": true,
+  "detail": "largest difference 0e+00 kJ nm^4"
+ },
+ {
+  "system": "phthalate tip3p",
+  "check": "C4 group: zinc with every other atom, once",
+  "ok": true,
+  "detail": "1 group, 1 x 7021"
+ },
+ {
+  "system": "phthalate tip3p",
+  "check": "exclusions = pairs within 3 bonds; 1-4 scaled 1/1.2 and 1/2",
+  "ok": true,
+  "detail": "7074 pairs, 29 of them 1-4; mismatches 0"
+ },
+ {
+  "system": "phthalate tip3p",
+  "check": "zinc excluded from nothing",
+  "ok": true,
+  "detail": "both forces share one exclusion list"
+ },
+ {
+  "system": "phthalate tip3p",
+  "check": "water geometry",
+  "ok": true,
+  "detail": "O-H 0.9572 0.9572, H-H 1.5136 A"
+ },
+ {
+  "system": "phthalate tip3p",
+  "check": "cutoffs 10 A and particle-mesh Ewald",
+  "ok": true,
+  "detail": "Ewald tolerance 0.0005"
+ },
+ {
+  "system": "phthalate tip3p",
+  "check": "zinc-ligand energy at 8 distances",
+  "ok": true,
+  "detail": "largest difference 0.0000 kcal/mol, 0.0048 with the run's Ewald setting; at 2.0 A -289.02 against -289.02"
+ },
+ {
+  "system": "phthalate tip3p",
+  "check": "zinc-water energy at 8 distances",
+  "ok": true,
+  "detail": "largest difference 0.0000 kcal/mol, 0.0021 with the run's Ewald setting; at 2.0 A -64.72 against -64.72"
+ },
+ {
+  "system": "phthalate tip3p",
+  "check": "C4 energy of the whole box",
+  "ok": true,
+  "detail": "largest difference 9.3e-05 kcal/mol, 3 shapes"
+ },
+ {
+  "system": "phthalate tip3p",
+  "check": "steered distance and water count",
+  "ok": true,
+  "detail": "largest difference 1.3e-06"
+ },
+ {
+  "system": "phthalate tip3p",
+  "check": "total energy against Amber's own engine (sander)",
+  "ok": true,
+  "detail": "OpenMM minus sander [0.009, 0.009, 0.008] kcal/mol of about -22984"
+ },
+ {
+  "system": "catechol spce",
+  "check": "ligand charges = fitted charges",
+  "ok": true,
+  "detail": "largest difference 2.4e-09 e, sum -2.00000"
+ },
+ {
+  "system": "catechol spce",
+  "check": "zinc 2+, water charges published, all waters alike",
+  "ok": true,
+  "detail": "O -0.8476, H 0.4238, 2264 waters"
+ },
+ {
+  "system": "catechol spce",
+  "check": "Lennard-Jones = published",
+  "ok": true,
+  "detail": "largest difference 4.5e-10"
+ },
+ {
+  "system": "catechol spce",
+  "check": "zinc pairs follow the Lorentz-Berthelot rule",
+  "ok": true,
+  "detail": "largest relative difference 3.4e-09"
+ },
+ {
+  "system": "catechol spce",
+  "check": "C4 = zinc-water C4 x polarisability ratio, each atom",
+  "ok": true,
+  "detail": "largest difference 9.4e-08; water 231.2, o 91.1, ca 216.5, ha 62.0"
+ },
+ {
+  "system": "catechol spce",
+  "check": "C4 zero for every pair without zinc",
+  "ok": true,
+  "detail": "25 type pairs"
+ },
+ {
+  "system": "catechol spce",
+  "check": "ligand bonds and angles = published",
+  "ok": true,
+  "detail": "12 bonds, 18 angles"
+ },
+ {
+  "system": "catechol spce",
+  "check": "one 12-6 + Coulomb force and one C4 force",
+  "ok": true,
+  "detail": "CMMotionRemover, CustomCVForce, CustomNonbondedForce, HarmonicAngleForce, HarmonicBondForce, MonteCarloBarostat, NonbondedForce, PeriodicTorsionForce"
+ },
+ {
+  "system": "catechol spce",
+  "check": "atom order equals the file, zinc found",
+  "ok": true,
+  "detail": "6805 atoms, zinc is number 12"
+ },
+ {
+  "system": "catechol spce",
+  "check": "charge, sigma, epsilon in OpenMM units",
+  "ok": true,
+  "detail": "largest difference 0e+00 e, 6e-17 nm, 0e+00 kJ/mol"
+ },
+ {
+  "system": "catechol spce",
+  "check": "C4 per atom, kcal A^4 to kJ nm^4",
+  "ok": true,
+  "detail": "largest difference 0e+00 kJ nm^4"
+ },
+ {
+  "system": "catechol spce",
+  "check": "C4 group: zinc with every other atom, once",
+  "ok": true,
+  "detail": "1 group, 1 x 6804"
+ },
+ {
+  "system": "catechol spce",
+  "check": "exclusions = pairs within 3 bonds; 1-4 scaled 1/1.2 and 1/2",
+  "ok": true,
+  "detail": "6843 pairs, 21 of them 1-4; mismatches 0"
+ },
+ {
+  "system": "catechol spce",
+  "check": "zinc excluded from nothing",
+  "ok": true,
+  "detail": "both forces share one exclusion list"
+ },
+ {
+  "system": "catechol spce",
+  "check": "water geometry",
+  "ok": true,
+  "detail": "O-H 1.0000 1.0000, H-H 1.6330 A"
+ },
+ {
+  "system": "catechol spce",
+  "check": "cutoffs 10 A and particle-mesh Ewald",
+  "ok": true,
+  "detail": "Ewald tolerance 0.0005"
+ },
+ {
+  "system": "catechol spce",
+  "check": "zinc-ligand energy at 8 distances",
+  "ok": true,
+  "detail": "largest difference 0.0000 kcal/mol, 0.0024 with the run's Ewald setting; at 2.0 A -286.76 against -286.76"
+ },
+ {
+  "system": "catechol spce",
+  "check": "zinc-water energy at 8 distances",
+  "ok": true,
+  "detail": "largest difference 0.0000 kcal/mol, 0.0019 with the run's Ewald setting; at 2.0 A -65.89 against -65.89"
+ },
+ {
+  "system": "catechol spce",
+  "check": "C4 energy of the whole box",
+  "ok": true,
+  "detail": "largest difference 4.5e-06 kcal/mol, 3 shapes"
+ },
+ {
+  "system": "catechol spce",
+  "check": "steered distance and water count",
+  "ok": true,
+  "detail": "largest difference 6.1e-08"
+ },
+ {
+  "system": "catechol spce",
+  "check": "total energy against Amber's own engine (sander)",
+  "ok": true,
+  "detail": "OpenMM minus sander [-0.004, -0.006, -0.003] kcal/mol of about -25951"
+ },
+ {
+  "system": "methylpyridine spce",
+  "check": "ligand charges = fitted charges",
+  "ok": true,
+  "detail": "largest difference 1.4e-09 e, sum -0.00000"
+ },
+ {
+  "system": "methylpyridine spce",
+  "check": "zinc 2+, water charges published, all waters alike",
+  "ok": true,
+  "detail": "O -0.8476, H 0.4238, 2348 waters"
+ },
+ {
+  "system": "methylpyridine spce",
+  "check": "Lennard-Jones = published",
+  "ok": true,
+  "detail": "largest difference 4.5e-10"
+ },
+ {
+  "system": "methylpyridine spce",
+  "check": "zinc pairs follow the Lorentz-Berthelot rule",
+  "ok": true,
+  "detail": "largest relative difference 3.9e-09"
+ },
+ {
+  "system": "methylpyridine spce",
+  "check": "C4 = zinc-water C4 x polarisability ratio, each atom",
+  "ok": true,
+  "detail": "largest difference 3.8e-07; water 231.2, nb 174.5, ca 216.5, c3 169.9, h4 62.0, ha 62.0, hc 62.0"
+ },
+ {
+  "system": "methylpyridine spce",
+  "check": "C4 zero for every pair without zinc",
+  "ok": true,
+  "detail": "64 type pairs"
+ },
+ {
+  "system": "methylpyridine spce",
+  "check": "ligand bonds and angles = published",
+  "ok": true,
+  "detail": "14 bonds, 22 angles"
+ },
+ {
+  "system": "methylpyridine spce",
+  "check": "one 12-6 + Coulomb force and one C4 force",
+  "ok": true,
+  "detail": "CMMotionRemover, CustomCVForce, CustomNonbondedForce, HarmonicAngleForce, HarmonicBondForce, MonteCarloBarostat, NonbondedForce, PeriodicTorsionForce"
+ },
+ {
+  "system": "methylpyridine spce",
+  "check": "atom order equals the file, zinc found",
+  "ok": true,
+  "detail": "7059 atoms, zinc is number 14"
+ },
+ {
+  "system": "methylpyridine spce",
+  "check": "charge, sigma, epsilon in OpenMM units",
+  "ok": true,
+  "detail": "largest difference 0e+00 e, 6e-17 nm, 0e+00 kJ/mol"
+ },
+ {
+  "system": "methylpyridine spce",
+  "check": "C4 per atom, kcal A^4 to kJ nm^4",
+  "ok": true,
+  "detail": "largest difference 0e+00 kJ nm^4"
+ },
+ {
+  "system": "methylpyridine spce",
+  "check": "C4 group: zinc with every other atom, once",
+  "ok": true,
+  "detail": "1 group, 1 x 7058"
+ },
+ {
+  "system": "methylpyridine spce",
+  "check": "exclusions = pairs within 3 bonds; 1-4 scaled 1/1.2 and 1/2",
+  "ok": true,
+  "detail": "7103 pairs, 23 of them 1-4; mismatches 0"
+ },
+ {
+  "system": "methylpyridine spce",
+  "check": "zinc excluded from nothing",
+  "ok": true,
+  "detail": "both forces share one exclusion list"
+ },
+ {
+  "system": "methylpyridine spce",
+  "check": "water geometry",
+  "ok": true,
+  "detail": "O-H 1.0000 1.0000, H-H 1.6330 A"
+ },
+ {
+  "system": "methylpyridine spce",
+  "check": "cutoffs 10 A and particle-mesh Ewald",
+  "ok": true,
+  "detail": "Ewald tolerance 0.0005"
+ },
+ {
+  "system": "methylpyridine spce",
+  "check": "zinc-ligand energy at 8 distances",
+  "ok": true,
+  "detail": "largest difference 0.0000 kcal/mol, 0.0022 with the run's Ewald setting; at 2.0 A -66.04 against -66.04"
+ },
+ {
+  "system": "methylpyridine spce",
+  "check": "zinc-water energy at 8 distances",
+  "ok": true,
+  "detail": "largest difference 0.0000 kcal/mol, 0.0027 with the run's Ewald setting; at 2.0 A -65.89 against -65.89"
+ },
+ {
+  "system": "methylpyridine spce",
+  "check": "C4 energy of the whole box",
+  "ok": true,
+  "detail": "largest difference 2.0e-05 kcal/mol, 3 shapes"
+ },
+ {
+  "system": "methylpyridine spce",
+  "check": "steered distance and water count",
+  "ok": true,
+  "detail": "largest difference 2.6e-07"
+ },
+ {
+  "system": "methylpyridine spce",
+  "check": "total energy against Amber's own engine (sander)",
+  "ok": true,
+  "detail": "OpenMM minus sander [-0.005, -0.006, -0.003] kcal/mol of about -26881"
+ },
+ {
+  "system": "self-test",
+  "check": "five deliberate faults are all caught",
+  "ok": true,
+  "detail": "no fault 0.0000; C4 counted twice 14.4, C4 left out 14.4, C4 in the wrong unit (factor 4.184) 45.9, C4 one atom off 10.1, zinc and water excluded 215.4 kcal/mol"
+ }
+]

@@ -1,0 +1,2990 @@
+{
+ "methylpyridine": {
+  "types": {
+   "N1": {
+    "used": "nb",
+    "antechamber": "nb",
+    "neighbours": [
+     "C2",
+     "C6"
+    ]
+   },
+   "C2": {
+    "used": "ca",
+    "antechamber": "ca",
+    "neighbours": [
+     "N1",
+     "C3",
+     "H2"
+    ]
+   },
+   "C3": {
+    "used": "ca",
+    "antechamber": "ca",
+    "neighbours": [
+     "C2",
+     "C4",
+     "H3"
+    ]
+   },
+   "C4": {
+    "used": "ca",
+    "antechamber": "ca",
+    "neighbours": [
+     "C3",
+     "C5",
+     "C7"
+    ]
+   },
+   "C5": {
+    "used": "ca",
+    "antechamber": "ca",
+    "neighbours": [
+     "C4",
+     "C6",
+     "H5"
+    ]
+   },
+   "C6": {
+    "used": "ca",
+    "antechamber": "ca",
+    "neighbours": [
+     "C5",
+     "N1",
+     "H6"
+    ]
+   },
+   "C7": {
+    "used": "c3",
+    "antechamber": "c3",
+    "neighbours": [
+     "C4",
+     "H71",
+     "H72",
+     "H73"
+    ]
+   },
+   "H2": {
+    "used": "h4",
+    "antechamber": "h4",
+    "neighbours": [
+     "C2"
+    ]
+   },
+   "H3": {
+    "used": "ha",
+    "antechamber": "ha",
+    "neighbours": [
+     "C3"
+    ]
+   },
+   "H5": {
+    "used": "ha",
+    "antechamber": "ha",
+    "neighbours": [
+     "C5"
+    ]
+   },
+   "H6": {
+    "used": "h4",
+    "antechamber": "h4",
+    "neighbours": [
+     "C6"
+    ]
+   },
+   "H71": {
+    "used": "hc",
+    "antechamber": "hc",
+    "neighbours": [
+     "C7"
+    ]
+   },
+   "H72": {
+    "used": "hc",
+    "antechamber": "hc",
+    "neighbours": [
+     "C7"
+    ]
+   },
+   "H73": {
+    "used": "hc",
+    "antechamber": "hc",
+    "neighbours": [
+     "C7"
+    ]
+   }
+  },
+  "spce": {
+   "N1": {
+    "type": "nb",
+    "charge": -0.665533,
+    "rmin_half": 1.824,
+    "epsilon": 0.17,
+    "A_zn": 103098.349,
+    "B_zn": 166.198849,
+    "C4_zn": 174.521
+   },
+   "C2": {
+    "type": "ca",
+    "charge": 0.392846,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 99343.989,
+    "B_zn": 137.589514,
+    "C4_zn": 216.47
+   },
+   "C3": {
+    "type": "ca",
+    "charge": -0.578815,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 99343.989,
+    "B_zn": 137.589514,
+    "C4_zn": 216.47
+   },
+   "C4": {
+    "type": "ca",
+    "charge": 0.60635,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 99343.989,
+    "B_zn": 137.589514,
+    "C4_zn": 216.47
+   },
+   "C5": {
+    "type": "ca",
+    "charge": -0.578815,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 99343.989,
+    "B_zn": 137.589514,
+    "C4_zn": 216.47
+   },
+   "C6": {
+    "type": "ca",
+    "charge": 0.392846,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 99343.989,
+    "B_zn": 137.589514,
+    "C4_zn": 216.47
+   },
+   "C7": {
+    "type": "c3",
+    "charge": -0.5292,
+    "rmin_half": 1.908,
+    "epsilon": 0.1094,
+    "A_zn": 112047.206,
+    "B_zn": 155.183224,
+    "C4_zn": 169.878
+   },
+   "H2": {
+    "type": "h4",
+    "charge": 0.074807,
+    "rmin_half": 1.409,
+    "epsilon": 0.015,
+    "A_zn": 6034.2273,
+    "B_zn": 21.9140967,
+    "C4_zn": 61.963
+   },
+   "H3": {
+    "type": "ha",
+    "charge": 0.194422,
+    "rmin_half": 1.459,
+    "epsilon": 0.015,
+    "A_zn": 7427.64784,
+    "B_zn": 24.3129912,
+    "C4_zn": 61.963
+   },
+   "H5": {
+    "type": "ha",
+    "charge": 0.194422,
+    "rmin_half": 1.459,
+    "epsilon": 0.015,
+    "A_zn": 7427.64784,
+    "B_zn": 24.3129912,
+    "C4_zn": 61.963
+   },
+   "H6": {
+    "type": "h4",
+    "charge": 0.074807,
+    "rmin_half": 1.409,
+    "epsilon": 0.015,
+    "A_zn": 6034.2273,
+    "B_zn": 21.9140967,
+    "C4_zn": 61.963
+   },
+   "H71": {
+    "type": "hc",
+    "charge": 0.140621,
+    "rmin_half": 1.487,
+    "epsilon": 0.0157,
+    "A_zn": 8523.34328,
+    "B_zn": 26.3432788,
+    "C4_zn": 61.963
+   },
+   "H72": {
+    "type": "hc",
+    "charge": 0.140621,
+    "rmin_half": 1.487,
+    "epsilon": 0.0157,
+    "A_zn": 8523.34328,
+    "B_zn": 26.3432788,
+    "C4_zn": 61.963
+   },
+   "H73": {
+    "type": "hc",
+    "charge": 0.140621,
+    "rmin_half": 1.487,
+    "epsilon": 0.0157,
+    "A_zn": 8523.34328,
+    "B_zn": 26.3432788,
+    "C4_zn": 61.963
+   },
+   "Zn": {
+    "charge": 2.0,
+    "rmin_half": 1.454,
+    "epsilon": 0.02639002
+   },
+   "water O": {
+    "charge": -0.8476,
+    "rmin_half": 1.7767,
+    "epsilon": 0.1553,
+    "C4_zn": 231.2
+   }
+  },
+  "pair_energies": {
+   "spce": {
+    "ligand": [
+     {
+      "distance": 1.8,
+      "contact_atom": "N1",
+      "openmm": -27.0921,
+      "openmm_run_setting": -27.0922,
+      "independent": -27.0921,
+      "coulomb": -88.13,
+      "lj": 84.391,
+      "c4": -27.544
+     },
+     {
+      "distance": 2.0,
+      "contact_atom": "N1",
+      "openmm": -66.0354,
+      "openmm_run_setting": -66.0343,
+      "independent": -66.0354,
+      "coulomb": -73.086,
+      "lj": 22.489,
+      "c4": -19.633
+     },
+     {
+      "distance": 2.2,
+      "contact_atom": "N1",
+      "openmm": -65.4352,
+      "openmm_run_setting": -65.4335,
+      "independent": -65.4352,
+      "coulomb": -61.543,
+      "lj": 6.404,
+      "c4": -14.497
+     },
+     {
+      "distance": 2.5,
+      "contact_atom": "N1",
+      "openmm": -53.2688,
+      "openmm_run_setting": -53.2678,
+      "independent": -53.2688,
+      "coulomb": -48.705,
+      "lj": 0.905,
+      "c4": -9.676
+     },
+     {
+      "distance": 3.0,
+      "contact_atom": "N1",
+      "openmm": -36.0454,
+      "openmm_run_setting": -36.0449,
+      "independent": -36.0454,
+      "coulomb": -34.702,
+      "lj": -0.123,
+      "c4": -5.44
+     },
+     {
+      "distance": 4.0,
+      "contact_atom": "N1",
+      "openmm": -18.1482,
+      "openmm_run_setting": -18.1504,
+      "independent": -18.1482,
+      "coulomb": -20.157,
+      "lj": -0.064,
+      "c4": -2.171
+     },
+     {
+      "distance": 5.0,
+      "contact_atom": "N1",
+      "openmm": -9.9802,
+      "openmm_run_setting": -9.982,
+      "independent": -9.9802,
+      "coulomb": -13.179,
+      "lj": -0.021,
+      "c4": -1.049
+     },
+     {
+      "distance": 7.0,
+      "contact_atom": "N1",
+      "openmm": -2.9332,
+      "openmm_run_setting": -2.9324,
+      "independent": -2.9332,
+      "coulomb": -6.929,
+      "lj": -0.003,
+      "c4": -0.32
+     }
+    ],
+    "water": [
+     {
+      "distance": 1.8,
+      "contact_atom": "O",
+      "openmm": -39.6703,
+      "openmm_run_setting": -39.669,
+      "independent": -39.6703,
+      "coulomb": -88.787,
+      "lj": 67.267,
+      "c4": -22.024
+     },
+     {
+      "distance": 2.0,
+      "contact_atom": "O",
+      "openmm": -65.8869,
+      "openmm_run_setting": -65.8852,
+      "independent": -65.8869,
+      "coulomb": -73.247,
+      "lj": 17.932,
+      "c4": -14.45
+     },
+     {
+      "distance": 2.2,
+      "contact_atom": "O",
+      "openmm": -62.2518,
+      "openmm_run_setting": -62.2494,
+      "independent": -62.2518,
+      "coulomb": -61.418,
+      "lj": 5.155,
+      "c4": -9.87
+     },
+     {
+      "distance": 2.5,
+      "contact_atom": "O",
+      "openmm": -49.6004,
+      "openmm_run_setting": -49.5977,
+      "independent": -49.6004,
+      "coulomb": -48.361,
+      "lj": 0.792,
+      "c4": -5.919
+     },
+     {
+      "distance": 3.0,
+      "contact_atom": "O",
+      "openmm": -33.2294,
+      "openmm_run_setting": -33.2291,
+      "independent": -33.2294,
+      "coulomb": -34.228,
+      "lj": -0.044,
+      "c4": -2.854
+     },
+     {
+      "distance": 4.0,
+      "contact_atom": "O",
+      "openmm": -16.6788,
+      "openmm_run_setting": -16.6788,
+      "independent": -16.6788,
+      "coulomb": -19.661,
+      "lj": -0.031,
+      "c4": -0.903
+     },
+     {
+      "distance": 5.0,
+      "contact_atom": "O",
+      "openmm": -9.1617,
+      "openmm_run_setting": -9.16,
+      "independent": -9.1617,
+      "coulomb": -12.719,
+      "lj": -0.009,
+      "c4": -0.37
+     },
+     {
+      "distance": 7.0,
+      "contact_atom": "O",
+      "openmm": -2.6761,
+      "openmm_run_setting": -2.6758,
+      "independent": -2.6761,
+      "coulomb": -6.555,
+      "lj": -0.001,
+      "c4": -0.096
+     }
+    ]
+   }
+  }
+ },
+ "catechol": {
+  "types": {
+   "O1": {
+    "used": "o",
+    "antechamber": "o",
+    "neighbours": [
+     "C1"
+    ]
+   },
+   "O2": {
+    "used": "o",
+    "antechamber": "o",
+    "neighbours": [
+     "C2"
+    ]
+   },
+   "C1": {
+    "used": "ca",
+    "antechamber": "c",
+    "neighbours": [
+     "O1",
+     "C2",
+     "C6"
+    ]
+   },
+   "C2": {
+    "used": "ca",
+    "antechamber": "c",
+    "neighbours": [
+     "O2",
+     "C1",
+     "C3"
+    ]
+   },
+   "C3": {
+    "used": "ca",
+    "antechamber": "cc",
+    "neighbours": [
+     "C2",
+     "C4",
+     "H3"
+    ]
+   },
+   "C4": {
+    "used": "ca",
+    "antechamber": "cd",
+    "neighbours": [
+     "C3",
+     "C5",
+     "H4"
+    ]
+   },
+   "C5": {
+    "used": "ca",
+    "antechamber": "cd",
+    "neighbours": [
+     "C4",
+     "C6",
+     "H5"
+    ]
+   },
+   "C6": {
+    "used": "ca",
+    "antechamber": "cc",
+    "neighbours": [
+     "C5",
+     "C1",
+     "H6"
+    ]
+   },
+   "H3": {
+    "used": "ha",
+    "antechamber": "ha",
+    "neighbours": [
+     "C3"
+    ]
+   },
+   "H4": {
+    "used": "ha",
+    "antechamber": "ha",
+    "neighbours": [
+     "C4"
+    ]
+   },
+   "H5": {
+    "used": "ha",
+    "antechamber": "ha",
+    "neighbours": [
+     "C5"
+    ]
+   },
+   "H6": {
+    "used": "ha",
+    "antechamber": "ha",
+    "neighbours": [
+     "C6"
+    ]
+   }
+  },
+  "spce": {
+   "O1": {
+    "type": "o",
+    "charge": -0.87172,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 62181.4317,
+    "B_zn": 136.073986,
+    "C4_zn": 91.103
+   },
+   "O2": {
+    "type": "o",
+    "charge": -0.87172,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 62181.4317,
+    "B_zn": 136.073986,
+    "C4_zn": 91.103
+   },
+   "C1": {
+    "type": "ca",
+    "charge": 0.464106,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 99343.989,
+    "B_zn": 137.589514,
+    "C4_zn": 216.47
+   },
+   "C2": {
+    "type": "ca",
+    "charge": 0.464106,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 99343.989,
+    "B_zn": 137.589514,
+    "C4_zn": 216.47
+   },
+   "C3": {
+    "type": "ca",
+    "charge": -0.449244,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 99343.989,
+    "B_zn": 137.589514,
+    "C4_zn": 216.47
+   },
+   "C4": {
+    "type": "ca",
+    "charge": -0.315721,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 99343.989,
+    "B_zn": 137.589514,
+    "C4_zn": 216.47
+   },
+   "C5": {
+    "type": "ca",
+    "charge": -0.315721,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 99343.989,
+    "B_zn": 137.589514,
+    "C4_zn": 216.47
+   },
+   "C6": {
+    "type": "ca",
+    "charge": -0.449244,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 99343.989,
+    "B_zn": 137.589514,
+    "C4_zn": 216.47
+   },
+   "H3": {
+    "type": "ha",
+    "charge": 0.096259,
+    "rmin_half": 1.459,
+    "epsilon": 0.015,
+    "A_zn": 7427.64784,
+    "B_zn": 24.3129912,
+    "C4_zn": 61.963
+   },
+   "H4": {
+    "type": "ha",
+    "charge": 0.07632,
+    "rmin_half": 1.459,
+    "epsilon": 0.015,
+    "A_zn": 7427.64784,
+    "B_zn": 24.3129912,
+    "C4_zn": 61.963
+   },
+   "H5": {
+    "type": "ha",
+    "charge": 0.07632,
+    "rmin_half": 1.459,
+    "epsilon": 0.015,
+    "A_zn": 7427.64784,
+    "B_zn": 24.3129912,
+    "C4_zn": 61.963
+   },
+   "H6": {
+    "type": "ha",
+    "charge": 0.096259,
+    "rmin_half": 1.459,
+    "epsilon": 0.015,
+    "A_zn": 7427.64784,
+    "B_zn": 24.3129912,
+    "C4_zn": 61.963
+   },
+   "Zn": {
+    "charge": 2.0,
+    "rmin_half": 1.454,
+    "epsilon": 0.02639002
+   },
+   "water O": {
+    "charge": -0.8476,
+    "rmin_half": 1.7767,
+    "epsilon": 0.1553,
+    "C4_zn": 231.2
+   }
+  },
+  "pair_energies": {
+   "spce": {
+    "ligand": [
+     {
+      "distance": 1.8,
+      "contact_atom": "O1",
+      "openmm": -288.8845,
+      "openmm_run_setting": -288.8863,
+      "independent": -288.8845,
+      "coulomb": -454.656,
+      "lj": 49.614,
+      "c4": -14.304
+     },
+     {
+      "distance": 2.0,
+      "contact_atom": "O1",
+      "openmm": -286.7591,
+      "openmm_run_setting": -286.7612,
+      "independent": -286.7591,
+      "coulomb": -419.801,
+      "lj": 12.918,
+      "c4": -10.281
+     },
+     {
+      "distance": 2.2,
+      "contact_atom": "O1",
+      "openmm": -264.443,
+      "openmm_run_setting": -264.4454,
+      "independent": -264.443,
+      "coulomb": -390.634,
+      "lj": 3.519,
+      "c4": -7.671
+     },
+     {
+      "distance": 2.5,
+      "contact_atom": "O1",
+      "openmm": -229.2159,
+      "openmm_run_setting": -229.2183,
+      "independent": -229.2159,
+      "coulomb": -354.643,
+      "lj": 0.399,
+      "c4": -5.217
+     },
+     {
+      "distance": 3.0,
+      "contact_atom": "O1",
+      "openmm": -181.8096,
+      "openmm_run_setting": -181.8118,
+      "independent": -181.8096,
+      "coulomb": -308.72,
+      "lj": -0.12,
+      "c4": -3.038
+     },
+     {
+      "distance": 4.0,
+      "contact_atom": "O1",
+      "openmm": -118.7515,
+      "openmm_run_setting": -118.7529,
+      "independent": -118.7515,
+      "coulomb": -247.058,
+      "lj": -0.047,
+      "c4": -1.301
+     },
+     {
+      "distance": 5.0,
+      "contact_atom": "O1",
+      "openmm": -78.3593,
+      "openmm_run_setting": -78.361,
+      "independent": -78.3593,
+      "coulomb": -206.845,
+      "lj": -0.016,
+      "c4": -0.662
+     },
+     {
+      "distance": 7.0,
+      "contact_atom": "O1",
+      "openmm": -28.9658,
+      "openmm_run_setting": -28.9635,
+      "independent": -28.9658,
+      "coulomb": -156.746,
+      "lj": -0.002,
+      "c4": -0.175
+     }
+    ],
+    "water": [
+     {
+      "distance": 1.8,
+      "contact_atom": "O",
+      "openmm": -39.6713,
+      "openmm_run_setting": -39.6732,
+      "independent": -39.6713,
+      "coulomb": -88.787,
+      "lj": 67.267,
+      "c4": -22.024
+     },
+     {
+      "distance": 2.0,
+      "contact_atom": "O",
+      "openmm": -65.8877,
+      "openmm_run_setting": -65.8886,
+      "independent": -65.8877,
+      "coulomb": -73.247,
+      "lj": 17.932,
+      "c4": -14.45
+     },
+     {
+      "distance": 2.2,
+      "contact_atom": "O",
+      "openmm": -62.2524,
+      "openmm_run_setting": -62.2526,
+      "independent": -62.2524,
+      "coulomb": -61.418,
+      "lj": 5.155,
+      "c4": -9.87
+     },
+     {
+      "distance": 2.5,
+      "contact_atom": "O",
+      "openmm": -49.6006,
+      "openmm_run_setting": -49.6012,
+      "independent": -49.6006,
+      "coulomb": -48.361,
+      "lj": 0.792,
+      "c4": -5.919
+     },
+     {
+      "distance": 3.0,
+      "contact_atom": "O",
+      "openmm": -33.2292,
+      "openmm_run_setting": -33.2311,
+      "independent": -33.2292,
+      "coulomb": -34.228,
+      "lj": -0.044,
+      "c4": -2.854
+     },
+     {
+      "distance": 4.0,
+      "contact_atom": "O",
+      "openmm": -16.6777,
+      "openmm_run_setting": -16.6792,
+      "independent": -16.6777,
+      "coulomb": -19.661,
+      "lj": -0.031,
+      "c4": -0.903
+     },
+     {
+      "distance": 5.0,
+      "contact_atom": "O",
+      "openmm": -9.16,
+      "openmm_run_setting": -9.1603,
+      "independent": -9.16,
+      "coulomb": -12.719,
+      "lj": -0.009,
+      "c4": -0.37
+     },
+     {
+      "distance": 7.0,
+      "contact_atom": "O",
+      "openmm": -2.6743,
+      "openmm_run_setting": -2.6751,
+      "independent": -2.6743,
+      "coulomb": -6.555,
+      "lj": -0.001,
+      "c4": -0.096
+     }
+    ]
+   }
+  }
+ },
+ "acetate": {
+  "spce": {
+   "C1": {
+    "type": "CT",
+    "charge": -0.488189,
+    "rmin_half": 1.908,
+    "epsilon": 0.1094,
+    "A_zn": 112047.206,
+    "B_zn": 155.183224,
+    "C4_zn": 169.878
+   },
+   "C2": {
+    "type": "C",
+    "charge": 0.985701,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 99343.989,
+    "B_zn": 137.589514,
+    "C4_zn": 216.47
+   },
+   "O1": {
+    "type": "O2",
+    "charge": -0.861456,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 62181.4317,
+    "B_zn": 136.073986,
+    "C4_zn": 91.103
+   },
+   "O2": {
+    "type": "O2",
+    "charge": -0.861456,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 62181.4317,
+    "B_zn": 136.073986,
+    "C4_zn": 91.103
+   },
+   "H1": {
+    "type": "HC",
+    "charge": 0.075133,
+    "rmin_half": 1.487,
+    "epsilon": 0.0157,
+    "A_zn": 8523.34328,
+    "B_zn": 26.3432788,
+    "C4_zn": 61.963
+   },
+   "H2": {
+    "type": "HC",
+    "charge": 0.075133,
+    "rmin_half": 1.487,
+    "epsilon": 0.0157,
+    "A_zn": 8523.34328,
+    "B_zn": 26.3432788,
+    "C4_zn": 61.963
+   },
+   "H3": {
+    "type": "HC",
+    "charge": 0.075133,
+    "rmin_half": 1.487,
+    "epsilon": 0.0157,
+    "A_zn": 8523.34328,
+    "B_zn": 26.3432788,
+    "C4_zn": 61.963
+   },
+   "Zn": {
+    "charge": 2.0,
+    "rmin_half": 1.454,
+    "epsilon": 0.02639002
+   },
+   "water O": {
+    "charge": -0.8476,
+    "rmin_half": 1.7767,
+    "epsilon": 0.1553,
+    "C4_zn": 231.2
+   }
+  },
+  "pair_energies": {
+   "spce": {
+    "ligand": [
+     {
+      "distance": 1.8,
+      "contact_atom": "O1",
+      "openmm": -185.7681,
+      "openmm_run_setting": -185.7629,
+      "independent": -185.7681,
+      "coulomb": -297.322,
+      "lj": 49.661,
+      "c4": -12.961
+     },
+     {
+      "distance": 2.0,
+      "contact_atom": "O1",
+      "openmm": -190.9419,
+      "openmm_run_setting": -190.9364,
+      "independent": -190.9419,
+      "coulomb": -269.552,
+      "lj": 12.947,
+      "c4": -9.107
+     },
+     {
+      "distance": 2.2,
+      "contact_atom": "O1",
+      "openmm": -175.2493,
+      "openmm_run_setting": -175.2439,
+      "independent": -175.2494,
+      "coulomb": -246.823,
+      "lj": 3.539,
+      "c4": -6.645
+     },
+     {
+      "distance": 2.5,
+      "contact_atom": "O1",
+      "openmm": -148.9136,
+      "openmm_run_setting": -148.9091,
+      "independent": -148.9136,
+      "coulomb": -219.485,
+      "lj": 0.412,
+      "c4": -4.376
+     },
+     {
+      "distance": 3.0,
+      "contact_atom": "O1",
+      "openmm": -114.1267,
+      "openmm_run_setting": -114.1223,
+      "independent": -114.1267,
+      "coulomb": -185.851,
+      "lj": -0.111,
+      "c4": -2.426
+     },
+     {
+      "distance": 4.0,
+      "contact_atom": "O1",
+      "openmm": -70.5134,
+      "openmm_run_setting": -70.5082,
+      "independent": -70.5134,
+      "coulomb": -143.112,
+      "lj": -0.043,
+      "c4": -0.959
+     },
+     {
+      "distance": 5.0,
+      "contact_atom": "O1",
+      "openmm": -44.5094,
+      "openmm_run_setting": -44.5042,
+      "independent": -44.5094,
+      "coulomb": -116.82,
+      "lj": -0.014,
+      "c4": -0.463
+     },
+     {
+      "distance": 7.0,
+      "contact_atom": "O1",
+      "openmm": -15.2627,
+      "openmm_run_setting": -15.2583,
+      "independent": -15.2627,
+      "coulomb": -85.812,
+      "lj": -0.002,
+      "c4": -0.144
+     }
+    ],
+    "water": [
+     {
+      "distance": 1.8,
+      "contact_atom": "O",
+      "openmm": -40.1131,
+      "openmm_run_setting": -40.1156,
+      "independent": -40.1131,
+      "coulomb": -88.787,
+      "lj": 67.267,
+      "c4": -22.024
+     },
+     {
+      "distance": 2.0,
+      "contact_atom": "O",
+      "openmm": -66.319,
+      "openmm_run_setting": -66.3215,
+      "independent": -66.319,
+      "coulomb": -73.247,
+      "lj": 17.932,
+      "c4": -14.45
+     },
+     {
+      "distance": 2.2,
+      "contact_atom": "O",
+      "openmm": -62.6732,
+      "openmm_run_setting": -62.6751,
+      "independent": -62.6732,
+      "coulomb": -61.418,
+      "lj": 5.155,
+      "c4": -9.87
+     },
+     {
+      "distance": 2.5,
+      "contact_atom": "O",
+      "openmm": -50.0055,
+      "openmm_run_setting": -50.0066,
+      "independent": -50.0055,
+      "coulomb": -48.361,
+      "lj": 0.792,
+      "c4": -5.919
+     },
+     {
+      "distance": 3.0,
+      "contact_atom": "O",
+      "openmm": -33.6073,
+      "openmm_run_setting": -33.609,
+      "independent": -33.6073,
+      "coulomb": -34.228,
+      "lj": -0.044,
+      "c4": -2.854
+     },
+     {
+      "distance": 4.0,
+      "contact_atom": "O",
+      "openmm": -17.0008,
+      "openmm_run_setting": -17.0022,
+      "independent": -17.0008,
+      "coulomb": -19.661,
+      "lj": -0.031,
+      "c4": -0.903
+     },
+     {
+      "distance": 5.0,
+      "contact_atom": "O",
+      "openmm": -9.4256,
+      "openmm_run_setting": -9.426,
+      "independent": -9.4256,
+      "coulomb": -12.719,
+      "lj": -0.009,
+      "c4": -0.37
+     },
+     {
+      "distance": 7.0,
+      "contact_atom": "O",
+      "openmm": -2.8151,
+      "openmm_run_setting": -2.8167,
+      "independent": -2.8151,
+      "coulomb": -6.555,
+      "lj": -0.001,
+      "c4": -0.096
+     }
+    ]
+   },
+   "tip3p": {
+    "ligand": [
+     {
+      "distance": 1.8,
+      "contact_atom": "O1",
+      "openmm": -189.186,
+      "openmm_run_setting": -189.1822,
+      "independent": -189.186,
+      "coulomb": -300.705,
+      "lj": 50.076,
+      "c4": -12.935
+     },
+     {
+      "distance": 2.0,
+      "contact_atom": "O1",
+      "openmm": -194.3275,
+      "openmm_run_setting": -194.3241,
+      "independent": -194.3275,
+      "coulomb": -272.597,
+      "lj": 13.056,
+      "c4": -9.089
+     },
+     {
+      "distance": 2.2,
+      "contact_atom": "O1",
+      "openmm": -178.4219,
+      "openmm_run_setting": -178.4184,
+      "independent": -178.422,
+      "coulomb": -249.579,
+      "lj": 3.57,
+      "c4": -6.633
+     },
+     {
+      "distance": 2.5,
+      "contact_atom": "O1",
+      "openmm": -151.7442,
+      "openmm_run_setting": -151.7393,
+      "independent": -151.7442,
+      "coulomb": -221.879,
+      "lj": 0.417,
+      "c4": -4.368
+     },
+     {
+      "distance": 3.0,
+      "contact_atom": "O1",
+      "openmm": -116.4827,
+      "openmm_run_setting": -116.4773,
+      "independent": -116.4827,
+      "coulomb": -187.784,
+      "lj": -0.112,
+      "c4": -2.423
+     },
+     {
+      "distance": 4.0,
+      "contact_atom": "O1",
+      "openmm": -72.2175,
+      "openmm_run_setting": -72.2124,
+      "independent": -72.2175,
+      "coulomb": -144.451,
+      "lj": -0.044,
+      "c4": -0.958
+     },
+     {
+      "distance": 5.0,
+      "contact_atom": "O1",
+      "openmm": -45.7761,
+      "openmm_run_setting": -45.7717,
+      "independent": -45.7761,
+      "coulomb": -117.802,
+      "lj": -0.014,
+      "c4": -0.463
+     },
+     {
+      "distance": 7.0,
+      "contact_atom": "O1",
+      "openmm": -15.8861,
+      "openmm_run_setting": -15.8817,
+      "independent": -15.8862,
+      "coulomb": -86.405,
+      "lj": -0.002,
+      "c4": -0.144
+     }
+    ],
+    "water": [
+     {
+      "distance": 1.8,
+      "contact_atom": "O",
+      "openmm": -40.2438,
+      "openmm_run_setting": -40.2432,
+      "independent": -40.2438,
+      "coulomb": -86.444,
+      "lj": 64.976,
+      "c4": -22.062
+     },
+     {
+      "distance": 2.0,
+      "contact_atom": "O",
+      "openmm": -65.251,
+      "openmm_run_setting": -65.25,
+      "independent": -65.251,
+      "coulomb": -71.384,
+      "lj": 17.306,
+      "c4": -14.475
+     },
+     {
+      "distance": 2.2,
+      "contact_atom": "O",
+      "openmm": -61.5174,
+      "openmm_run_setting": -61.5164,
+      "independent": -61.5174,
+      "coulomb": -59.913,
+      "lj": 4.966,
+      "c4": -9.887
+     },
+     {
+      "distance": 2.5,
+      "contact_atom": "O",
+      "openmm": -49.0726,
+      "openmm_run_setting": -49.0723,
+      "independent": -49.0726,
+      "coulomb": -47.24,
+      "lj": 0.758,
+      "c4": -5.929
+     },
+     {
+      "distance": 3.0,
+      "contact_atom": "O",
+      "openmm": -33.0307,
+      "openmm_run_setting": -33.0297,
+      "independent": -33.0307,
+      "coulomb": -33.503,
+      "lj": -0.045,
+      "c4": -2.859
+     },
+     {
+      "distance": 4.0,
+      "contact_atom": "O",
+      "openmm": -16.7864,
+      "openmm_run_setting": -16.7856,
+      "independent": -16.7864,
+      "coulomb": -19.307,
+      "lj": -0.03,
+      "c4": -0.905
+     },
+     {
+      "distance": 5.0,
+      "contact_atom": "O",
+      "openmm": -9.3581,
+      "openmm_run_setting": -9.3572,
+      "independent": -9.3581,
+      "coulomb": -12.52,
+      "lj": -0.009,
+      "c4": -0.371
+     },
+     {
+      "distance": 7.0,
+      "contact_atom": "O",
+      "openmm": -2.8344,
+      "openmm_run_setting": -2.8333,
+      "independent": -2.8344,
+      "coulomb": -6.474,
+      "lj": -0.001,
+      "c4": -0.096
+     }
+    ]
+   },
+   "opc": {
+    "ligand": [
+     {
+      "distance": 1.8,
+      "contact_atom": "O1",
+      "openmm": -196.069,
+      "openmm_run_setting": -196.0646,
+      "independent": -196.069,
+      "coulomb": -295.057,
+      "lj": 37.906,
+      "c4": -12.621
+     },
+     {
+      "distance": 2.0,
+      "contact_atom": "O1",
+      "openmm": -192.8517,
+      "openmm_run_setting": -192.848,
+      "independent": -192.8517,
+      "coulomb": -267.425,
+      "lj": 9.825,
+      "c4": -8.873
+     },
+     {
+      "distance": 2.2,
+      "contact_atom": "O1",
+      "openmm": -175.1203,
+      "openmm_run_setting": -175.1166,
+      "independent": -175.1204,
+      "coulomb": -244.828,
+      "lj": 2.652,
+      "c4": -6.478
+     },
+     {
+      "distance": 2.5,
+      "contact_atom": "O1",
+      "openmm": -148.264,
+      "openmm_run_setting": -148.2587,
+      "independent": -148.264,
+      "coulomb": -217.672,
+      "lj": 0.286,
+      "c4": -4.269
+     },
+     {
+      "distance": 3.0,
+      "contact_atom": "O1",
+      "openmm": -113.6418,
+      "openmm_run_setting": -113.6346,
+      "independent": -113.6418,
+      "coulomb": -184.303,
+      "lj": -0.096,
+      "c4": -2.369
+     },
+     {
+      "distance": 4.0,
+      "contact_atom": "O1",
+      "openmm": -70.437,
+      "openmm_run_setting": -70.4306,
+      "independent": -70.437,
+      "coulomb": -141.963,
+      "lj": -0.035,
+      "c4": -0.937
+     },
+     {
+      "distance": 5.0,
+      "contact_atom": "O1",
+      "openmm": -44.6619,
+      "openmm_run_setting": -44.6564,
+      "independent": -44.6619,
+      "coulomb": -115.941,
+      "lj": -0.011,
+      "c4": -0.452
+     },
+     {
+      "distance": 7.0,
+      "contact_atom": "O1",
+      "openmm": -15.5264,
+      "openmm_run_setting": -15.5186,
+      "independent": -15.5264,
+      "coulomb": -85.256,
+      "lj": -0.002,
+      "c4": -0.147
+     }
+    ],
+    "water": [
+     {
+      "distance": 1.8,
+      "contact_atom": "O",
+      "openmm": -47.7512,
+      "openmm_run_setting": -47.753,
+      "independent": -47.7512,
+      "coulomb": -90.365,
+      "lj": 60.57,
+      "c4": -21.433
+     },
+     {
+      "distance": 2.0,
+      "contact_atom": "O",
+      "openmm": -69.2905,
+      "openmm_run_setting": -69.2927,
+      "independent": -69.2905,
+      "coulomb": -74.808,
+      "lj": 16.087,
+      "c4": -14.063
+     },
+     {
+      "distance": 2.2,
+      "contact_atom": "O",
+      "openmm": -64.4083,
+      "openmm_run_setting": -64.4104,
+      "independent": -64.4083,
+      "coulomb": -62.903,
+      "lj": 4.591,
+      "c4": -9.605
+     },
+     {
+      "distance": 2.5,
+      "contact_atom": "O",
+      "openmm": -51.2379,
+      "openmm_run_setting": -51.2392,
+      "independent": -51.2379,
+      "coulomb": -49.695,
+      "lj": 0.685,
+      "c4": -5.76
+     },
+     {
+      "distance": 3.0,
+      "contact_atom": "O",
+      "openmm": -34.5693,
+      "openmm_run_setting": -34.5719,
+      "independent": -34.5693,
+      "coulomb": -35.314,
+      "lj": -0.05,
+      "c4": -2.778
+     },
+     {
+      "distance": 4.0,
+      "contact_atom": "O",
+      "openmm": -17.6396,
+      "openmm_run_setting": -17.6424,
+      "independent": -17.6396,
+      "coulomb": -20.389,
+      "lj": -0.03,
+      "c4": -0.879
+     },
+     {
+      "distance": 5.0,
+      "contact_atom": "O",
+      "openmm": -9.851,
+      "openmm_run_setting": -9.8535,
+      "independent": -9.851,
+      "coulomb": -13.231,
+      "lj": -0.009,
+      "c4": -0.36
+     },
+     {
+      "distance": 7.0,
+      "contact_atom": "O",
+      "openmm": -2.9855,
+      "openmm_run_setting": -2.986,
+      "independent": -2.9855,
+      "coulomb": -6.844,
+      "lj": -0.001,
+      "c4": -0.094
+     }
+    ]
+   }
+  },
+  "tip3p": {
+   "C1": {
+    "type": "CT",
+    "charge": -0.488189,
+    "rmin_half": 1.908,
+    "epsilon": 0.1094,
+    "A_zn": 112953.287,
+    "B_zn": 156.159233,
+    "C4_zn": 170.171
+   },
+   "C2": {
+    "type": "C",
+    "charge": 0.985701,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 100147.345,
+    "B_zn": 138.454868,
+    "C4_zn": 216.844
+   },
+   "O1": {
+    "type": "O2",
+    "charge": -0.861456,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 62701.9912,
+    "B_zn": 136.949165,
+    "C4_zn": 91.261
+   },
+   "O2": {
+    "type": "O2",
+    "charge": -0.861456,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 62701.9912,
+    "B_zn": 136.949165,
+    "C4_zn": 91.261
+   },
+   "H1": {
+    "type": "HC",
+    "charge": 0.075133,
+    "rmin_half": 1.487,
+    "epsilon": 0.0157,
+    "A_zn": 8596.65807,
+    "B_zn": 26.5157331,
+    "C4_zn": 62.07
+   },
+   "H2": {
+    "type": "HC",
+    "charge": 0.075133,
+    "rmin_half": 1.487,
+    "epsilon": 0.0157,
+    "A_zn": 8596.65807,
+    "B_zn": 26.5157331,
+    "C4_zn": 62.07
+   },
+   "H3": {
+    "type": "HC",
+    "charge": 0.075133,
+    "rmin_half": 1.487,
+    "epsilon": 0.0157,
+    "A_zn": 8596.65807,
+    "B_zn": 26.5157331,
+    "C4_zn": 62.07
+   },
+   "Zn": {
+    "charge": 2.0,
+    "rmin_half": 1.455,
+    "epsilon": 0.02662782
+   },
+   "water O": {
+    "charge": -0.834,
+    "rmin_half": 1.7683,
+    "epsilon": 0.152,
+    "C4_zn": 231.6
+   }
+  },
+  "opc": {
+   "C1": {
+    "type": "CT",
+    "charge": -0.488189,
+    "rmin_half": 1.908,
+    "epsilon": 0.1094,
+    "A_zn": 86753.819,
+    "B_zn": 127.019618,
+    "C4_zn": 165.322
+   },
+   "C2": {
+    "type": "C",
+    "charge": 0.985701,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 76918.2096,
+    "B_zn": 112.618922,
+    "C4_zn": 210.665
+   },
+   "O1": {
+    "type": "O2",
+    "charge": -0.861456,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 47720.4346,
+    "B_zn": 110.886631,
+    "C4_zn": 88.66
+   },
+   "O2": {
+    "type": "O2",
+    "charge": -0.861456,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 47720.4346,
+    "B_zn": 110.886631,
+    "C4_zn": 88.66
+   },
+   "H1": {
+    "type": "HC",
+    "charge": 0.075133,
+    "rmin_half": 1.487,
+    "epsilon": 0.0157,
+    "A_zn": 6494.56463,
+    "B_zn": 21.3905575,
+    "C4_zn": 60.301
+   },
+   "H2": {
+    "type": "HC",
+    "charge": 0.075133,
+    "rmin_half": 1.487,
+    "epsilon": 0.0157,
+    "A_zn": 6494.56463,
+    "B_zn": 21.3905575,
+    "C4_zn": 60.301
+   },
+   "H3": {
+    "type": "HC",
+    "charge": 0.075133,
+    "rmin_half": 1.487,
+    "epsilon": 0.0157,
+    "A_zn": 6494.56463,
+    "B_zn": 21.3905575,
+    "C4_zn": 60.301
+   },
+   "Zn": {
+    "charge": 2.0,
+    "rmin_half": 1.423,
+    "epsilon": 0.01975917
+   },
+   "water O": {
+    "charge": 0.0,
+    "rmin_half": 1.7772,
+    "epsilon": 0.2128,
+    "C4_zn": 225.0
+   }
+  }
+ },
+ "citrate": {
+  "spce": {
+   "O7": {
+    "type": "oh",
+    "charge": -0.814455,
+    "rmin_half": 1.721,
+    "epsilon": 0.2104,
+    "A_zn": 78192.9293,
+    "B_zn": 152.66346,
+    "C4_zn": 101.991
+   },
+   "O61": {
+    "type": "o",
+    "charge": -0.800027,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 62181.4317,
+    "B_zn": 136.073986,
+    "C4_zn": 91.103
+   },
+   "O62": {
+    "type": "o",
+    "charge": -0.800027,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 62181.4317,
+    "B_zn": 136.073986,
+    "C4_zn": 91.103
+   },
+   "O11": {
+    "type": "o",
+    "charge": -0.905485,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 62181.4317,
+    "B_zn": 136.073986,
+    "C4_zn": 91.103
+   },
+   "O12": {
+    "type": "o",
+    "charge": -0.905485,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 62181.4317,
+    "B_zn": 136.073986,
+    "C4_zn": 91.103
+   },
+   "O51": {
+    "type": "o",
+    "charge": -0.905485,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 62181.4317,
+    "B_zn": 136.073986,
+    "C4_zn": 91.103
+   },
+   "O52": {
+    "type": "o",
+    "charge": -0.905485,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 62181.4317,
+    "B_zn": 136.073986,
+    "C4_zn": 91.103
+   },
+   "C3": {
+    "type": "c3",
+    "charge": 0.63669,
+    "rmin_half": 1.908,
+    "epsilon": 0.1094,
+    "A_zn": 112047.206,
+    "B_zn": 155.183224,
+    "C4_zn": 169.878
+   },
+   "C2": {
+    "type": "c3",
+    "charge": -0.332844,
+    "rmin_half": 1.908,
+    "epsilon": 0.1094,
+    "A_zn": 112047.206,
+    "B_zn": 155.183224,
+    "C4_zn": 169.878
+   },
+   "C4": {
+    "type": "c3",
+    "charge": -0.332844,
+    "rmin_half": 1.908,
+    "epsilon": 0.1094,
+    "A_zn": 112047.206,
+    "B_zn": 155.183224,
+    "C4_zn": 169.878
+   },
+   "C6": {
+    "type": "c",
+    "charge": 0.625826,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 99343.989,
+    "B_zn": 137.589514,
+    "C4_zn": 216.47
+   },
+   "C1": {
+    "type": "c",
+    "charge": 1.018473,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 99343.989,
+    "B_zn": 137.589514,
+    "C4_zn": 216.47
+   },
+   "C5": {
+    "type": "c",
+    "charge": 1.018473,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 99343.989,
+    "B_zn": 137.589514,
+    "C4_zn": 216.47
+   },
+   "H21": {
+    "type": "hc",
+    "charge": 0.005284,
+    "rmin_half": 1.487,
+    "epsilon": 0.0157,
+    "A_zn": 8523.34328,
+    "B_zn": 26.3432788,
+    "C4_zn": 61.963
+   },
+   "H22": {
+    "type": "hc",
+    "charge": 0.005284,
+    "rmin_half": 1.487,
+    "epsilon": 0.0157,
+    "A_zn": 8523.34328,
+    "B_zn": 26.3432788,
+    "C4_zn": 61.963
+   },
+   "H41": {
+    "type": "hc",
+    "charge": 0.005284,
+    "rmin_half": 1.487,
+    "epsilon": 0.0157,
+    "A_zn": 8523.34328,
+    "B_zn": 26.3432788,
+    "C4_zn": 61.963
+   },
+   "H42": {
+    "type": "hc",
+    "charge": 0.005284,
+    "rmin_half": 1.487,
+    "epsilon": 0.0157,
+    "A_zn": 8523.34328,
+    "B_zn": 26.3432788,
+    "C4_zn": 61.963
+   },
+   "H7": {
+    "type": "ho",
+    "charge": 0.381539,
+    "rmin_half": 0.0,
+    "epsilon": 0.0,
+    "A_zn": 0.0,
+    "B_zn": 0.0,
+    "C4_zn": 0.0
+   },
+   "Zn": {
+    "charge": 2.0,
+    "rmin_half": 1.454,
+    "epsilon": 0.02639002
+   },
+   "water O": {
+    "charge": -0.8476,
+    "rmin_half": 1.7767,
+    "epsilon": 0.1553,
+    "C4_zn": 231.2
+   }
+  },
+  "pair_energies": {
+   "spce": {
+    "ligand": [
+     {
+      "distance": 1.8,
+      "contact_atom": "O7",
+      "openmm": -239.6441,
+      "openmm_run_setting": -239.6486,
+      "independent": -239.6441,
+      "coulomb": -474.019,
+      "lj": 62.805,
+      "c4": -16.962
+     },
+     {
+      "distance": 2.0,
+      "contact_atom": "O7",
+      "openmm": -258.0605,
+      "openmm_run_setting": -258.0658,
+      "independent": -258.0605,
+      "coulomb": -450.485,
+      "lj": 16.448,
+      "c4": -12.457
+     },
+     {
+      "distance": 2.2,
+      "contact_atom": "O7",
+      "openmm": -247.0293,
+      "openmm_run_setting": -247.0353,
+      "independent": -247.0293,
+      "coulomb": -430.386,
+      "lj": 4.524,
+      "c4": -9.496
+     },
+     {
+      "distance": 2.5,
+      "contact_atom": "O7",
+      "openmm": -222.6334,
+      "openmm_run_setting": -222.6387,
+      "independent": -222.6333,
+      "coulomb": -404.671,
+      "lj": 0.53,
+      "c4": -6.653
+     },
+     {
+      "distance": 3.0,
+      "contact_atom": "O7",
+      "openmm": -185.8666,
+      "openmm_run_setting": -185.8712,
+      "independent": -185.8666,
+      "coulomb": -369.522,
+      "lj": -0.155,
+      "c4": -4.039
+     },
+     {
+      "distance": 4.0,
+      "contact_atom": "O7",
+      "openmm": -130.7716,
+      "openmm_run_setting": -130.7759,
+      "independent": -130.7716,
+      "coulomb": -315.993,
+      "lj": -0.068,
+      "c4": -1.826
+     },
+     {
+      "distance": 5.0,
+      "contact_atom": "O7",
+      "openmm": -90.5911,
+      "openmm_run_setting": -90.5956,
+      "independent": -90.5911,
+      "coulomb": -275.827,
+      "lj": -0.024,
+      "c4": -0.962
+     },
+     {
+      "distance": 7.0,
+      "contact_atom": "O7",
+      "openmm": -35.3562,
+      "openmm_run_setting": -35.3453,
+      "independent": -35.3562,
+      "coulomb": -218.963,
+      "lj": -0.005,
+      "c4": -0.316
+     }
+    ],
+    "water": [
+     {
+      "distance": 1.8,
+      "contact_atom": "O",
+      "openmm": -39.6635,
+      "openmm_run_setting": -39.6628,
+      "independent": -39.6635,
+      "coulomb": -88.787,
+      "lj": 67.267,
+      "c4": -22.024
+     },
+     {
+      "distance": 2.0,
+      "contact_atom": "O",
+      "openmm": -65.8797,
+      "openmm_run_setting": -65.879,
+      "independent": -65.8797,
+      "coulomb": -73.247,
+      "lj": 17.932,
+      "c4": -14.45
+     },
+     {
+      "distance": 2.2,
+      "contact_atom": "O",
+      "openmm": -62.2441,
+      "openmm_run_setting": -62.2438,
+      "independent": -62.2441,
+      "coulomb": -61.418,
+      "lj": 5.155,
+      "c4": -9.87
+     },
+     {
+      "distance": 2.5,
+      "contact_atom": "O",
+      "openmm": -49.592,
+      "openmm_run_setting": -49.5924,
+      "independent": -49.592,
+      "coulomb": -48.361,
+      "lj": 0.792,
+      "c4": -5.919
+     },
+     {
+      "distance": 3.0,
+      "contact_atom": "O",
+      "openmm": -33.2201,
+      "openmm_run_setting": -33.2201,
+      "independent": -33.2201,
+      "coulomb": -34.228,
+      "lj": -0.044,
+      "c4": -2.854
+     },
+     {
+      "distance": 4.0,
+      "contact_atom": "O",
+      "openmm": -16.6682,
+      "openmm_run_setting": -16.6674,
+      "independent": -16.6682,
+      "coulomb": -19.661,
+      "lj": -0.031,
+      "c4": -0.903
+     },
+     {
+      "distance": 5.0,
+      "contact_atom": "O",
+      "openmm": -9.1506,
+      "openmm_run_setting": -9.1499,
+      "independent": -9.1506,
+      "coulomb": -12.719,
+      "lj": -0.009,
+      "c4": -0.37
+     },
+     {
+      "distance": 7.0,
+      "contact_atom": "O",
+      "openmm": -2.6677,
+      "openmm_run_setting": -2.6669,
+      "independent": -2.6677,
+      "coulomb": -6.555,
+      "lj": -0.001,
+      "c4": -0.096
+     }
+    ]
+   },
+   "tip3p": {
+    "ligand": [
+     {
+      "distance": 1.8,
+      "contact_atom": "O7",
+      "openmm": -243.8616,
+      "openmm_run_setting": -243.8676,
+      "independent": -243.8616,
+      "coulomb": -469.292,
+      "lj": 63.343,
+      "c4": -16.8
+     },
+     {
+      "distance": 2.0,
+      "contact_atom": "O7",
+      "openmm": -260.1689,
+      "openmm_run_setting": -260.1751,
+      "independent": -260.1689,
+      "coulomb": -443.262,
+      "lj": 16.597,
+      "c4": -12.275
+     },
+     {
+      "distance": 2.2,
+      "contact_atom": "O7",
+      "openmm": -247.201,
+      "openmm_run_setting": -247.2076,
+      "independent": -247.201,
+      "coulomb": -421.117,
+      "lj": 4.571,
+      "c4": -9.307
+     },
+     {
+      "distance": 2.5,
+      "contact_atom": "O7",
+      "openmm": -220.5162,
+      "openmm_run_setting": -220.5226,
+      "independent": -220.5162,
+      "coulomb": -393.051,
+      "lj": 0.543,
+      "c4": -6.469
+     },
+     {
+      "distance": 3.0,
+      "contact_atom": "O7",
+      "openmm": -181.3875,
+      "openmm_run_setting": -181.3939,
+      "independent": -181.3875,
+      "coulomb": -355.475,
+      "lj": -0.15,
+      "c4": -3.88
+     },
+     {
+      "distance": 4.0,
+      "contact_atom": "O7",
+      "openmm": -124.9567,
+      "openmm_run_setting": -124.9635,
+      "independent": -124.9567,
+      "coulomb": -300.505,
+      "lj": -0.065,
+      "c4": -1.723
+     },
+     {
+      "distance": 5.0,
+      "contact_atom": "O7",
+      "openmm": -85.5113,
+      "openmm_run_setting": -85.519,
+      "independent": -85.5113,
+      "coulomb": -261.02,
+      "lj": -0.023,
+      "c4": -0.899
+     },
+     {
+      "distance": 7.0,
+      "contact_atom": "O7",
+      "openmm": -33.0496,
+      "openmm_run_setting": -33.0386,
+      "independent": -33.0496,
+      "coulomb": -207.033,
+      "lj": -0.004,
+      "c4": -0.265
+     }
+    ],
+    "water": [
+     {
+      "distance": 1.8,
+      "contact_atom": "O",
+      "openmm": -39.6927,
+      "openmm_run_setting": -39.6935,
+      "independent": -39.6927,
+      "coulomb": -86.444,
+      "lj": 64.976,
+      "c4": -22.062
+     },
+     {
+      "distance": 2.0,
+      "contact_atom": "O",
+      "openmm": -64.7104,
+      "openmm_run_setting": -64.7105,
+      "independent": -64.7104,
+      "coulomb": -71.384,
+      "lj": 17.306,
+      "c4": -14.475
+     },
+     {
+      "distance": 2.2,
+      "contact_atom": "O",
+      "openmm": -60.9874,
+      "openmm_run_setting": -60.9872,
+      "independent": -60.9874,
+      "coulomb": -59.913,
+      "lj": 4.966,
+      "c4": -9.887
+     },
+     {
+      "distance": 2.5,
+      "contact_atom": "O",
+      "openmm": -48.5587,
+      "openmm_run_setting": -48.5591,
+      "independent": -48.5587,
+      "coulomb": -47.24,
+      "lj": 0.758,
+      "c4": -5.929
+     },
+     {
+      "distance": 3.0,
+      "contact_atom": "O",
+      "openmm": -32.5444,
+      "openmm_run_setting": -32.5469,
+      "independent": -32.5444,
+      "coulomb": -33.502,
+      "lj": -0.045,
+      "c4": -2.859
+     },
+     {
+      "distance": 4.0,
+      "contact_atom": "O",
+      "openmm": -16.3592,
+      "openmm_run_setting": -16.3582,
+      "independent": -16.3592,
+      "coulomb": -19.307,
+      "lj": -0.03,
+      "c4": -0.905
+     },
+     {
+      "distance": 5.0,
+      "contact_atom": "O",
+      "openmm": -8.9964,
+      "openmm_run_setting": -8.9968,
+      "independent": -8.9964,
+      "coulomb": -12.52,
+      "lj": -0.009,
+      "c4": -0.371
+     },
+     {
+      "distance": 7.0,
+      "contact_atom": "O",
+      "openmm": -2.6298,
+      "openmm_run_setting": -2.6299,
+      "independent": -2.6298,
+      "coulomb": -6.474,
+      "lj": -0.001,
+      "c4": -0.096
+     }
+    ]
+   }
+  },
+  "tip3p": {
+   "O7": {
+    "type": "oh",
+    "charge": -0.814455,
+    "rmin_half": 1.721,
+    "epsilon": 0.2104,
+    "A_zn": 78841.8124,
+    "B_zn": 153.639764,
+    "C4_zn": 102.167
+   },
+   "O61": {
+    "type": "o",
+    "charge": -0.800027,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 62701.9912,
+    "B_zn": 136.949165,
+    "C4_zn": 91.261
+   },
+   "O62": {
+    "type": "o",
+    "charge": -0.800027,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 62701.9912,
+    "B_zn": 136.949165,
+    "C4_zn": 91.261
+   },
+   "O11": {
+    "type": "o",
+    "charge": -0.905485,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 62701.9912,
+    "B_zn": 136.949165,
+    "C4_zn": 91.261
+   },
+   "O12": {
+    "type": "o",
+    "charge": -0.905485,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 62701.9912,
+    "B_zn": 136.949165,
+    "C4_zn": 91.261
+   },
+   "O51": {
+    "type": "o",
+    "charge": -0.905485,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 62701.9912,
+    "B_zn": 136.949165,
+    "C4_zn": 91.261
+   },
+   "O52": {
+    "type": "o",
+    "charge": -0.905485,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 62701.9912,
+    "B_zn": 136.949165,
+    "C4_zn": 91.261
+   },
+   "C3": {
+    "type": "c3",
+    "charge": 0.63669,
+    "rmin_half": 1.908,
+    "epsilon": 0.1094,
+    "A_zn": 112953.287,
+    "B_zn": 156.159233,
+    "C4_zn": 170.171
+   },
+   "C2": {
+    "type": "c3",
+    "charge": -0.332844,
+    "rmin_half": 1.908,
+    "epsilon": 0.1094,
+    "A_zn": 112953.287,
+    "B_zn": 156.159233,
+    "C4_zn": 170.171
+   },
+   "C4": {
+    "type": "c3",
+    "charge": -0.332844,
+    "rmin_half": 1.908,
+    "epsilon": 0.1094,
+    "A_zn": 112953.287,
+    "B_zn": 156.159233,
+    "C4_zn": 170.171
+   },
+   "C6": {
+    "type": "c",
+    "charge": 0.625826,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 100147.345,
+    "B_zn": 138.454868,
+    "C4_zn": 216.844
+   },
+   "C1": {
+    "type": "c",
+    "charge": 1.018473,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 100147.345,
+    "B_zn": 138.454868,
+    "C4_zn": 216.844
+   },
+   "C5": {
+    "type": "c",
+    "charge": 1.018473,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 100147.345,
+    "B_zn": 138.454868,
+    "C4_zn": 216.844
+   },
+   "H21": {
+    "type": "hc",
+    "charge": 0.005284,
+    "rmin_half": 1.487,
+    "epsilon": 0.0157,
+    "A_zn": 8596.65807,
+    "B_zn": 26.5157331,
+    "C4_zn": 62.07
+   },
+   "H22": {
+    "type": "hc",
+    "charge": 0.005284,
+    "rmin_half": 1.487,
+    "epsilon": 0.0157,
+    "A_zn": 8596.65807,
+    "B_zn": 26.5157331,
+    "C4_zn": 62.07
+   },
+   "H41": {
+    "type": "hc",
+    "charge": 0.005284,
+    "rmin_half": 1.487,
+    "epsilon": 0.0157,
+    "A_zn": 8596.65807,
+    "B_zn": 26.5157331,
+    "C4_zn": 62.07
+   },
+   "H42": {
+    "type": "hc",
+    "charge": 0.005284,
+    "rmin_half": 1.487,
+    "epsilon": 0.0157,
+    "A_zn": 8596.65807,
+    "B_zn": 26.5157331,
+    "C4_zn": 62.07
+   },
+   "H7": {
+    "type": "ho",
+    "charge": 0.381539,
+    "rmin_half": 0.0,
+    "epsilon": 0.0,
+    "A_zn": 0.0,
+    "B_zn": 0.0,
+    "C4_zn": 0.0
+   },
+   "Zn": {
+    "charge": 2.0,
+    "rmin_half": 1.455,
+    "epsilon": 0.02662782
+   },
+   "water O": {
+    "charge": -0.834,
+    "rmin_half": 1.7683,
+    "epsilon": 0.152,
+    "C4_zn": 231.6
+   }
+  }
+ },
+ "phthalate": {
+  "spce": {
+   "O71": {
+    "type": "o",
+    "charge": -0.847689,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 62181.4317,
+    "B_zn": 136.073986,
+    "C4_zn": 91.103
+   },
+   "O72": {
+    "type": "o",
+    "charge": -0.847689,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 62181.4317,
+    "B_zn": 136.073986,
+    "C4_zn": 91.103
+   },
+   "O81": {
+    "type": "o",
+    "charge": -0.847689,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 62181.4317,
+    "B_zn": 136.073986,
+    "C4_zn": 91.103
+   },
+   "O82": {
+    "type": "o",
+    "charge": -0.847689,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 62181.4317,
+    "B_zn": 136.073986,
+    "C4_zn": 91.103
+   },
+   "C7": {
+    "type": "c",
+    "charge": 0.950156,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 99343.989,
+    "B_zn": 137.589514,
+    "C4_zn": 216.47
+   },
+   "C8": {
+    "type": "c",
+    "charge": 0.950156,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 99343.989,
+    "B_zn": 137.589514,
+    "C4_zn": 216.47
+   },
+   "C1": {
+    "type": "ca",
+    "charge": -0.074213,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 99343.989,
+    "B_zn": 137.589514,
+    "C4_zn": 216.47
+   },
+   "C2": {
+    "type": "ca",
+    "charge": -0.074211,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 99343.989,
+    "B_zn": 137.589514,
+    "C4_zn": 216.47
+   },
+   "C3": {
+    "type": "ca",
+    "charge": -0.208967,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 99343.989,
+    "B_zn": 137.589514,
+    "C4_zn": 216.47
+   },
+   "C4": {
+    "type": "ca",
+    "charge": -0.170082,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 99343.989,
+    "B_zn": 137.589514,
+    "C4_zn": 216.47
+   },
+   "C5": {
+    "type": "ca",
+    "charge": -0.170082,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 99343.989,
+    "B_zn": 137.589514,
+    "C4_zn": 216.47
+   },
+   "C6": {
+    "type": "ca",
+    "charge": -0.208967,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 99343.989,
+    "B_zn": 137.589514,
+    "C4_zn": 216.47
+   },
+   "H3": {
+    "type": "ha",
+    "charge": 0.115329,
+    "rmin_half": 1.459,
+    "epsilon": 0.015,
+    "A_zn": 7427.64784,
+    "B_zn": 24.3129912,
+    "C4_zn": 61.963
+   },
+   "H4": {
+    "type": "ha",
+    "charge": 0.083154,
+    "rmin_half": 1.459,
+    "epsilon": 0.015,
+    "A_zn": 7427.64784,
+    "B_zn": 24.3129912,
+    "C4_zn": 61.963
+   },
+   "H5": {
+    "type": "ha",
+    "charge": 0.083154,
+    "rmin_half": 1.459,
+    "epsilon": 0.015,
+    "A_zn": 7427.64784,
+    "B_zn": 24.3129912,
+    "C4_zn": 61.963
+   },
+   "H6": {
+    "type": "ha",
+    "charge": 0.115329,
+    "rmin_half": 1.459,
+    "epsilon": 0.015,
+    "A_zn": 7427.64784,
+    "B_zn": 24.3129912,
+    "C4_zn": 61.963
+   },
+   "Zn": {
+    "charge": 2.0,
+    "rmin_half": 1.454,
+    "epsilon": 0.02639002
+   },
+   "water O": {
+    "charge": -0.8476,
+    "rmin_half": 1.7767,
+    "epsilon": 0.1553,
+    "C4_zn": 231.2
+   }
+  },
+  "pair_energies": {
+   "spce": {
+    "ligand": [
+     {
+      "distance": 1.8,
+      "contact_atom": "O71",
+      "openmm": -306.9705,
+      "openmm_run_setting": -306.9764,
+      "independent": -306.9705,
+      "coulomb": -477.879,
+      "lj": 49.679,
+      "c4": -16.63
+     },
+     {
+      "distance": 2.0,
+      "contact_atom": "O71",
+      "openmm": -305.8616,
+      "openmm_run_setting": -305.8672,
+      "independent": -305.8616,
+      "coulomb": -444.4,
+      "lj": 12.872,
+      "c4": -12.15
+     },
+     {
+      "distance": 2.2,
+      "contact_atom": "O71",
+      "openmm": -283.8726,
+      "openmm_run_setting": -283.8787,
+      "independent": -283.8726,
+      "coulomb": -415.896,
+      "lj": 3.442,
+      "c4": -9.189
+     },
+     {
+      "distance": 2.5,
+      "contact_atom": "O71",
+      "openmm": -248.3323,
+      "openmm_run_setting": -248.3393,
+      "independent": -248.3323,
+      "coulomb": -380.006,
+      "lj": 0.325,
+      "c4": -6.348
+     },
+     {
+      "distance": 3.0,
+      "contact_atom": "O71",
+      "openmm": -199.2893,
+      "openmm_run_setting": -199.2947,
+      "independent": -199.2893,
+      "coulomb": -332.919,
+      "lj": -0.166,
+      "c4": -3.761
+     },
+     {
+      "distance": 4.0,
+      "contact_atom": "O71",
+      "openmm": -131.8373,
+      "openmm_run_setting": -131.8472,
+      "independent": -131.8373,
+      "coulomb": -267.361,
+      "lj": -0.063,
+      "c4": -1.631
+     },
+     {
+      "distance": 5.0,
+      "contact_atom": "O71",
+      "openmm": -87.4275,
+      "openmm_run_setting": -87.4343,
+      "independent": -87.4275,
+      "coulomb": -223.391,
+      "lj": -0.021,
+      "c4": -0.816
+     },
+     {
+      "distance": 7.0,
+      "contact_atom": "O71",
+      "openmm": -32.3851,
+      "openmm_run_setting": -32.3922,
+      "independent": -32.3851,
+      "coulomb": -167.883,
+      "lj": -0.004,
+      "c4": -0.233
+     }
+    ],
+    "water": [
+     {
+      "distance": 1.8,
+      "contact_atom": "O",
+      "openmm": -39.6564,
+      "openmm_run_setting": -39.6565,
+      "independent": -39.6564,
+      "coulomb": -88.787,
+      "lj": 67.267,
+      "c4": -22.024
+     },
+     {
+      "distance": 2.0,
+      "contact_atom": "O",
+      "openmm": -65.8729,
+      "openmm_run_setting": -65.8734,
+      "independent": -65.8729,
+      "coulomb": -73.247,
+      "lj": 17.932,
+      "c4": -14.45
+     },
+     {
+      "distance": 2.2,
+      "contact_atom": "O",
+      "openmm": -62.2378,
+      "openmm_run_setting": -62.2387,
+      "independent": -62.2378,
+      "coulomb": -61.418,
+      "lj": 5.155,
+      "c4": -9.87
+     },
+     {
+      "distance": 2.5,
+      "contact_atom": "O",
+      "openmm": -49.5863,
+      "openmm_run_setting": -49.5871,
+      "independent": -49.5863,
+      "coulomb": -48.361,
+      "lj": 0.792,
+      "c4": -5.919
+     },
+     {
+      "distance": 3.0,
+      "contact_atom": "O",
+      "openmm": -33.2154,
+      "openmm_run_setting": -33.2149,
+      "independent": -33.2154,
+      "coulomb": -34.228,
+      "lj": -0.044,
+      "c4": -2.854
+     },
+     {
+      "distance": 4.0,
+      "contact_atom": "O",
+      "openmm": -16.6653,
+      "openmm_run_setting": -16.665,
+      "independent": -16.6653,
+      "coulomb": -19.661,
+      "lj": -0.031,
+      "c4": -0.903
+     },
+     {
+      "distance": 5.0,
+      "contact_atom": "O",
+      "openmm": -9.1491,
+      "openmm_run_setting": -9.1504,
+      "independent": -9.1491,
+      "coulomb": -12.719,
+      "lj": -0.009,
+      "c4": -0.37
+     },
+     {
+      "distance": 7.0,
+      "contact_atom": "O",
+      "openmm": -2.6679,
+      "openmm_run_setting": -2.6686,
+      "independent": -2.6679,
+      "coulomb": -6.555,
+      "lj": -0.001,
+      "c4": -0.096
+     }
+    ]
+   },
+   "tip3p": {
+    "ligand": [
+     {
+      "distance": 1.8,
+      "contact_atom": "O71",
+      "openmm": -288.8423,
+      "openmm_run_setting": -288.847,
+      "independent": -288.8422,
+      "coulomb": -456.701,
+      "lj": 50.171,
+      "c4": -16.379
+     },
+     {
+      "distance": 2.0,
+      "contact_atom": "O71",
+      "openmm": -289.0224,
+      "openmm_run_setting": -289.0264,
+      "independent": -289.0224,
+      "coulomb": -424.159,
+      "lj": 13.024,
+      "c4": -11.908
+     },
+     {
+      "distance": 2.2,
+      "contact_atom": "O71",
+      "openmm": -268.1234,
+      "openmm_run_setting": -268.1264,
+      "independent": -268.1233,
+      "coulomb": -396.628,
+      "lj": 3.502,
+      "c4": -8.968
+     },
+     {
+      "distance": 2.5,
+      "contact_atom": "O71",
+      "openmm": -234.1275,
+      "openmm_run_setting": -234.1297,
+      "independent": -234.1275,
+      "coulomb": -362.204,
+      "lj": 0.349,
+      "c4": -6.164
+     },
+     {
+      "distance": 3.0,
+      "contact_atom": "O71",
+      "openmm": -187.4782,
+      "openmm_run_setting": -187.481,
+      "independent": -187.4782,
+      "coulomb": -317.434,
+      "lj": -0.155,
+      "c4": -3.631
+     },
+     {
+      "distance": 4.0,
+      "contact_atom": "O71",
+      "openmm": -123.928,
+      "openmm_run_setting": -123.9311,
+      "independent": -123.928,
+      "coulomb": -255.69,
+      "lj": -0.059,
+      "c4": -1.569
+     },
+     {
+      "distance": 5.0,
+      "contact_atom": "O71",
+      "openmm": -82.2986,
+      "openmm_run_setting": -82.3031,
+      "independent": -82.2986,
+      "coulomb": -214.468,
+      "lj": -0.02,
+      "c4": -0.778
+     },
+     {
+      "distance": 7.0,
+      "contact_atom": "O71",
+      "openmm": -30.6174,
+      "openmm_run_setting": -30.6189,
+      "independent": -30.6174,
+      "coulomb": -162.325,
+      "lj": -0.003,
+      "c4": -0.206
+     }
+    ],
+    "water": [
+     {
+      "distance": 1.8,
+      "contact_atom": "O",
+      "openmm": -39.706,
+      "openmm_run_setting": -39.7068,
+      "independent": -39.706,
+      "coulomb": -86.444,
+      "lj": 64.976,
+      "c4": -22.062
+     },
+     {
+      "distance": 2.0,
+      "contact_atom": "O",
+      "openmm": -64.7239,
+      "openmm_run_setting": -64.7257,
+      "independent": -64.7239,
+      "coulomb": -71.384,
+      "lj": 17.306,
+      "c4": -14.475
+     },
+     {
+      "distance": 2.2,
+      "contact_atom": "O",
+      "openmm": -61.0012,
+      "openmm_run_setting": -61.0033,
+      "independent": -61.0012,
+      "coulomb": -59.913,
+      "lj": 4.966,
+      "c4": -9.887
+     },
+     {
+      "distance": 2.5,
+      "contact_atom": "O",
+      "openmm": -48.5728,
+      "openmm_run_setting": -48.5738,
+      "independent": -48.5728,
+      "coulomb": -47.24,
+      "lj": 0.758,
+      "c4": -5.929
+     },
+     {
+      "distance": 3.0,
+      "contact_atom": "O",
+      "openmm": -32.559,
+      "openmm_run_setting": -32.5595,
+      "independent": -32.559,
+      "coulomb": -33.503,
+      "lj": -0.045,
+      "c4": -2.859
+     },
+     {
+      "distance": 4.0,
+      "contact_atom": "O",
+      "openmm": -16.3742,
+      "openmm_run_setting": -16.3723,
+      "independent": -16.3742,
+      "coulomb": -19.307,
+      "lj": -0.03,
+      "c4": -0.905
+     },
+     {
+      "distance": 5.0,
+      "contact_atom": "O",
+      "openmm": -9.011,
+      "openmm_run_setting": -9.0091,
+      "independent": -9.011,
+      "coulomb": -12.52,
+      "lj": -0.009,
+      "c4": -0.371
+     },
+     {
+      "distance": 7.0,
+      "contact_atom": "O",
+      "openmm": -2.6401,
+      "openmm_run_setting": -2.6402,
+      "independent": -2.6401,
+      "coulomb": -6.474,
+      "lj": -0.001,
+      "c4": -0.096
+     }
+    ]
+   }
+  },
+  "tip3p": {
+   "O71": {
+    "type": "o",
+    "charge": -0.847689,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 62701.9912,
+    "B_zn": 136.949165,
+    "C4_zn": 91.261
+   },
+   "O72": {
+    "type": "o",
+    "charge": -0.847689,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 62701.9912,
+    "B_zn": 136.949165,
+    "C4_zn": 91.261
+   },
+   "O81": {
+    "type": "o",
+    "charge": -0.847689,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 62701.9912,
+    "B_zn": 136.949165,
+    "C4_zn": 91.261
+   },
+   "O82": {
+    "type": "o",
+    "charge": -0.847689,
+    "rmin_half": 1.6612,
+    "epsilon": 0.21,
+    "A_zn": 62701.9912,
+    "B_zn": 136.949165,
+    "C4_zn": 91.261
+   },
+   "C7": {
+    "type": "c",
+    "charge": 0.950156,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 100147.345,
+    "B_zn": 138.454868,
+    "C4_zn": 216.844
+   },
+   "C8": {
+    "type": "c",
+    "charge": 0.950156,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 100147.345,
+    "B_zn": 138.454868,
+    "C4_zn": 216.844
+   },
+   "C1": {
+    "type": "ca",
+    "charge": -0.074213,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 100147.345,
+    "B_zn": 138.454868,
+    "C4_zn": 216.844
+   },
+   "C2": {
+    "type": "ca",
+    "charge": -0.074211,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 100147.345,
+    "B_zn": 138.454868,
+    "C4_zn": 216.844
+   },
+   "C3": {
+    "type": "ca",
+    "charge": -0.208967,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 100147.345,
+    "B_zn": 138.454868,
+    "C4_zn": 216.844
+   },
+   "C4": {
+    "type": "ca",
+    "charge": -0.170082,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 100147.345,
+    "B_zn": 138.454868,
+    "C4_zn": 216.844
+   },
+   "C5": {
+    "type": "ca",
+    "charge": -0.170082,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 100147.345,
+    "B_zn": 138.454868,
+    "C4_zn": 216.844
+   },
+   "C6": {
+    "type": "ca",
+    "charge": -0.208967,
+    "rmin_half": 1.908,
+    "epsilon": 0.086,
+    "A_zn": 100147.345,
+    "B_zn": 138.454868,
+    "C4_zn": 216.844
+   },
+   "H3": {
+    "type": "ha",
+    "charge": 0.115329,
+    "rmin_half": 1.459,
+    "epsilon": 0.015,
+    "A_zn": 7491.83157,
+    "B_zn": 24.4726341,
+    "C4_zn": 62.07
+   },
+   "H4": {
+    "type": "ha",
+    "charge": 0.083154,
+    "rmin_half": 1.459,
+    "epsilon": 0.015,
+    "A_zn": 7491.83157,
+    "B_zn": 24.4726341,
+    "C4_zn": 62.07
+   },
+   "H5": {
+    "type": "ha",
+    "charge": 0.083154,
+    "rmin_half": 1.459,
+    "epsilon": 0.015,
+    "A_zn": 7491.83157,
+    "B_zn": 24.4726341,
+    "C4_zn": 62.07
+   },
+   "H6": {
+    "type": "ha",
+    "charge": 0.115329,
+    "rmin_half": 1.459,
+    "epsilon": 0.015,
+    "A_zn": 7491.83157,
+    "B_zn": 24.4726341,
+    "C4_zn": 62.07
+   },
+   "Zn": {
+    "charge": 2.0,
+    "rmin_half": 1.455,
+    "epsilon": 0.02662782
+   },
+   "water O": {
+    "charge": -0.834,
+    "rmin_half": 1.7683,
+    "epsilon": 0.152,
+    "C4_zn": 231.6
+   }
+  }
+ },
+ "whole_box_energies": {
+  "acetate spce": {
+   "openmm": [
+    -7779.737,
+    -7752.512,
+    -7740.432
+   ],
+   "sander": [
+    -7779.713,
+    -7752.488,
+    -7740.41
+   ]
+  },
+  "acetate tip3p": {
+   "openmm": [
+    -6733.298,
+    -6729.639,
+    -6710.549
+   ],
+   "sander": [
+    -6733.281,
+    -6729.621,
+    -6710.532
+   ]
+  },
+  "acetate opc": {
+   "openmm": [
+    -8392.538,
+    -8357.438,
+    -8358.985
+   ],
+   "sander": [
+    -8392.506,
+    -8357.396,
+    -8358.945
+   ]
+  },
+  "citrate spce": {
+   "openmm": [
+    -24218.611,
+    -24451.378,
+    -24422.395
+   ],
+   "sander": [
+    -24218.604,
+    -24451.371,
+    -24422.389
+   ]
+  },
+  "citrate tip3p": {
+   "openmm": [
+    -20902.352,
+    -20852.697,
+    -21146.155
+   ],
+   "sander": [
+    -20902.358,
+    -20852.702,
+    -21146.163
+   ]
+  },
+  "phthalate spce": {
+   "openmm": [
+    -26595.076,
+    -26747.43,
+    -26751.675
+   ],
+   "sander": [
+    -26595.072,
+    -26747.426,
+    -26751.671
+   ]
+  },
+  "phthalate tip3p": {
+   "openmm": [
+    -22983.521,
+    -23063.277,
+    -23072.898
+   ],
+   "sander": [
+    -22983.53,
+    -23063.287,
+    -23072.906
+   ]
+  },
+  "catechol spce": {
+   "openmm": [
+    -25951.504,
+    -25922.388,
+    -25929.442
+   ],
+   "sander": [
+    -25951.5,
+    -25922.382,
+    -25929.439
+   ]
+  },
+  "methylpyridine spce": {
+   "openmm": [
+    -26880.937,
+    -26797.418,
+    -26739.185
+   ],
+   "sander": [
+    -26880.931,
+    -26797.412,
+    -26739.182
+   ]
+  }
+ }
+}
