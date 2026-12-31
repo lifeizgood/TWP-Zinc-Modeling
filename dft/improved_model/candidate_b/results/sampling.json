@@ -1,0 +1,58 @@
+{
+ "checks": [
+  {
+   "system": "methylpyridine",
+   "check": "made-up system with a known answer",
+   "ok": true,
+   "detail": "analysis -3.298, exact -3.303 kcal/mol"
+  },
+  {
+   "system": "methylpyridine spce_1",
+   "check": "steering energy in the analysis = steering in the run",
+   "ok": true,
+   "detail": "largest relative difference 2e-15"
+  },
+  {
+   "system": "methylpyridine spce_1",
+   "check": "MBAR equations solved",
+   "ok": true,
+   "detail": "second solver leaves 7e-12"
+  },
+  {
+   "system": "methylpyridine spce_1",
+   "check": "reported binding energy reproduced",
+   "ok": true,
+   "detail": "second analysis -0.489, reported -0.489; project solver on the same weights -0.489"
+  },
+  {
+   "system": "methylpyridine spce_1",
+   "check": "overlap of neighbouring windows above 0.03",
+   "ok": true,
+   "detail": "smallest 0.107 (windows 62-63); second eigenvalue 0.99905; effective samples, bound 24700 of 96289"
+  },
+  {
+   "system": "methylpyridine spce_1",
+   "check": "at least 10 one-way trips between held (under 5.2 waters) and far",
+   "ok": false,
+   "detail": "9 trips by 8 of 70 copies"
+  }
+ ],
+ "runs": {
+  "methylpyridine spce_1": {
+   "ess_bound": 24700.00132788054,
+   "smallest_overlap": 0.10729559480524642,
+   "second_eigenvalue": 0.9990546711375419,
+   "dG": -0.48913893502440486,
+   "by_cutoff": {
+    "4.0": 0.4961199399721461,
+    "5.0": -0.07456481738544231,
+    "6.0": -0.23523864581259665,
+    "7.0": -0.3734016203776395,
+    "8.0": -0.48913893502440486,
+    "9.0": -0.6149088530558608
+   },
+   "copies_making_trips": 8,
+   "trips": 9
+  }
+ }
+}
