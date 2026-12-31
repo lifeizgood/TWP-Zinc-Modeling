@@ -20,6 +20,7 @@ Written 2026-12-26, updated 19:00 UTC. The cloud run was stopped at 18:58 UTC, j
 > Zinc + phthalate, a stand-in for a biochar acid site (2026-12-28, one run per water type): no big miss in the citrate–phthalate gap, not yet a pass: [`dft/phthalate/README.md`](dft/phthalate/README.md).
 > Zinc + catechol, a stand-in for biochar's phenol groups (2026-12-29, one run, SPC/E only): fail. Model 3 holds catechol 2.7 too weakly and ties it with citrate; measured, catechol leads by 4.5: [`dft/catechol/README.md`](dft/catechol/README.md).
 > Zinc + 4-methylpyridine, a stand-in for biochar's ring nitrogens (2026-12-29, one run, SPC/E only): fail. In Model 3 the nitrogen does not hold zinc; use the measured log K 1.40: [`dft/methylpyridine/README.md`](dft/methylpyridine/README.md).
+> Investigation of Model 3 (finished 2026-12-31): no bug, no improved model passed, original Model 3 stays: [`dft/improved_model/FINAL_REPORT.md`](dft/improved_model/FINAL_REPORT.md).
 > Next step is the owner's decision; do not start biochar (R2, R3).
 
 > **One place only.** Do not continue Model 3 anywhere until the project owner says OK *and* the last
