@@ -1,6 +1,6 @@
 # Stage 3: can zinc's hold on 4-methylpyridine be corrected?
 
-Written 2026-12-30, 11:20 PM Pacific, before the screening below was run. Original Model 3 stays unchanged; everything here is a separate copy.
+Written 2026-12-30, about 11:10 PM Pacific, before the screening below was run. Original Model 3 stays unchanged; everything here is a separate copy.
 
 **Why.** Stage 2 found a force-field error for 4-methylpyridine: quantum chemistry (DFT) holds the nitrogen on zinc 5.2 ± 1.0 kcal/mol more tightly than Model 3 does, 4.3 ± 1.7 with the larger cluster and 3.5 ± 3.3 with the other DFT method. Catechol was inconclusive, so its oxygens are not changed. Phthalate also showed an error (+11.5, held too tightly), but weakening zinc–oxygen attraction is what the [failed citrate correction](../citrate/correction/README.md) tried: its fit ran to the edge of the allowed range. That is not repeated.
 
