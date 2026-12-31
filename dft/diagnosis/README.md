@@ -10,11 +10,11 @@ Finished 2026-12-30 (Pacific). States, methods and rule were fixed in [PLAN.md](
 |--|--|--|--|--|
 | 4-Methylpyridine | **−5.2 ± 1.0** (48, 33) | −4.3 ± 1.7 | −3.5 ± 3.3 | **Force-field error found** |
 | Phthalate 2− | **+11.5 ± 1.6** (24, 24) | +10.7 ± 3.5 | +11.2 ± 3.2 | **Force-field error found** |
-| Catechol 2− | +2.7 ± 2.0 (48, 28) | +6.0 ± 2.1 | +6.1 ± 4.2 | Inconclusive |
+| Catechol 2− | +2.7 ± 2.0 (48, 28) | +5.6 ± 2.0 | +6.1 ± 4.2 | Inconclusive |
 | Acetate | +5.1 ± 1.4 (24, 20) | +2.3 ± 1.6 | +1.3 ± 3.7 | Inconclusive |
 
 - **Rule for an error:** main at least 4 and 3 times its ±; both checks the same sign and at least 2. ± is the standard error over saved times.
-- One of the 629 energies (catechol, far, larger cluster) was still running when this was written. It cannot change catechol's verdict: the main set, which is complete, is under 4, and the other DFT method is above 4.
+- All 629 energies are finished. The last one (catechol, far, larger cluster) moved that check from +6.0 to +5.6 and changed no verdict.
 
 ## First round and extra round
 
