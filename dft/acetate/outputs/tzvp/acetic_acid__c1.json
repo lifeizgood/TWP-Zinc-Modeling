@@ -1,0 +1,54 @@
+{
+ "name": "acetic_acid",
+ "conformer": "c1",
+ "sp": {
+  "energy": -228.94507158947536,
+  "geometry": "def2-SVP",
+  "solvent": "IEF-PCM",
+  "method": "PBE0-D3(BJ)/def2-TZVP IEF-PCM, density fitting, grid level 3",
+  "seconds": 10.081059694290161,
+  "svp_energy": -228.67932506963794
+ },
+ "sp_gas": {
+  "energy": -228.9341563984676,
+  "geometry": "def2-SVP",
+  "solvent": "gas",
+  "method": "PBE0-D3(BJ)/def2-TZVP gas, density fitting, grid level 3",
+  "svp_energy": -228.67932506963794,
+  "seconds": 15.524044275283813
+ },
+ "sp_smd": {
+  "energy": -228.94407503915662,
+  "geometry": "def2-SVP",
+  "solvent": "SMD",
+  "method": "PBE0-D3(BJ)/def2-TZVP SMD, density fitting, grid level 3",
+  "svp_energy": -228.67932506963794,
+  "seconds": 14.650427341461182
+ },
+ "tzopt": {
+  "energy": -228.94523170729522,
+  "fmax": 0.011344770251651648,
+  "steps": 3,
+  "converged": true,
+  "geometry": "def2-TZVP",
+  "method": "PBE0-D3(BJ)/def2-TZVP IEF-PCM(eps=78.3553), density fitting, grid level 3",
+  "coordination": null,
+  "seconds": 35.811381578445435
+ },
+ "sp_c-pcm": {
+  "energy": -228.94512826172618,
+  "geometry": "def2-SVP",
+  "solvent": "C-PCM",
+  "method": "PBE0-D3(BJ)/def2-TZVP C-PCM(eps=78.3553), density fitting, grid level 3",
+  "svp_energy": -228.67932506963794,
+  "seconds": 4.465318202972412
+ },
+ "sp_cosmo": {
+  "energy": -228.945049711299,
+  "geometry": "def2-SVP",
+  "solvent": "COSMO",
+  "method": "PBE0-D3(BJ)/def2-TZVP COSMO(eps=78.3553), density fitting, grid level 3",
+  "svp_energy": -228.67932506963794,
+  "seconds": 4.154698848724365
+ }
+}

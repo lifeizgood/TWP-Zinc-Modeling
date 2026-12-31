@@ -1,0 +1,33 @@
+{
+ "cooled": true,
+ "snapshots": 36,
+ "kept_inner_shell": 36,
+ "from_kept": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "relative_kcal": [
+  0.0,
+  1.77,
+  2.51,
+  2.76,
+  2.92,
+  3.41,
+  6.08,
+  6.87,
+  7.13,
+  7.33,
+  7.4,
+  8.13
+ ]
+}

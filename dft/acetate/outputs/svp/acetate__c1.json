@@ -1,0 +1,39 @@
+{
+ "name": "acetate",
+ "conformer": "c1",
+ "charge": -1,
+ "multiplicity": 1,
+ "method": "PBE0-D3(BJ)/def2-SVP IEF-PCM(eps=78.3553), density fitting, grid level 3",
+ "opt": {
+  "energy": -228.19275634907171,
+  "fmax": 0.009950980273711406,
+  "steps": 3,
+  "converged": true
+ },
+ "coordination": null,
+ "seconds_opt": 21.736785650253296,
+ "frequencies_cm": [
+  8.19,
+  441.32,
+  611.84,
+  654.0,
+  916.56,
+  988.9,
+  1027.6,
+  1312.49,
+  1412.41,
+  1433.83,
+  1449.39,
+  1744.18,
+  3041.36,
+  3132.56,
+  3156.44
+ ],
+ "imaginary": [],
+ "imaginary_fixes": [
+  [
+   -3.6614486977520917
+  ]
+ ],
+ "seconds_freq": 308.6790623664856
+}

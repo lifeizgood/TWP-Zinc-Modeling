@@ -1,0 +1,39 @@
+{
+ "name": "acetic_acid",
+ "conformer": "c1",
+ "charge": 0,
+ "multiplicity": 1,
+ "method": "PBE0-D3(BJ)/def2-SVP IEF-PCM(eps=78.3553), density fitting, grid level 3",
+ "opt": {
+  "energy": -228.67932506963794,
+  "fmax": 0.008326410784201129,
+  "steps": 1,
+  "converged": true,
+  "coarse_steps": 4
+ },
+ "coordination": null,
+ "seconds_opt": 25.818082809448242,
+ "frequencies_cm": [
+  72.39,
+  436.28,
+  547.08,
+  599.66,
+  664.46,
+  901.13,
+  997.11,
+  1049.43,
+  1216.18,
+  1329.16,
+  1414.41,
+  1423.97,
+  1429.64,
+  1855.03,
+  3076.71,
+  3170.26,
+  3217.28,
+  3771.89
+ ],
+ "imaginary": [],
+ "imaginary_fixes": [],
+ "seconds_freq": 59.67673373222351
+}

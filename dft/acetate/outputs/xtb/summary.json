@@ -1,0 +1,376 @@
+{
+ "h2o": {
+  "starts": 1,
+  "kept_coordination": 1,
+  "source": "free",
+  "energies_kcal": [
+   -3190.9
+  ],
+  "lowest_any_coordination_kcal": -3190.9,
+  "metal_O": null
+ },
+ "acetate": {
+  "starts": 1,
+  "kept_coordination": 1,
+  "source": "free",
+  "energies_kcal": [
+   -8956.778
+  ],
+  "lowest_any_coordination_kcal": -8956.778,
+  "metal_O": null
+ },
+ "acetic_acid": {
+  "starts": 1,
+  "kept_coordination": 1,
+  "source": "free",
+  "energies_kcal": [
+   -9081.341
+  ],
+  "lowest_any_coordination_kcal": -9081.341,
+  "metal_O": null
+ },
+ "zn_w6": {
+  "starts": 40,
+  "kept_coordination": 40,
+  "source": "free",
+  "energies_kcal": [
+   -19174.98,
+   -19174.401
+  ],
+  "lowest_any_coordination_kcal": -19174.98,
+  "metal_O": [
+   [
+    1.987,
+    1.988,
+    1.988,
+    1.989,
+    1.991,
+    1.993
+   ],
+   [
+    1.997,
+    2.001,
+    2.003,
+    2.007,
+    2.007,
+    2.008
+   ]
+  ]
+ },
+ "zn_ac1_w3": {
+  "starts": 40,
+  "kept_coordination": 40,
+  "source": "held",
+  "energies_kcal": [
+   -18535.846
+  ],
+  "lowest_any_coordination_kcal": -18535.846,
+  "metal_O": [
+   [
+    1.828,
+    1.905,
+    1.907,
+    1.907
+   ]
+  ]
+ },
+ "zn_ac1_w4": {
+  "starts": 40,
+  "kept_coordination": 14,
+  "source": "free",
+  "energies_kcal": [
+   -21745.584,
+   -21743.843
+  ],
+  "lowest_any_coordination_kcal": -21752.535,
+  "metal_O": [
+   [
+    1.873,
+    1.986,
+    2.0,
+    2.017,
+    2.045
+   ],
+   [
+    1.94,
+    1.954,
+    1.98,
+    1.995,
+    2.012
+   ]
+  ]
+ },
+ "zn_ac1_w5": {
+  "starts": 40,
+  "kept_coordination": 40,
+  "source": "free",
+  "energies_kcal": [
+   -24952.32
+  ],
+  "lowest_any_coordination_kcal": -24952.32,
+  "metal_O": [
+   [
+    1.981,
+    2.001,
+    2.037,
+    2.048,
+    2.058,
+    2.068
+   ]
+  ]
+ },
+ "zn_ac2_w2": {
+  "starts": 40,
+  "kept_coordination": 40,
+  "source": "free",
+  "energies_kcal": [
+   -15327.102
+  ],
+  "lowest_any_coordination_kcal": -15327.102,
+  "metal_O": [
+   [
+    1.895,
+    1.896,
+    1.908,
+    1.91
+   ]
+  ]
+ },
+ "zn_ac2_w3": {
+  "starts": 40,
+  "kept_coordination": 40,
+  "source": "free",
+  "energies_kcal": [
+   -18544.537
+  ],
+  "lowest_any_coordination_kcal": -18544.537,
+  "metal_O": [
+   [
+    1.944,
+    1.963,
+    1.968,
+    1.97,
+    2.015
+   ]
+  ]
+ },
+ "zn_ac2_w4": {
+  "starts": 40,
+  "kept_coordination": 40,
+  "source": "free",
+  "energies_kcal": [
+   -21752.512
+  ],
+  "lowest_any_coordination_kcal": -21752.512,
+  "metal_O": [
+   [
+    2.001,
+    2.006,
+    2.013,
+    2.016,
+    2.074,
+    2.077
+   ]
+  ]
+ },
+ "zn_ac1_ac1_w2": {
+  "starts": 40,
+  "kept_coordination": 40,
+  "source": "held",
+  "energies_kcal": [
+   -24320.84
+  ],
+  "lowest_any_coordination_kcal": -24320.84,
+  "metal_O": [
+   [
+    1.86,
+    1.864,
+    1.961,
+    1.972
+   ]
+  ]
+ },
+ "zn_ac1_ac1_w3": {
+  "starts": 40,
+  "kept_coordination": 1,
+  "source": "free",
+  "energies_kcal": [
+   -27525.495
+  ],
+  "lowest_any_coordination_kcal": -27532.867,
+  "metal_O": [
+   [
+    1.896,
+    1.92,
+    2.033,
+    2.083,
+    2.098
+   ]
+  ]
+ },
+ "zn_ac1_ac1_w4": {
+  "starts": 40,
+  "kept_coordination": 40,
+  "source": "free",
+  "energies_kcal": [
+   -30733.224,
+   -30730.314
+  ],
+  "lowest_any_coordination_kcal": -30733.224,
+  "metal_O": [
+   [
+    1.982,
+    1.982,
+    2.064,
+    2.067,
+    2.083,
+    2.085
+   ],
+   [
+    1.973,
+    2.008,
+    2.067,
+    2.08,
+    2.084,
+    2.117
+   ]
+  ]
+ },
+ "zn_ac1_ac2_w1": {
+  "starts": 40,
+  "kept_coordination": 40,
+  "source": "held",
+  "energies_kcal": [
+   -21116.934
+  ],
+  "lowest_any_coordination_kcal": -21116.934,
+  "metal_O": [
+   [
+    1.873,
+    1.947,
+    1.977,
+    2.001
+   ]
+  ]
+ },
+ "zn_ac1_ac2_w2": {
+  "starts": 40,
+  "kept_coordination": 40,
+  "source": "held",
+  "energies_kcal": [
+   -24328.695
+  ],
+  "lowest_any_coordination_kcal": -24328.695,
+  "metal_O": [
+   [
+    1.887,
+    2.001,
+    2.027,
+    2.035,
+    2.049
+   ]
+  ]
+ },
+ "zn_ac1_ac2_w3": {
+  "starts": 40,
+  "kept_coordination": 38,
+  "source": "free",
+  "energies_kcal": [
+   -27532.921,
+   -27531.634
+  ],
+  "lowest_any_coordination_kcal": -27532.921,
+  "metal_O": [
+   [
+    1.986,
+    2.03,
+    2.042,
+    2.048,
+    2.07,
+    2.118
+   ],
+   [
+    1.976,
+    2.031,
+    2.039,
+    2.045,
+    2.053,
+    2.13
+   ]
+  ]
+ },
+ "zn_ac2_ac2_w0": {
+  "starts": 40,
+  "kept_coordination": 40,
+  "source": "free",
+  "energies_kcal": [
+   -17912.972
+  ],
+  "lowest_any_coordination_kcal": -17912.972,
+  "metal_O": [
+   [
+    1.956,
+    1.957,
+    1.958,
+    1.958
+   ]
+  ]
+ },
+ "zn_ac2_ac2_w1": {
+  "starts": 40,
+  "kept_coordination": 40,
+  "source": "free",
+  "energies_kcal": [
+   -21126.709
+  ],
+  "lowest_any_coordination_kcal": -21126.709,
+  "metal_O": [
+   [
+    1.98,
+    1.98,
+    2.007,
+    2.01,
+    2.013
+   ]
+  ]
+ },
+ "zn_ac2_ac2_w2": {
+  "starts": 40,
+  "kept_coordination": 40,
+  "source": "free",
+  "energies_kcal": [
+   -24335.169
+  ],
+  "lowest_any_coordination_kcal": -24335.169,
+  "metal_O": [
+   [
+    2.014,
+    2.018,
+    2.05,
+    2.056,
+    2.068,
+    2.085
+   ]
+  ]
+ },
+ "acetate_aq2": {
+  "starts": 40,
+  "kept_coordination": 40,
+  "source": "free",
+  "energies_kcal": [
+   -15348.85
+  ],
+  "lowest_any_coordination_kcal": -15348.85,
+  "metal_O": null
+ },
+ "acetate_aq4": {
+  "starts": 40,
+  "kept_coordination": 40,
+  "source": "free",
+  "energies_kcal": [
+   -21740.042
+  ],
+  "lowest_any_coordination_kcal": -21740.042,
+  "metal_O": null
+ }
+}

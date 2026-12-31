@@ -1,0 +1,28 @@
+{
+ "name": "zn_ac2_ac2_w2",
+ "conformer": "c1",
+ "sp": {
+  "energy": -2388.7275278463926,
+  "geometry": "def2-SVP",
+  "solvent": "IEF-PCM",
+  "method": "PBE0-D3(BJ)/def2-TZVP IEF-PCM, density fitting, grid level 3",
+  "svp_energy": -2387.770637152711,
+  "seconds": 83.3571286201477
+ },
+ "sp_c-pcm": {
+  "energy": -2388.727740298782,
+  "geometry": "def2-SVP",
+  "solvent": "C-PCM",
+  "method": "PBE0-D3(BJ)/def2-TZVP C-PCM(eps=78.3553), density fitting, grid level 3",
+  "svp_energy": -2387.770637152711,
+  "seconds": 73.97334790229797
+ },
+ "sp_cosmo": {
+  "energy": -2388.7274674399287,
+  "geometry": "def2-SVP",
+  "solvent": "COSMO",
+  "method": "PBE0-D3(BJ)/def2-TZVP COSMO(eps=78.3553), density fitting, grid level 3",
+  "svp_energy": -2387.770637152711,
+  "seconds": 71.71635317802429
+ }
+}

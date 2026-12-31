@@ -1,0 +1,21 @@
+{
+ "name": "zn_ac1_w18_cn6",
+ "conformer": "c1",
+ "sp": {
+  "energy": -3382.6448383087873,
+  "geometry": "def2-SVP",
+  "solvent": "IEF-PCM",
+  "method": "PBE0-D3(BJ)/def2-TZVP IEF-PCM, density fitting, grid level 3",
+  "svp_energy": -3380.4923165150476,
+  "seconds": 2452.9418997764587
+ },
+ "sp_smd": {
+  "energy": -3382.6772606997783,
+  "geometry": "def2-SVP",
+  "solvent": "SMD",
+  "surface_points_per_atom": 302,
+  "method": "PBE0-D3(BJ)/def2-TZVP SMD, density fitting, grid level 3",
+  "svp_energy": -3380.4923165150476,
+  "seconds": 3335.920248746872
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "name": "w8",
+ "conformer": "c1",
+ "sp": {
+  "energy": -611.189527012447,
+  "geometry": "def2-SVP",
+  "solvent": "IEF-PCM",
+  "method": "PBE0-D3(BJ)/def2-TZVP IEF-PCM, density fitting, grid level 3",
+  "svp_energy": -610.4435854407045,
+  "seconds": 99.47732996940613
+ },
+ "sp_smd_grid590": {
+  "energy": -611.1961756696529,
+  "geometry": "def2-SVP",
+  "solvent": "SMD",
+  "method": "PBE0-D3(BJ)/def2-TZVP SMD, density fitting, grid level 3",
+  "svp_energy": -610.4435854407045,
+  "seconds": 100.06699013710022
+ },
+ "sp_smd": {
+  "energy": -611.1960521010545,
+  "geometry": "def2-SVP",
+  "solvent": "SMD",
+  "surface_points_per_atom": 302,
+  "method": "PBE0-D3(BJ)/def2-TZVP SMD, density fitting, grid level 3",
+  "svp_energy": -610.4435854407045,
+  "seconds": 70.60599827766418
+ }
+}

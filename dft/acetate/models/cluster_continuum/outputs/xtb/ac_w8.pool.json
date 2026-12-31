@@ -1,0 +1,32 @@
+{
+ "snapshots": 128,
+ "kept_inner_shell": 128,
+ "from_kept": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "relative_kcal": [
+  0.0,
+  0.4,
+  0.76,
+  0.8,
+  0.99,
+  1.26,
+  1.56,
+  1.9,
+  1.9,
+  2.04,
+  2.08,
+  2.08
+ ]
+}

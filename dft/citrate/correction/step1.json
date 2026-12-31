@@ -1,0 +1,298 @@
+{
+ "tip3p": {
+  "shapes": 71,
+  "pairs": [
+   "AB",
+   "AC",
+   "CB"
+  ],
+  "before_each_repeat": [
+   [
+    -6.62,
+    -19.9,
+    13.29
+   ],
+   [
+    -25.97,
+    -24.15,
+    -1.82
+   ],
+   [
+    -7.23,
+    -26.07,
+    18.83
+   ]
+  ],
+  "before_average": [
+   -13.28,
+   -23.37,
+   10.1
+  ],
+  "left_out_each_repeat": [
+   [
+    10.37,
+    0.66,
+    9.71
+   ],
+   [
+    -14.6,
+    -9.03,
+    -5.57
+   ],
+   [
+    9.59,
+    -7.58,
+    17.17
+   ]
+  ],
+  "left_out_average": [
+   1.79,
+   -5.32,
+   7.1
+  ],
+  "standard_error_between_repeats": [
+   8.2,
+   3.02,
+   6.69
+  ],
+  "average_size_without_signs": [
+   11.52,
+   5.76,
+   10.82
+  ],
+  "same_for_one_free_shift_per_grip": [
+   12.7,
+   3.45,
+   11.94
+  ],
+  "left_in_full_fit": [
+   2.62,
+   -3.95,
+   6.57
+  ],
+  "scatter_before_after": [
+   13.72,
+   10.09
+  ],
+  "order": [
+   "alcohol C4",
+   "alcohol Rmin",
+   "acid C4",
+   "acid Rmin"
+  ],
+  "today": [
+   102.167,
+   3.176,
+   91.261,
+   3.116
+  ],
+  "fitted_all": [
+   463.2,
+   2.876,
+   0.0,
+   3.194
+  ],
+  "at_edge": [
+   "alcohol C4",
+   "alcohol Rmin",
+   "acid C4"
+  ],
+  "fits_without_one_repeat": [
+   {
+    "numbers": [
+     463.2,
+     2.876,
+     0.0,
+     3.164
+    ],
+    "at_edge": [
+     "alcohol C4",
+     "alcohol Rmin",
+     "acid C4"
+    ]
+   },
+   {
+    "numbers": [
+     368.848,
+     2.876,
+     0.0,
+     3.165
+    ],
+    "at_edge": [
+     "alcohol Rmin",
+     "acid C4"
+    ]
+   },
+   {
+    "numbers": [
+     463.2,
+     2.876,
+     0.0,
+     3.201
+    ],
+    "at_edge": [
+     "alcohol C4",
+     "alcohol Rmin",
+     "acid C4"
+    ]
+   }
+  ],
+  "zinc_water_c4": 231.6,
+  "distance_now": {
+   "alcohol": 2.133,
+   "acid": 2.067
+  },
+  "distance_shift": {
+   "alcohol": -0.401,
+   "acid": 0.19
+  },
+  "passed": false
+ },
+ "spce": {
+  "shapes": 71,
+  "pairs": [
+   "AB",
+   "AC",
+   "CB"
+  ],
+  "before_each_repeat": [
+   [
+    -6.2,
+    -21.1,
+    14.9
+   ],
+   [
+    -14.75,
+    -32.14,
+    17.39
+   ],
+   [
+    -8.16,
+    -24.12,
+    15.96
+   ]
+  ],
+  "before_average": [
+   -9.71,
+   -25.79,
+   16.08
+  ],
+  "left_out_each_repeat": [
+   [
+    11.09,
+    -0.99,
+    12.09
+   ],
+   [
+    -0.66,
+    -16.54,
+    15.88
+   ],
+   [
+    5.97,
+    -6.81,
+    12.78
+   ]
+  ],
+  "left_out_average": [
+   5.47,
+   -8.11,
+   13.58
+  ],
+  "standard_error_between_repeats": [
+   3.4,
+   4.53,
+   1.17
+  ],
+  "average_size_without_signs": [
+   5.91,
+   8.11,
+   13.58
+  ],
+  "same_for_one_free_shift_per_grip": [
+   5.05,
+   6.44,
+   1.39
+  ],
+  "left_in_full_fit": [
+   5.19,
+   -8.15,
+   13.34
+  ],
+  "scatter_before_after": [
+   13.94,
+   10.69
+  ],
+  "order": [
+   "alcohol C4",
+   "alcohol Rmin",
+   "acid C4",
+   "acid Rmin"
+  ],
+  "today": [
+   101.991,
+   3.175,
+   91.103,
+   3.115
+  ],
+  "fitted_all": [
+   462.4,
+   3.058,
+   0.0,
+   3.13
+  ],
+  "at_edge": [
+   "alcohol C4",
+   "acid C4"
+  ],
+  "fits_without_one_repeat": [
+   {
+    "numbers": [
+     462.4,
+     3.084,
+     0.0,
+     3.055
+    ],
+    "at_edge": [
+     "alcohol C4",
+     "acid C4"
+    ]
+   },
+   {
+    "numbers": [
+     406.435,
+     2.875,
+     0.0,
+     3.174
+    ],
+    "at_edge": [
+     "alcohol Rmin",
+     "acid C4"
+    ]
+   },
+   {
+    "numbers": [
+     462.4,
+     3.067,
+     0.0,
+     3.128
+    ],
+    "at_edge": [
+     "alcohol C4",
+     "acid C4"
+    ]
+   }
+  ],
+  "zinc_water_c4": 231.2,
+  "distance_now": {
+   "alcohol": 2.13,
+   "acid": 2.074
+  },
+  "distance_shift": {
+   "alcohol": -0.242,
+   "acid": 0.088
+  },
+  "passed": false
+ },
+ "verdict": "fail"
+}

@@ -1,0 +1,67 @@
+opt started Tue Dec 22 11:56:13 2026, 1 threads
+  approach with coarse grids
+  step 0 E=-2311.44668344 fmax=1.6802 50s
+  step 1 E=-2311.44457979 fmax=2.7206 50s
+  step 2 E=-2311.45184664 fmax=0.8418 45s
+  step 3 E=-2311.45339147 fmax=0.9668 47s
+  step 4 E=-2311.45339140 fmax=0.4952 51s
+  step 5 E=-2311.45467257 fmax=0.3593 46s
+  step 6 E=-2311.45122659 fmax=0.9318 38s
+  step 7 E=-2311.45520854 fmax=0.1851 43s
+  step 8 E=-2311.45577210 fmax=0.4983 40s
+  step 9 E=-2311.45626673 fmax=0.1668 40s
+  step 10 E=-2311.45674304 fmax=0.4205 41s
+  step 11 E=-2311.45720850 fmax=0.2400 48s
+  step 12 E=-2311.45781221 fmax=0.3573 41s
+  step 13 E=-2311.45829524 fmax=0.1345 42s
+  step 14 E=-2311.45878273 fmax=0.1914 43s
+  step 15 E=-2311.45914161 fmax=0.1305 41s
+  step 16 E=-2311.45932089 fmax=0.3480 37s
+  step 17 E=-2311.45957833 fmax=0.4833 39s
+  step 18 E=-2311.46011029 fmax=0.2293 38s
+  step 19 E=-2311.46025612 fmax=0.1675 42s
+  step 20 E=-2311.46058232 fmax=0.1907 48s
+  step 21 E=-2311.46092488 fmax=0.1071 38s
+  step 22 E=-2311.46111528 fmax=0.2353 39s
+  step 23 E=-2311.46140014 fmax=0.2459 44s
+  step 24 E=-2311.46159357 fmax=0.0950 45s
+  step 25 E=-2311.46174355 fmax=0.0722 43s
+  step 26 E=-2311.46184198 fmax=0.1145 42s
+  step 27 E=-2311.46194479 fmax=0.1448 40s
+  step 28 E=-2311.46202173 fmax=0.1295 46s
+  step 29 E=-2311.46214608 fmax=0.0695 37s
+  step 30 E=-2311.46221210 fmax=0.0991 43s
+  step 31 E=-2311.46226673 fmax=0.0485 47s
+  step 32 E=-2311.46231746 fmax=0.0475 44s
+  step 33 E=-2311.46233105 fmax=0.1298 42s
+  step 34 E=-2311.46236783 fmax=0.1036 37s
+  step 35 E=-2311.46244701 fmax=0.0792 43s
+  step 36 E=-2311.46247302 fmax=0.0465 46s
+  step 37 E=-2311.46249430 fmax=0.1091 46s
+  step 38 E=-2311.46250938 fmax=0.0372 40s
+  step 39 E=-2311.46252725 fmax=0.0678 46s
+  step 40 E=-2311.46253311 fmax=0.0307 48s
+  step 41 E=-2311.46255238 fmax=0.0418 49s
+  step 42 E=-2311.46251660 fmax=0.0926 48s
+  step 43 E=-2311.46257118 fmax=0.0531 50s
+  step 44 E=-2311.46257439 fmax=0.0202 48s
+  step 45 E=-2311.46257113 fmax=0.0281 45s
+  step 46 E=-2311.46257589 fmax=0.0154 51s
+  finish with full grids
+  step 0 E=-2311.46283033 fmax=0.0408 127s
+  step 1 E=-2311.46286930 fmax=0.0406 95s
+  step 2 E=-2311.46290247 fmax=0.0325 105s
+  step 3 E=-2311.46290650 fmax=0.0492 105s
+  step 4 E=-2311.46291765 fmax=0.0587 101s
+  step 5 E=-2311.46293709 fmax=0.0135 96s
+opt finished 2703s
+freq started Wed Dec 23 03:51:28 2026, 2 threads
+  step 0 E=-2311.46293709 fmax=0.0133 67s
+  step 1 E=-2311.46292644 fmax=0.0262 56s
+  step 2 E=-2311.46293511 fmax=0.0226 55s
+  step 3 E=-2311.46293727 fmax=0.0273 57s
+  step 4 E=-2311.46292775 fmax=0.0178 55s
+  step 5 E=-2311.46293874 fmax=0.0072 56s
+  step 6 E=-2311.46293898 fmax=0.0038 50s
+  Hessian 0: lowest [22.9 25.9 57.4 66.1] 1780s
+freq finished 1780s

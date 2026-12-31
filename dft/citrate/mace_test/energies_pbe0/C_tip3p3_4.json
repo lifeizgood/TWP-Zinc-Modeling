@@ -1,0 +1,1 @@
+{"shape": "C_tip3p3_4", "method": "pbe0-d3bj/def2-tzvp", "surroundings": false, "energy_hartree": -2995.202537954485, "converged": true, "homo_lumo_gap_ev": 0.68, "seconds": 199, "basis_functions": 739}

@@ -1,0 +1,7 @@
+opt started Fri Dec 25 13:39:35 2026, 4 threads
+  approach with coarse grids
+  step 0 E=-610.44057724 fmax=0.5143 23s
+  step 1 E=-610.44342622 fmax=0.1238 21s
+  step 2 E=-610.44332727 fmax=0.0619 21s
+  step 3 E=-610.44358544 fmax=0.0406 22s
+opt finished 96s

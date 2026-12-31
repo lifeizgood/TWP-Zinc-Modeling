@@ -1,0 +1,375 @@
+{
+ "source": "tzopt",
+ "species": {
+  "h2o__c1": {
+   "name": "h2o",
+   "kind": "free",
+   "charge": 0,
+   "formula": "H2O",
+   "n_ligands": 0,
+   "waters": 0,
+   "E_hartree": -76.38829265523366,
+   "G_corr": 2.3477139707121797,
+   "ZPE": 13.430369310201717,
+   "H_corr": 15.80213416217841,
+   "S_cal": 45.12634644127531,
+   "sigma": 2,
+   "G": -47930.13530142777,
+   "coordination": null,
+   "elements": {
+    "O": 1,
+    "H": 2
+   }
+  },
+  "acetate__c1": {
+   "name": "acetate",
+   "kind": "free",
+   "charge": -1,
+   "formula": "C2H3O2",
+   "n_ligands": 0,
+   "waters": 0,
+   "E_hartree": -228.47279740052946,
+   "G_corr": 13.262517313831058,
+   "ZPE": 30.49429548231175,
+   "H_corr": 33.89168119258689,
+   "S_cal": 69.19055468306502,
+   "sigma": 1,
+   "G": -143353.6880743557,
+   "coordination": null,
+   "elements": {
+    "C": 2,
+    "O": 2,
+    "H": 3
+   }
+  },
+  "acetic_acid__c1": {
+   "name": "acetic_acid",
+   "kind": "free",
+   "charge": 0,
+   "formula": "C2H4O2",
+   "n_ligands": 0,
+   "waters": 0,
+   "E_hartree": -228.94523170729522,
+   "G_corr": 22.014050259011814,
+   "ZPE": 38.844424187162616,
+   "H_corr": 42.288987943560734,
+   "S_cal": 68.00247420610069,
+   "sigma": 1,
+   "G": -143641.39354474866,
+   "coordination": null,
+   "elements": {
+    "C": 2,
+    "O": 2,
+    "H": 4
+   }
+  },
+  "zn_w6__c1": {
+   "name": "zn_w6",
+   "kind": "complex",
+   "charge": 2,
+   "formula": "H12O6Zn",
+   "n_ligands": 0,
+   "waters": 6,
+   "E_hartree": -2237.298843368018,
+   "G_corr": 67.93178788050358,
+   "ZPE": 93.69863691514215,
+   "H_corr": 105.76426839659264,
+   "S_cal": 126.89076141569365,
+   "sigma": 3,
+   "G": -1403856.3942663474,
+   "coordination": {
+    "cn": 6,
+    "waters": 6,
+    "modes": [],
+    "distances": [
+     2.103,
+     2.103,
+     2.104,
+     2.104,
+     2.104,
+     2.108
+    ]
+   },
+   "elements": {
+    "Zn": 1,
+    "O": 6,
+    "H": 12
+   }
+  },
+  "zn_ac1_w4__c2": {
+   "name": "zn_ac1_w4",
+   "kind": "complex",
+   "charge": 1,
+   "formula": "C2H11O6Zn",
+   "n_ligands": 1,
+   "waters": 4,
+   "E_hartree": -2313.0186341032463,
+   "G_corr": 69.34152942785542,
+   "ZPE": 95.34638992794562,
+   "H_corr": 106.2760536959707,
+   "S_cal": 123.8790014023655,
+   "sigma": 1,
+   "G": -1451369.8705804534,
+   "coordination": {
+    "cn": 5,
+    "waters": 4,
+    "modes": [
+     1
+    ],
+    "distances": [
+     2.004,
+     2.032,
+     2.074,
+     2.075,
+     2.122
+    ]
+   },
+   "elements": {
+    "Zn": 1,
+    "C": 2,
+    "O": 6,
+    "H": 11
+   }
+  },
+  "zn_ac1_ac1_w3__c1": {
+   "name": "zn_ac1_ac1_w3",
+   "kind": "complex",
+   "charge": 0,
+   "formula": "C4H12O7Zn",
+   "n_ligands": 2,
+   "waters": 3,
+   "E_hartree": -2465.1356383058055,
+   "G_corr": 84.74487309904478,
+   "ZPE": 112.54689738690067,
+   "H_corr": 124.71283251862238,
+   "S_cal": 134.0531927539077,
+   "sigma": 1,
+   "G": -1546809.3285303859,
+   "coordination": {
+    "cn": 5,
+    "waters": 3,
+    "modes": [
+     1,
+     1
+    ],
+    "distances": [
+     1.981,
+     1.986,
+     2.084,
+     2.088,
+     2.184
+    ]
+   },
+   "elements": {
+    "Zn": 1,
+    "C": 4,
+    "O": 7,
+    "H": 12
+   }
+  },
+  "zn_ac1_ac2_w2__c1": {
+   "name": "zn_ac1_ac2_w2",
+   "kind": "complex",
+   "charge": 0,
+   "formula": "C4H10O6Zn",
+   "n_ligands": 2,
+   "waters": 2,
+   "E_hartree": -2388.7341997365907,
+   "G_corr": 69.85968631301874,
+   "ZPE": 96.34303018267495,
+   "H_corr": 107.02277657424503,
+   "S_cal": 124.64561549966892,
+   "sigma": 1,
+   "G": -1498881.5871877607,
+   "coordination": {
+    "cn": 5,
+    "waters": 2,
+    "modes": [
+     1,
+     2
+    ],
+    "distances": [
+     1.966,
+     2.058,
+     2.073,
+     2.084,
+     2.194
+    ]
+   },
+   "elements": {
+    "Zn": 1,
+    "C": 4,
+    "O": 6,
+    "H": 10
+   }
+  }
+ },
+ "aqua": "zn_w6__c1",
+ "complexes": [
+  {
+   "tag": "zn_ac1_ac2_w2__c1",
+   "n_ligands": 2,
+   "coordination": {
+    "cn": 5,
+    "waters": 2,
+    "modes": [
+     1,
+     2
+    ],
+    "distances": [
+     1.966,
+     2.058,
+     2.073,
+     2.084,
+     2.194
+    ]
+   },
+   "left": {
+    "zn_w6__c1": 1,
+    "acetate__c1": 2
+   },
+   "right": {
+    "zn_ac1_ac2_w2__c1": 1,
+    "h2o__c1": 4
+   },
+   "waters_released": 4,
+   "dE": -26.94035499070391,
+   "dG_corr": -15.206280312298219,
+   "dG_standard_state": 3.7886568905039364,
+   "dG_water": 9.518585970047171,
+   "dG": -28.83939244245102,
+   "exp_cumulative": -3.606250554906505,
+   "error": -25.233141887544516
+  },
+  {
+   "tag": "zn_ac1_ac1_w3__c1",
+   "n_ligands": 2,
+   "coordination": {
+    "cn": 5,
+    "waters": 3,
+    "modes": [
+     1,
+     1
+    ],
+    "distances": [
+     1.981,
+     1.986,
+     2.084,
+     2.088,
+     2.184
+    ]
+   },
+   "left": {
+    "zn_w6__c1": 1,
+    "acetate__c1": 2
+   },
+   "right": {
+    "zn_ac1_ac1_w3__c1": 1,
+    "h2o__c1": 3
+   },
+   "waters_released": 3,
+   "dE": -35.1895405582546,
+   "dG_corr": -2.668807496984371,
+   "dG_standard_state": 1.8943284452519682,
+   "dG_water": 7.138939477535379,
+   "dG": -28.825080132451625,
+   "exp_cumulative": -3.606250554906505,
+   "error": -25.21882957754512
+  },
+  {
+   "tag": "zn_ac1_w4__c2",
+   "n_ligands": 1,
+   "coordination": {
+    "cn": 5,
+    "waters": 4,
+    "modes": [
+     1
+    ],
+    "distances": [
+     2.004,
+     2.032,
+     2.074,
+     2.075,
+     2.122
+    ]
+   },
+   "left": {
+    "zn_w6__c1": 1,
+    "acetate__c1": 1
+   },
+   "right": {
+    "zn_ac1_w4__c2": 1,
+    "h2o__c1": 2
+   },
+   "waters_released": 2,
+   "dE": -14.795823225908318,
+   "dG_corr": -7.157347825054856,
+   "dG_standard_state": 1.8943284452519682,
+   "dG_water": 4.759292985023586,
+   "dG": -15.299549620687621,
+   "exp_cumulative": -2.155510280983687,
+   "error": -13.144039339703934
+  }
+ ],
+ "steps": [
+  {
+   "label": "A1",
+   "exp": -2.155510280983687,
+   "error": -13.144039339703934,
+   "many_shape_correction": -0.0,
+   "left": {
+    "zn_w6__c1": 1,
+    "acetate__c1": 1
+   },
+   "right": {
+    "zn_ac1_w4__c2": 1,
+    "h2o__c1": 2
+   },
+   "waters_released": 2,
+   "dE": -14.795823225908318,
+   "dG_corr": -7.157347825054856,
+   "dG_standard_state": 1.8943284452519682,
+   "dG_water": 4.759292985023586,
+   "dG": -15.299549620687621
+  },
+  {
+   "label": "A2",
+   "exp": -1.450740273922818,
+   "error": -12.089102548125954,
+   "many_shape_correction": -0.4035663331975593,
+   "left": {
+    "zn_ac1_w4__c2": 1,
+    "acetate__c1": 1
+   },
+   "right": {
+    "zn_ac1_ac2_w2__c1": 1,
+    "h2o__c1": 2
+   },
+   "waters_released": 2,
+   "dE": -12.144531765080949,
+   "dG_corr": -8.048932487243377,
+   "dG_standard_state": 1.8943284452519682,
+   "dG_water": 4.759292985023586,
+   "dG": -13.539842822048772
+  }
+ ],
+ "A3": {
+  "dG": -8.809826578510787,
+  "exp": 4.334212761193147,
+  "pKa_term": 6.489723042176834,
+  "error": -13.144039339703934,
+  "at_pH": {
+   "6.0": -16.995308658195675,
+   "6.5": -17.67743216483608
+  },
+  "exp_at_pH": {
+   "6.0": -3.85126931849174,
+   "6.5": -4.533392825132147
+  }
+ },
+ "fraction_deprotonated": {
+  "6.0": 0.9459414660604393,
+  "6.5": 0.982249049327564
+ },
+ "acid": "acetic_acid__c1"
+}

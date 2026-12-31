@@ -1,0 +1,101 @@
+{
+ "runs": [
+  {
+   "water": "tip3p",
+   "phthalate": -6.478470988401496,
+   "phthalate_error": -2.508470988401496,
+   "citrate_mean": -10.891051724836153,
+   "gap": -4.4125807364346565,
+   "gap_uncertainty": 1.845938498595009,
+   "measured_gap": -5.01,
+   "gap_error": 0.5974192635653433,
+   "gap_error_database_citrate": 0.08741926356534346,
+   "gap_against_each_citrate_repeat": [
+    -2.8267836415675207,
+    -6.023741091531035,
+    -4.3872174762054135
+   ],
+   "second_half": -7.211785465026428,
+   "blocks": [
+    -4.389413147937217,
+    -6.274658227340342,
+    -7.612782864587849,
+    -7.362462707644571
+   ],
+   "grips": {
+    "1 + 0 acid oxygens": 0.4119,
+    "2 + 0 acid oxygens": 0.382,
+    "1 + 1 acid oxygens": 0.1941,
+    "2 + 1 acid oxygens": 0.0061,
+    "0 + 0 acid oxygens": 0.0059,
+    "2 + 2 acid oxygens": 0.0
+   },
+   "acid_distance": 2.089708092006201,
+   "by_cutoff": {
+    "6.0": -6.477876870382904,
+    "7.0": -6.478250431444158,
+    "9.0": -6.478651212239767
+   },
+   "by_plateau": {
+    "9.5-11.0": -6.406419248996469,
+    "11.0-12.5": -6.498286441422697,
+    "12.5-14.0": -6.47524643437605
+   },
+   "known_errors": {
+    "acetate": -2.4,
+    "citrate": -1.9
+   },
+   "over_limit": false,
+   "uncertainty_crosses_limit": false
+  },
+  {
+   "water": "spce",
+   "phthalate": -7.441917116204903,
+   "phthalate_error": -3.4719171162049025,
+   "citrate_mean": -11.18956570033412,
+   "gap": -3.747648584129217,
+   "gap_uncertainty": 0.8041662797362403,
+   "measured_gap": -5.01,
+   "gap_error": 1.262351415870783,
+   "gap_error_database_citrate": 0.7523514158707831,
+   "gap_against_each_citrate_repeat": [
+    -4.520122208930711,
+    -3.16782476715908,
+    -3.5549987762978583
+   ],
+   "second_half": -8.691192890878208,
+   "blocks": [
+    -6.2224284913293655,
+    -6.100296353021766,
+    -9.036470119659448,
+    -9.247046022698255
+   ],
+   "grips": {
+    "1 + 0 acid oxygens": 0.9424,
+    "2 + 0 acid oxygens": 0.0438,
+    "0 + 0 acid oxygens": 0.0138,
+    "1 + 1 acid oxygens": 0.0,
+    "2 + 1 acid oxygens": 0.0
+   },
+   "acid_distance": 2.0369583251624523,
+   "by_cutoff": {
+    "6.0": -7.441323282214509,
+    "7.0": -7.441775101456001,
+    "9.0": -7.442007157854521
+   },
+   "by_plateau": {
+    "9.5-11.0": -7.295184498861606,
+    "11.0-12.5": -7.440487517689587,
+    "12.5-14.0": -7.470434399449562
+   },
+   "known_errors": {
+    "acetate": -1.6,
+    "citrate": -2.2
+   },
+   "over_limit": false,
+   "uncertainty_crosses_limit": false
+  }
+ ],
+ "limit": 4.5,
+ "verdict": "no big miss (not a pass)"
+}

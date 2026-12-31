@@ -1,0 +1,19 @@
+sp started Tue Dec 22 13:01:33 2026, 4 threads
+sp finished 105s
+sp started Wed Dec 23 01:26:57 2026, 4 threads
+sp finished 100s
+tzopt started Wed Dec 23 05:44:23 2026, 4 threads
+  step 0 E=-2388.73360381 fmax=0.3322 153s
+  step 1 E=-2388.73405075 fmax=0.1736 123s
+  step 2 E=-2388.73391717 fmax=0.1668 132s
+  step 3 E=-2388.73414346 fmax=0.0798 116s
+  step 4 E=-2388.73417566 fmax=0.0418 119s
+  step 5 E=-2388.73418146 fmax=0.0390 120s
+  step 6 E=-2388.73418181 fmax=0.0424 117s
+  step 7 E=-2388.73417628 fmax=0.0513 122s
+  step 8 E=-2388.73419974 fmax=0.0143 122s
+tzopt finished 1128s
+sp started Sat Dec 26 14:19:24 2026, 2 threads
+sp finished 71s
+sp started Sat Dec 26 14:23:35 2026, 2 threads
+sp finished 66s

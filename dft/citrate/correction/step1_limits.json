@@ -1,0 +1,74 @@
+{
+ "tip3p, wider": {
+  "left_out_average": {
+   "AB": 2.85,
+   "AC": -4.12,
+   "CB": 6.97
+  },
+  "numbers": [
+   550.919,
+   3.076,
+   0.0,
+   3.216
+  ],
+  "distance_shift": {
+   "alcohol": -0.248,
+   "acid": null
+  },
+  "would_pass": false
+ },
+ "tip3p, no limit on C4, even repelling": {
+  "left_out_average": {
+   "AB": 0.05,
+   "AC": -1.12,
+   "CB": 1.17
+  },
+  "numbers": [
+   673.81,
+   3.176,
+   -190.038,
+   3.116
+  ],
+  "distance_shift": {
+   "alcohol": -0.186,
+   "acid": null
+  },
+  "would_pass": true
+ },
+ "spce, wider": {
+  "left_out_average": {
+   "AB": 5.96,
+   "AC": -7.36,
+   "CB": 13.32
+  },
+  "numbers": [
+   853.897,
+   3.425,
+   0.0,
+   3.165
+  ],
+  "distance_shift": {
+   "alcohol": 0.008,
+   "acid": 0.143
+  },
+  "would_pass": false
+ },
+ "spce, no limit on C4, even repelling": {
+  "left_out_average": {
+   "AB": -0.55,
+   "AC": -1.11,
+   "CB": 0.55
+  },
+  "numbers": [
+   1116.554,
+   3.475,
+   -384.004,
+   2.965
+  ],
+  "distance_shift": {
+   "alcohol": 0.005,
+   "acid": null
+  },
+  "would_pass": true
+ }
+}

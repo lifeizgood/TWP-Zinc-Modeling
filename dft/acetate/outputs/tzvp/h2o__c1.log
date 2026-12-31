@@ -1,0 +1,15 @@
+sp started Tue Dec 22 09:09:20 2026, 1 threads
+sp finished 1s
+sp started Tue Dec 22 16:17:43 2026, 2 threads
+sp finished 2s
+sp started Tue Dec 22 16:21:52 2026, 2 threads
+sp finished 2s
+tzopt started Wed Dec 23 02:34:06 2026, 4 threads
+  step 0 E=-76.38821090 fmax=0.3328 3s
+  step 1 E=-76.38828816 fmax=0.0592 2s
+  step 2 E=-76.38829266 fmax=0.0023 2s
+tzopt finished 7s
+sp started Sat Dec 26 14:21:35 2026, 2 threads
+sp finished 0s
+sp started Sat Dec 26 14:25:37 2026, 2 threads
+sp finished 0s

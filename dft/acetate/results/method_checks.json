@@ -1,0 +1,25 @@
+{
+ "note": "hartree; def2-SVP shapes; written by scripts/method_checks.py",
+ "gas_def2_tzvpd": {
+  "pbe0 h2o__c1": -76.38101473478042,
+  "pbe0 acetate__c1": -228.36927957483556,
+  "pbe0 zn_w6__c1": -2236.9790422770884,
+  "pbe0 zn_ac1_w4__c2": -2312.904133071844,
+  "wb97m_v h2o__c1": -76.43334585299787,
+  "wb97m_v acetate__c1": -228.5449936515147,
+  "wb97m_v zn_w6__c1": -2237.448743653578,
+  "wb97m_v zn_ac1_w4__c2": -2313.441606865109,
+  "mp2 h2o__c1": -76.31900264044032,
+  "mp2 acetate__c1": -228.14329956432877,
+  "mp2 zn_w6__c1": -2235.93758045598,
+  "mp2 zn_ac1_w4__c2": -2311.7576636293766
+ },
+ "pcm_pbe0_diffuse": {
+  "def2-tzvpd h2o__c1": -76.39079963721811,
+  "def2-tzvpd acetate__c1": -228.4773694632641,
+  "def2-tzvpd zn_w6__c1": -2237.3038140650465,
+  "def2-tzvpd zn_ac1_w4__c2": -2313.023675972838,
+  "def2-tzvpd zn_ac1_ac2_w2__c1": -2388.7393923741024,
+  "def2-tzvppd h2o__c1": -76.39308827696026
+ }
+}

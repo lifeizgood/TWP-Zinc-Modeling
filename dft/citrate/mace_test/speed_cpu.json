@@ -1,0 +1,54 @@
+[
+ {
+  "side_angstrom": "12",
+  "atoms": 169,
+  "seconds_per_step": 1.602,
+  "all_seconds": [
+   1.61,
+   1.62,
+   1.58
+  ],
+  "ps_per_day_at_1fs": 53.93,
+  "memory_gb": 6.0,
+  "finite": true
+ },
+ {
+  "side_angstrom": "16",
+  "atoms": 424,
+  "seconds_per_step": 4.043,
+  "all_seconds": [
+   4.1,
+   4.07,
+   4.01
+  ],
+  "ps_per_day_at_1fs": 21.37,
+  "memory_gb": 10.2,
+  "finite": true
+ },
+ {
+  "side_angstrom": "20",
+  "atoms": 814,
+  "seconds_per_step": 7.419,
+  "all_seconds": [
+   7.42,
+   7.45,
+   7.39
+  ],
+  "ps_per_day_at_1fs": 11.65,
+  "memory_gb": 15.8,
+  "finite": true
+ },
+ {
+  "side_angstrom": "25",
+  "atoms": 1591,
+  "seconds_per_step": 14.665,
+  "all_seconds": [
+   14.62,
+   14.63,
+   14.7
+  ],
+  "ps_per_day_at_1fs": 5.89,
+  "memory_gb": 26.9,
+  "finite": true
+ }
+]

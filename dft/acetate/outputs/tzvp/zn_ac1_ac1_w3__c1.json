@@ -1,0 +1,52 @@
+{
+ "name": "zn_ac1_ac1_w3",
+ "conformer": "c1",
+ "sp": {
+  "energy": -2465.1347145303794,
+  "geometry": "def2-SVP",
+  "solvent": "IEF-PCM",
+  "method": "PBE0-D3(BJ)/def2-TZVP IEF-PCM, density fitting, grid level 3",
+  "svp_energy": -2464.089575199681,
+  "seconds": 115.17860865592957
+ },
+ "tzopt": {
+  "energy": -2465.1356383058055,
+  "fmax": 0.005117268828584997,
+  "steps": 12,
+  "converged": true,
+  "geometry": "def2-TZVP",
+  "method": "PBE0-D3(BJ)/def2-TZVP IEF-PCM(eps=78.3553), density fitting, grid level 3",
+  "coordination": {
+   "cn": 5,
+   "waters": 3,
+   "modes": [
+    1,
+    1
+   ],
+   "distances": [
+    1.981,
+    1.986,
+    2.084,
+    2.088,
+    2.184
+   ]
+  },
+  "seconds": 314.57607412338257
+ },
+ "sp_c-pcm": {
+  "energy": -2465.134945627992,
+  "geometry": "def2-SVP",
+  "solvent": "C-PCM",
+  "method": "PBE0-D3(BJ)/def2-TZVP C-PCM(eps=78.3553), density fitting, grid level 3",
+  "svp_energy": -2464.089575199681,
+  "seconds": 107.87205195426941
+ },
+ "sp_cosmo": {
+  "energy": -2465.1346682932244,
+  "geometry": "def2-SVP",
+  "solvent": "COSMO",
+  "method": "PBE0-D3(BJ)/def2-TZVP COSMO(eps=78.3553), density fitting, grid level 3",
+  "svp_energy": -2464.089575199681,
+  "seconds": 115.9035336971283
+ }
+}

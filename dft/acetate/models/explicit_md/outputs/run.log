@@ -1,0 +1,276 @@
+settled after 0.4 ns: volume by 0.1 ns [19.21 19.24 19.24]
+settled after 0.4 ns: volume by 0.1 ns [19.2  19.22 19.21]
+tip3p starting shapes: largest hole 0.393 nm
+11:06 tip3p 0.025 ns per window, 2454 ns/day total
+11:07 tip3p 0.050 ns per window, 2445 ns/day total
+11:07 tip3p 0.075 ns per window, 2447 ns/day total
+11:08 tip3p 0.100 ns per window, 2449 ns/day total
+11:08 tip3p 0.125 ns per window, 2450 ns/day total
+11:09 tip3p 0.150 ns per window, 2450 ns/day total
+11:10 tip3p 0.175 ns per window, 2450 ns/day total
+11:10 tip3p 0.200 ns per window, 2450 ns/day total
+11:11 tip3p 0.225 ns per window, 2449 ns/day total
+11:12 tip3p 0.250 ns per window, 2446 ns/day total
+tip3p box check, 0.25 ns: volume -0.68% from expected (windows -1.03 to -0.18%), largest hole 0.365 nm
+11:12 tip3p 0.275 ns per window, 2436 ns/day total
+11:13 tip3p 0.300 ns per window, 2421 ns/day total
+11:14 tip3p 0.325 ns per window, 2413 ns/day total
+11:14 tip3p 0.350 ns per window, 2408 ns/day total
+11:15 tip3p 0.375 ns per window, 2406 ns/day total
+11:16 tip3p 0.400 ns per window, 2403 ns/day total
+11:16 tip3p 0.425 ns per window, 2398 ns/day total
+11:17 tip3p 0.450 ns per window, 2394 ns/day total
+11:18 tip3p 0.475 ns per window, 2392 ns/day total
+11:18 tip3p 0.500 ns per window, 2390 ns/day total
+tip3p box check, 0.50 ns: volume -0.70% from expected (windows -1.05 to -0.34%), largest hole 0.373 nm
+11:19 tip3p 0.525 ns per window, 2387 ns/day total
+11:20 tip3p 0.550 ns per window, 2385 ns/day total
+11:21 tip3p 0.575 ns per window, 2382 ns/day total
+11:21 tip3p 0.600 ns per window, 2380 ns/day total
+11:22 tip3p 0.625 ns per window, 2378 ns/day total
+11:23 tip3p 0.650 ns per window, 2377 ns/day total
+11:23 tip3p 0.675 ns per window, 2376 ns/day total
+11:24 tip3p 0.700 ns per window, 2376 ns/day total
+11:25 tip3p 0.725 ns per window, 2375 ns/day total
+11:25 tip3p 0.750 ns per window, 2374 ns/day total
+tip3p box check, 0.75 ns: volume -0.65% from expected (windows -1.04 to -0.37%), largest hole 0.375 nm
+11:26 tip3p 0.775 ns per window, 2372 ns/day total
+11:27 tip3p 0.800 ns per window, 2371 ns/day total
+11:27 tip3p 0.825 ns per window, 2371 ns/day total
+11:28 tip3p 0.850 ns per window, 2370 ns/day total
+11:29 tip3p 0.875 ns per window, 2370 ns/day total
+11:29 tip3p 0.900 ns per window, 2369 ns/day total
+11:30 tip3p 0.925 ns per window, 2369 ns/day total
+11:31 tip3p 0.950 ns per window, 2368 ns/day total
+11:31 tip3p 0.975 ns per window, 2366 ns/day total
+11:32 tip3p 1.000 ns per window, 2366 ns/day total
+tip3p box check, 1.00 ns: volume -0.70% from expected (windows -1.14 to -0.42%), largest hole 0.372 nm
+11:33 tip3p 1.025 ns per window, 2364 ns/day total
+11:33 tip3p 1.050 ns per window, 2364 ns/day total
+11:34 tip3p 1.075 ns per window, 2363 ns/day total
+11:35 tip3p 1.100 ns per window, 2363 ns/day total
+11:35 tip3p 1.125 ns per window, 2361 ns/day total
+11:36 tip3p 1.150 ns per window, 2361 ns/day total
+11:37 tip3p 1.175 ns per window, 2361 ns/day total
+11:37 tip3p 1.200 ns per window, 2360 ns/day total
+11:38 tip3p 1.225 ns per window, 2359 ns/day total
+11:39 tip3p 1.250 ns per window, 2359 ns/day total
+tip3p box check, 1.25 ns: volume -0.69% from expected (windows -1.04 to -0.27%), largest hole 0.377 nm
+11:39 tip3p 1.275 ns per window, 2358 ns/day total
+11:40 tip3p 1.300 ns per window, 2358 ns/day total
+11:41 tip3p 1.325 ns per window, 2355 ns/day total
+11:42 tip3p 1.350 ns per window, 2354 ns/day total
+11:42 tip3p 1.375 ns per window, 2354 ns/day total
+11:43 tip3p 1.400 ns per window, 2354 ns/day total
+11:44 tip3p 1.425 ns per window, 2354 ns/day total
+11:44 tip3p 1.450 ns per window, 2354 ns/day total
+11:45 tip3p 1.475 ns per window, 2353 ns/day total
+11:46 tip3p 1.500 ns per window, 2353 ns/day total
+tip3p box check, 1.50 ns: volume -0.67% from expected (windows -1.05 to -0.31%), largest hole 0.367 nm
+11:46 tip3p 1.525 ns per window, 2352 ns/day total
+11:47 tip3p 1.550 ns per window, 2353 ns/day total
+11:48 tip3p 1.575 ns per window, 2353 ns/day total
+11:48 tip3p 1.600 ns per window, 2352 ns/day total
+11:49 tip3p 1.625 ns per window, 2352 ns/day total
+11:50 tip3p 1.650 ns per window, 2352 ns/day total
+11:50 tip3p 1.675 ns per window, 2352 ns/day total
+11:51 tip3p 1.700 ns per window, 2352 ns/day total
+11:52 tip3p 1.725 ns per window, 2352 ns/day total
+11:52 tip3p 1.750 ns per window, 2352 ns/day total
+tip3p box check, 1.75 ns: volume -0.67% from expected (windows -1.11 to -0.22%), largest hole 0.361 nm
+11:53 tip3p 1.775 ns per window, 2351 ns/day total
+11:54 tip3p 1.800 ns per window, 2351 ns/day total
+11:54 tip3p 1.825 ns per window, 2351 ns/day total
+11:55 tip3p 1.850 ns per window, 2350 ns/day total
+11:56 tip3p 1.875 ns per window, 2350 ns/day total
+11:56 tip3p 1.900 ns per window, 2349 ns/day total
+11:57 tip3p 1.925 ns per window, 2349 ns/day total
+11:58 tip3p 1.950 ns per window, 2349 ns/day total
+11:59 tip3p 1.975 ns per window, 2349 ns/day total
+11:59 tip3p 2.000 ns per window, 2348 ns/day total
+tip3p box check, 2.00 ns: volume -0.66% from expected (windows -1.09 to +0.06%), largest hole 0.362 nm
+{'dG': -4.565797286020433, 'dG_without_tail_correction': -3.877925963571481, 'blocks': [-4.061820543634243, -4.732168264575012, -5.183129840194422, -4.292562475993802], 'standard_error': 0.2478941418516798, 'ns_per_window': 2.0, 'swap_rates': [0.55, 0.18, 0.36, 0.46, 0.2, 0.34, 0.31, 0.31, 0.2, 0.12, 0.11, 0.09, 0.11, 0.14, 0.12, 0.32, 0.23, 0.28, 0.21, 0.19, 0.1, 0.17, 0.54, 0.61, 0.68, 0.29, 0.22, 0.34, 0.3, 0.21, 0.23, 0.28, 0.34, 0.42, 0.28, 0.24, 0.24, 0.27, 0.29, 0.25, 0.27, 0.3, 0.28], 'by_cutoff': {'4.0': -4.5634678140876135, '5.5': -4.565412534896579, '6.5': -4.565797286020433, '7.5': -4.566349292241713}}
+settled after 0.4 ns: volume by 0.1 ns [19.06 18.92 19.02]
+settled after 0.4 ns: volume by 0.1 ns [18.96 18.89 19.04]
+spce starting shapes: largest hole 0.388 nm
+12:04 spce 0.025 ns per window, 2415 ns/day total
+12:04 spce 0.050 ns per window, 2413 ns/day total
+12:05 spce 0.075 ns per window, 2388 ns/day total
+12:06 spce 0.100 ns per window, 2357 ns/day total
+12:06 spce 0.125 ns per window, 2342 ns/day total
+12:07 spce 0.150 ns per window, 2340 ns/day total
+12:08 spce 0.175 ns per window, 2343 ns/day total
+12:08 spce 0.200 ns per window, 2345 ns/day total
+12:09 spce 0.225 ns per window, 2346 ns/day total
+12:10 spce 0.250 ns per window, 2348 ns/day total
+spce box check, 0.25 ns: volume -0.35% from expected (windows -0.71 to -0.09%), largest hole 0.364 nm
+12:10 spce 0.275 ns per window, 2343 ns/day total
+12:11 spce 0.300 ns per window, 2343 ns/day total
+12:12 spce 0.325 ns per window, 2342 ns/day total
+12:13 spce 0.350 ns per window, 2338 ns/day total
+12:13 spce 0.375 ns per window, 2337 ns/day total
+12:14 spce 0.400 ns per window, 2336 ns/day total
+12:15 spce 0.425 ns per window, 2337 ns/day total
+12:15 spce 0.450 ns per window, 2337 ns/day total
+12:16 spce 0.475 ns per window, 2337 ns/day total
+12:17 spce 0.500 ns per window, 2338 ns/day total
+spce box check, 0.50 ns: volume -0.39% from expected (windows -0.73 to +0.14%), largest hole 0.365 nm
+12:17 spce 0.525 ns per window, 2337 ns/day total
+12:18 spce 0.550 ns per window, 2338 ns/day total
+12:19 spce 0.575 ns per window, 2339 ns/day total
+12:19 spce 0.600 ns per window, 2340 ns/day total
+12:20 spce 0.625 ns per window, 2342 ns/day total
+12:21 spce 0.650 ns per window, 2343 ns/day total
+12:21 spce 0.675 ns per window, 2343 ns/day total
+12:22 spce 0.700 ns per window, 2344 ns/day total
+12:23 spce 0.725 ns per window, 2344 ns/day total
+12:23 spce 0.750 ns per window, 2345 ns/day total
+spce box check, 0.75 ns: volume -0.34% from expected (windows -0.74 to -0.07%), largest hole 0.355 nm
+12:24 spce 0.775 ns per window, 2344 ns/day total
+12:25 spce 0.800 ns per window, 2344 ns/day total
+12:25 spce 0.825 ns per window, 2345 ns/day total
+12:26 spce 0.850 ns per window, 2343 ns/day total
+12:27 spce 0.875 ns per window, 2342 ns/day total
+12:27 spce 0.900 ns per window, 2341 ns/day total
+12:28 spce 0.925 ns per window, 2333 ns/day total
+12:29 spce 0.950 ns per window, 2332 ns/day total
+12:30 spce 0.975 ns per window, 2331 ns/day total
+12:30 spce 1.000 ns per window, 2330 ns/day total
+spce box check, 1.00 ns: volume -0.40% from expected (windows -0.81 to +0.04%), largest hole 0.352 nm
+12:31 spce 1.025 ns per window, 2324 ns/day total
+12:32 spce 1.050 ns per window, 2318 ns/day total
+12:33 spce 1.075 ns per window, 2313 ns/day total
+12:33 spce 1.100 ns per window, 2308 ns/day total
+12:34 spce 1.125 ns per window, 2302 ns/day total
+12:35 spce 1.150 ns per window, 2297 ns/day total
+12:36 spce 1.175 ns per window, 2292 ns/day total
+12:36 spce 1.200 ns per window, 2287 ns/day total
+12:37 spce 1.225 ns per window, 2283 ns/day total
+12:38 spce 1.250 ns per window, 2279 ns/day total
+spce box check, 1.25 ns: volume -0.38% from expected (windows -0.67 to -0.05%), largest hole 0.355 nm
+12:39 spce 1.275 ns per window, 2274 ns/day total
+12:39 spce 1.300 ns per window, 2271 ns/day total
+12:40 spce 1.325 ns per window, 2268 ns/day total
+12:41 spce 1.350 ns per window, 2265 ns/day total
+12:42 spce 1.375 ns per window, 2262 ns/day total
+12:42 spce 1.400 ns per window, 2259 ns/day total
+12:43 spce 1.425 ns per window, 2255 ns/day total
+12:44 spce 1.450 ns per window, 2252 ns/day total
+12:45 spce 1.475 ns per window, 2249 ns/day total
+12:45 spce 1.500 ns per window, 2247 ns/day total
+spce box check, 1.50 ns: volume -0.37% from expected (windows -0.73 to -0.04%), largest hole 0.356 nm
+12:46 spce 1.525 ns per window, 2244 ns/day total
+12:47 spce 1.550 ns per window, 2241 ns/day total
+12:48 spce 1.575 ns per window, 2239 ns/day total
+12:48 spce 1.600 ns per window, 2239 ns/day total
+12:49 spce 1.625 ns per window, 2238 ns/day total
+12:50 spce 1.650 ns per window, 2239 ns/day total
+12:50 spce 1.675 ns per window, 2240 ns/day total
+12:51 spce 1.700 ns per window, 2241 ns/day total
+12:52 spce 1.725 ns per window, 2242 ns/day total
+12:53 spce 1.750 ns per window, 2242 ns/day total
+spce box check, 1.75 ns: volume -0.37% from expected (windows -0.75 to -0.05%), largest hole 0.362 nm
+12:53 spce 1.775 ns per window, 2242 ns/day total
+12:54 spce 1.800 ns per window, 2243 ns/day total
+12:55 spce 1.825 ns per window, 2245 ns/day total
+12:55 spce 1.850 ns per window, 2246 ns/day total
+12:56 spce 1.875 ns per window, 2244 ns/day total
+12:57 spce 1.900 ns per window, 2243 ns/day total
+12:58 spce 1.925 ns per window, 2240 ns/day total
+12:58 spce 1.950 ns per window, 2238 ns/day total
+12:59 spce 1.975 ns per window, 2235 ns/day total
+13:00 spce 2.000 ns per window, 2234 ns/day total
+spce box check, 2.00 ns: volume -0.34% from expected (windows -0.69 to +0.01%), largest hole 0.370 nm
+{'dG': -3.7234849349008914, 'dG_without_tail_correction': -2.8119218818271645, 'blocks': [-3.1566118799885503, -4.038900984228506, -3.232610499668399, -4.454313304898712], 'standard_error': 0.3156827365618328, 'ns_per_window': 2.0, 'swap_rates': [0.41, 0.14, 0.42, 0.45, 0.23, 0.4, 0.31, 0.25, 0.21, 0.17, 0.12, 0.07, 0.17, 0.23, 0.17, 0.4, 0.25, 0.25, 0.17, 0.24, 0.1, 0.17, 0.55, 0.65, 0.69, 0.4, 0.23, 0.32, 0.29, 0.23, 0.21, 0.29, 0.35, 0.45, 0.27, 0.21, 0.28, 0.23, 0.27, 0.24, 0.27, 0.26, 0.29], 'by_cutoff': {'4.0': -3.6825652217507954, '5.5': -3.718843080017558, '6.5': -3.7234849349008914, '7.5': -3.728638096435034}}
+settled after 0.4 ns: volume by 0.1 ns [18.82 18.93 18.89]
+settled after 0.4 ns: volume by 0.1 ns [18.82 18.83 18.89]
+opc starting shapes: largest hole 0.354 nm
+13:05 opc 0.025 ns per window, 2051 ns/day total
+13:06 opc 0.050 ns per window, 2026 ns/day total
+13:07 opc 0.075 ns per window, 1929 ns/day total
+13:08 opc 0.100 ns per window, 1860 ns/day total
+13:08 opc 0.125 ns per window, 1849 ns/day total
+13:09 opc 0.150 ns per window, 1861 ns/day total
+13:10 opc 0.175 ns per window, 1874 ns/day total
+13:11 opc 0.200 ns per window, 1883 ns/day total
+13:12 opc 0.225 ns per window, 1888 ns/day total
+13:13 opc 0.250 ns per window, 1892 ns/day total
+opc box check, 0.25 ns: volume -0.12% from expected (windows -0.57 to +0.22%), largest hole 0.355 nm
+13:13 opc 0.275 ns per window, 1893 ns/day total
+13:14 opc 0.300 ns per window, 1897 ns/day total
+13:15 opc 0.325 ns per window, 1901 ns/day total
+13:16 opc 0.350 ns per window, 1903 ns/day total
+13:17 opc 0.375 ns per window, 1904 ns/day total
+13:17 opc 0.400 ns per window, 1905 ns/day total
+13:18 opc 0.425 ns per window, 1902 ns/day total
+13:19 opc 0.450 ns per window, 1889 ns/day total
+13:20 opc 0.475 ns per window, 1877 ns/day total
+13:21 opc 0.500 ns per window, 1869 ns/day total
+opc box check, 0.50 ns: volume -0.06% from expected (windows -0.47 to +0.30%), largest hole 0.349 nm
+13:22 opc 0.525 ns per window, 1860 ns/day total
+13:23 opc 0.550 ns per window, 1851 ns/day total
+13:24 opc 0.575 ns per window, 1843 ns/day total
+13:25 opc 0.600 ns per window, 1838 ns/day total
+13:26 opc 0.625 ns per window, 1833 ns/day total
+13:27 opc 0.650 ns per window, 1829 ns/day total
+13:28 opc 0.675 ns per window, 1826 ns/day total
+13:29 opc 0.700 ns per window, 1821 ns/day total
+13:29 opc 0.725 ns per window, 1826 ns/day total
+13:30 opc 0.750 ns per window, 1830 ns/day total
+opc box check, 0.75 ns: volume -0.11% from expected (windows -0.50 to +0.42%), largest hole 0.359 nm
+13:31 opc 0.775 ns per window, 1833 ns/day total
+13:32 opc 0.800 ns per window, 1837 ns/day total
+13:33 opc 0.825 ns per window, 1840 ns/day total
+13:33 opc 0.850 ns per window, 1844 ns/day total
+13:34 opc 0.875 ns per window, 1847 ns/day total
+13:35 opc 0.900 ns per window, 1850 ns/day total
+13:36 opc 0.925 ns per window, 1851 ns/day total
+13:37 opc 0.950 ns per window, 1853 ns/day total
+13:37 opc 0.975 ns per window, 1854 ns/day total
+13:38 opc 1.000 ns per window, 1856 ns/day total
+opc box check, 1.00 ns: volume -0.05% from expected (windows -0.48 to +0.47%), largest hole 0.354 nm
+13:39 opc 1.025 ns per window, 1856 ns/day total
+13:40 opc 1.050 ns per window, 1858 ns/day total
+13:41 opc 1.075 ns per window, 1859 ns/day total
+13:42 opc 1.100 ns per window, 1860 ns/day total
+13:42 opc 1.125 ns per window, 1861 ns/day total
+13:43 opc 1.150 ns per window, 1863 ns/day total
+13:44 opc 1.175 ns per window, 1864 ns/day total
+13:45 opc 1.200 ns per window, 1866 ns/day total
+13:46 opc 1.225 ns per window, 1867 ns/day total
+13:47 opc 1.250 ns per window, 1868 ns/day total
+opc box check, 1.25 ns: volume -0.10% from expected (windows -0.52 to +0.25%), largest hole 0.347 nm
+13:47 opc 1.275 ns per window, 1868 ns/day total
+13:48 opc 1.300 ns per window, 1869 ns/day total
+13:49 opc 1.325 ns per window, 1870 ns/day total
+13:50 opc 1.350 ns per window, 1871 ns/day total
+13:51 opc 1.375 ns per window, 1872 ns/day total
+13:52 opc 1.400 ns per window, 1873 ns/day total
+13:52 opc 1.425 ns per window, 1873 ns/day total
+13:53 opc 1.450 ns per window, 1874 ns/day total
+13:54 opc 1.475 ns per window, 1874 ns/day total
+13:55 opc 1.500 ns per window, 1875 ns/day total
+opc box check, 1.50 ns: volume -0.11% from expected (windows -0.57 to +0.35%), largest hole 0.358 nm
+13:56 opc 1.525 ns per window, 1876 ns/day total
+13:56 opc 1.550 ns per window, 1877 ns/day total
+13:57 opc 1.575 ns per window, 1877 ns/day total
+13:58 opc 1.600 ns per window, 1878 ns/day total
+13:59 opc 1.625 ns per window, 1879 ns/day total
+14:00 opc 1.650 ns per window, 1880 ns/day total
+14:01 opc 1.675 ns per window, 1878 ns/day total
+14:02 opc 1.700 ns per window, 1874 ns/day total
+14:03 opc 1.725 ns per window, 1872 ns/day total
+14:03 opc 1.750 ns per window, 1870 ns/day total
+opc box check, 1.75 ns: volume -0.09% from expected (windows -0.36 to +0.20%), largest hole 0.374 nm
+14:04 opc 1.775 ns per window, 1868 ns/day total
+14:05 opc 1.800 ns per window, 1866 ns/day total
+14:06 opc 1.825 ns per window, 1864 ns/day total
+14:07 opc 1.850 ns per window, 1862 ns/day total
+14:08 opc 1.875 ns per window, 1861 ns/day total
+14:09 opc 1.900 ns per window, 1858 ns/day total
+14:10 opc 1.925 ns per window, 1856 ns/day total
+14:11 opc 1.950 ns per window, 1855 ns/day total
+14:12 opc 1.975 ns per window, 1853 ns/day total
+14:13 opc 2.000 ns per window, 1853 ns/day total
+opc box check, 2.00 ns: volume -0.13% from expected (windows -0.41 to +0.30%), largest hole 0.348 nm
+{'dG': -5.75213158177193, 'dG_without_tail_correction': -4.926909835284463, 'blocks': [-5.4198295849398495, -5.558303430808538, -6.203555199732029, -5.5921608725422285], 'standard_error': 0.17406883892929473, 'ns_per_window': 2.0, 'swap_rates': [0.31, 0.34, 0.5, 0.52, 0.14, 0.32, 0.23, 0.24, 0.17, 0.18, 0.12, 0.04, 0.14, 0.17, 0.1, 0.32, 0.26, 0.19, 0.21, 0.18, 0.09, 0.13, 0.47, 0.63, 0.7, 0.4, 0.26, 0.33, 0.33, 0.24, 0.28, 0.24, 0.3, 0.32, 0.23, 0.24, 0.23, 0.25, 0.26, 0.18, 0.31, 0.24, 0.26], 'by_cutoff': {'4.0': -5.751684408228328, '5.5': -5.752035098366795, '6.5': -5.75213158177193, '7.5': -5.752247183179047}}
